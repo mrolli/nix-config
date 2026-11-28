@@ -64,7 +64,7 @@ local components = {
   filetype = { "filetype", cond = nil, padding = 0 },
   location = { "location", cond = nil, padding = 0 },
   mixedindent = {
-    mixed_indenting(),
+    mixed_indenting,
     cond = nil,
     padding = 0,
   },
