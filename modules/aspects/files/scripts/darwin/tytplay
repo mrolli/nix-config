@@ -50,14 +50,29 @@ fi
 # skips per-video format resolution, which is slow and fragile.
 # Thumbnail URLs are built from the video id: the flat-playlist ones carry
 # `sqp` params and are served as WebP, which some terminal viewers can't decode.
+
+# Print the best available JPEG thumbnail URL for a video id. Not every
+# video has a maxres thumbnail; hqdefault always exists.
+thumbnail_url() {
+  local base="https://i.ytimg.com/vi/$1"
+  if curl -sfI -o /dev/null "$base/maxresdefault.jpg"; then
+    echo "$base/maxresdefault.jpg"
+  else
+    echo "$base/hqdefault.jpg"
+  fi
+}
+
 if [ ! -s "$playlist_file" ]; then
   echo -n "Creating playlist file... "
   tmp_file=$playlist_file.tmp
-  if yt-dlp --flat-playlist --no-warnings \
+  if entries=$(yt-dlp --flat-playlist --no-warnings \
     --print '%(title)s' \
-    --print 'https://i.ytimg.com/vi/%(id)s/maxresdefault.jpg' \
+    --print '%(id)s' \
     --print '%(url)s' \
-    "$playlist_url" >"$tmp_file" && [ -s "$tmp_file" ]; then
+    "$playlist_url") && [ -n "$entries" ]; then
+    while IFS= read -r title && IFS= read -r id && IFS= read -r url; do
+      printf '%s\n%s\n%s\n' "$title" "$(thumbnail_url "$id")" "$url"
+    done <<<"$entries" >"$tmp_file"
     mv "$tmp_file" "$playlist_file"
     echo "done ($(($(wc -l <"$playlist_file") / 3)) entries)."
   else
@@ -79,10 +94,7 @@ selection=$(awk '
     --with-nth=1 \
     --preview="
         if command -v chafa >/dev/null 2>&1; then
-          img={2}
-          # Not every video has a maxres thumbnail; fall back to hqdefault.
-          { curl -sfL \"\$img\" -o '$tmpimg' ||
-            curl -sfL \"\$(echo \"\$img\" | sed 's/maxresdefault/hqdefault/')\" -o '$tmpimg'; } &&
+          curl -sfL {2} -o '$tmpimg' &&
             chafa --size=\"\${FZF_PREVIEW_COLUMNS}x\${FZF_PREVIEW_LINES}\" '$tmpimg'
         else
           echo 'chafa not found, please install chafa to see image preview.'
