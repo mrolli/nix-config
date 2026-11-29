@@ -18,7 +18,7 @@
           id = "issue develop -c";
           co = "pr checkout";
           pv = "pr view";
-          unistatus = "status -e betriebsam/betriebsam-tech";
+          unistatus = "status -e betriebsam/betriebsam-tech -e betriebsam/arai -e betriebsam/otpmapper -e betriebsam/access-hub";
         };
         version = "1";
       };
