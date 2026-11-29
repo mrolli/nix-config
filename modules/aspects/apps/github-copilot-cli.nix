@@ -51,9 +51,21 @@
     {
       # Dependencies used cor mcp serves
       home.packages = with pkgs; [
-        nodejs_26
         terraform-mcp-server
       ];
+
+      # Node.js for the npx-based MCP servers. npm's default global prefix is
+      # the read-only nodejs store path, which has no `lib/`; `npm list -g`
+      # then fails (breaking e.g. `brew bundle dump`). Use a writable prefix.
+      programs.npm = {
+        enable = true;
+        package = pkgs.nodejs_26;
+        settings.prefix = "${config.xdg.dataHome}/npm";
+      };
+      home.sessionPath = [ "${config.xdg.dataHome}/npm/bin" ];
+      home.activation.npmGlobalPrefix = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        run mkdir -p "${config.xdg.dataHome}/npm/lib"
+      '';
 
       programs.github-copilot-cli = {
         enable = true;
