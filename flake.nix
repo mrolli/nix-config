@@ -26,10 +26,7 @@
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    # Fork branch of https://github.com/pfassina/lazyvim-nix/pull/119: upstream
-    # owner--repo dev-path dirs break lazy.nvim module auto-load (#117).
-    # Switch back to github:pfassina/lazyvim-nix once #119 is merged.
-    lazyvim.url = "github:mrolli/lazyvim-nix/fix/dev-path-plugin-basename";
+    lazyvim.url = "github:pfassina/lazyvim-nix";
     lazyvim.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
     # Decrypts sops secrets during activation; see docs/secrets-management.md.
