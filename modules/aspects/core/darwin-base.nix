@@ -17,8 +17,11 @@
 # [nix-darwin options]: <https://nix-darwin.github.io/nix-darwin/manual/index.html>
 # [Determinate Nix on macOS guide]: <https://docs.determinate.systems/guides/nix-darwin/>
 # @enddoc
-{ inputs, ... }:
+{ den, inputs, ... }:
 {
+  # Every macOS host gets the GUI desktop role.
+  den.aspects.darwin-base.includes = [ den.aspects.roles.macos-desktop ];
+
   den.aspects.darwin-base.darwin =
     { lib, config, ... }:
     {

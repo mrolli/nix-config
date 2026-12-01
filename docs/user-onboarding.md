@@ -87,6 +87,10 @@ Each file contributes to the same `den.aspects.alice`.
 
 ## 4. Choose aspects
 
+Hosts include [roles](roles.md) that bundle app aspects; a user with
+`den.batteries.host-aspects` receives them all. Include individual app
+aspects on the user only for apps outside the host's roles.
+
 App aspects live in `modules/aspects/apps/`; each file's header and the
 [aspect guides](index.md#documentation) describe them. Read an aspect before
 including it for another user; some carry personal values:

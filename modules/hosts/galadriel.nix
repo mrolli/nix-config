@@ -7,9 +7,12 @@
 
       den.aspects.base
       den.aspects.darwin-base
-      den.aspects.ghostty
       den.aspects.homebrew
-      den.aspects.onepassword
+
+      den.aspects.roles.base
+      den.aspects.roles.developer
+      den.aspects.roles.ai
+      den.aspects.roles.media
     ];
 
     darwin =

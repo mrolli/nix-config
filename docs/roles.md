@@ -1,0 +1,66 @@
+# Roles
+
+Roles bundle app aspects by purpose. Hosts include roles; apps reach users
+through `den.batteries.host-aspects`. Add a new app to the role that fits, not
+to the user aspect.
+
+## `roles.base`
+
+<!-- BEGIN GENERATED: roles-base -->
+<!-- Generated from modules/aspects/roles/base.nix; edit the marked Nix block instead. -->
+Role: baseline shell environment wanted on every host.
+
+Shell, prompt, navigation, Git/SSH, secrets and Neovim as the default
+editor. Include on every host aspect; apps reach users through
+`den.batteries.host-aspects`.
+<!-- END GENERATED: roles-base -->
+
+<!-- GENERATED SOURCE: roles-base -->
+[Source: `modules/aspects/roles/base.nix`](https://github.com/mrolli/nix-config/blob/HEAD/modules/aspects/roles/base.nix)
+<!-- END GENERATED SOURCE: roles-base -->
+## `roles.macos-desktop`
+
+<!-- BEGIN GENERATED: roles-macos-desktop -->
+<!-- Generated from modules/aspects/roles/macos-desktop.nix; edit the marked Nix block instead. -->
+Role: GUI desktop apps for every macOS host.
+
+Terminals and 1Password. Included automatically by `darwin-base`, so macOS
+hosts do not list it themselves.
+<!-- END GENERATED: roles-macos-desktop -->
+
+<!-- GENERATED SOURCE: roles-macos-desktop -->
+[Source: `modules/aspects/roles/macos-desktop.nix`](https://github.com/mrolli/nix-config/blob/HEAD/modules/aspects/roles/macos-desktop.nix)
+<!-- END GENERATED SOURCE: roles-macos-desktop -->
+## `roles.developer`
+
+<!-- BEGIN GENERATED: roles-developer -->
+<!-- Generated from modules/aspects/roles/developer.nix; edit the marked Nix block instead. -->
+Role: globally installed development tooling.
+
+Only tools used ad hoc or across many repositories belong here. Tools a
+project pins to a version belong in that project's `devenv.nix`.
+<!-- END GENERATED: roles-developer -->
+
+<!-- GENERATED SOURCE: roles-developer -->
+[Source: `modules/aspects/roles/developer.nix`](https://github.com/mrolli/nix-config/blob/HEAD/modules/aspects/roles/developer.nix)
+<!-- END GENERATED SOURCE: roles-developer -->
+## `roles.ai`
+
+<!-- BEGIN GENERATED: roles-ai -->
+<!-- Generated from modules/aspects/roles/ai.nix; edit the marked Nix block instead. -->
+Role: AI coding assistants.
+<!-- END GENERATED: roles-ai -->
+
+<!-- GENERATED SOURCE: roles-ai -->
+[Source: `modules/aspects/roles/ai.nix`](https://github.com/mrolli/nix-config/blob/HEAD/modules/aspects/roles/ai.nix)
+<!-- END GENERATED SOURCE: roles-ai -->
+## `roles.media`
+
+<!-- BEGIN GENERATED: roles-media -->
+<!-- Generated from modules/aspects/roles/media.nix; edit the marked Nix block instead. -->
+Role: media playback, download and recording tools.
+<!-- END GENERATED: roles-media -->
+
+<!-- GENERATED SOURCE: roles-media -->
+[Source: `modules/aspects/roles/media.nix`](https://github.com/mrolli/nix-config/blob/HEAD/modules/aspects/roles/media.nix)
+<!-- END GENERATED SOURCE: roles-media -->
