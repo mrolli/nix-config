@@ -25,6 +25,7 @@
             "id-unibe-ch/tap/bildschirmUniversum"
           ];
           casks = [
+            "helium-browser"
             "raycast"
             "windows-app"
           ];
