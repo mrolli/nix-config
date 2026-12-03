@@ -10,6 +10,7 @@
   den.aspects.roles.base.includes = with den.aspects; [
     bat
     direnv
+    doggo
     editorconfig
     environment
     fzf
