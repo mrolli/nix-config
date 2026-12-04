@@ -7,6 +7,7 @@ let
 
       environment.systemPackages = with pkgs; [
         cargo
+        dos2unix
         eza
         jq
         ripgrep
