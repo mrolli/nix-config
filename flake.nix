@@ -6,7 +6,7 @@
   # Den resolves them into nix-darwin / NixOS / Home Manager outputs.
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-26.05-darwin";
+    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-26.11";
 
     # Tracks nixpkgs-unstable independently (no `follows`), so individual
     # aspects can opt a specific package into a newer release than the
@@ -18,12 +18,12 @@
     # `den.aspects` / `den.hosts` / `den.default` published under `modules/`.
     den.url = "github:denful/den";
 
-    darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+    darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
     darwin.inputs.nixpkgs.follows = "nixpkgs";
 
     determinate.url = "github:DeterminateSystems/determinate";
 
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     lazyvim.url = "github:pfassina/lazyvim-nix";
