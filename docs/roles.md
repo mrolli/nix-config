@@ -24,8 +24,8 @@ editor. Include on every host aspect; apps reach users through
 <!-- Generated from modules/aspects/roles/macos-desktop.nix; edit the marked Nix block instead. -->
 Role: GUI desktop apps for every macOS host.
 
-Terminals and 1Password. Included automatically by `darwin-base`, so macOS
-hosts do not list it themselves.
+Terminals, 1Password and keymapp. Included automatically by `darwin-base`,
+so macOS hosts do not list it themselves.
 <!-- END GENERATED: roles-macos-desktop -->
 
 <!-- GENERATED SOURCE: roles-macos-desktop -->
