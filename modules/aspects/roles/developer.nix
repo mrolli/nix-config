@@ -9,6 +9,7 @@
   den.aspects.roles.developer.includes = with den.aspects; [
     azure-cli
     cachix
+    cli.cargo
     devenv
     github-cli
   ];

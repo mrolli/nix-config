@@ -113,7 +113,6 @@ Host-specific settings belong in `modules/hosts/<host>.nix`:
 {
   den.aspects.my-host = {
     includes = [
-      den.aspects.base
       den.aspects.darwin-base
     ];
 
