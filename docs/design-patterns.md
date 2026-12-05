@@ -49,6 +49,20 @@ Group files by install source, so each entry follows the same shape:
 | `apps/cli.nix` | `den.aspects.cli.<tool>` | nixpkgs packages without configuration |
 | `apps/casks.nix` | `den.aspects.casks.<app>` | Homebrew casks without configuration |
 
+Install nixpkgs tools per user via Home Manager (`homeManager.home.packages`),
+not system-wide. Users on the host receive them through
+`den.batteries.host-aspects`, and the store path is shared, so nothing is
+duplicated. Use `environment.systemPackages` only for tools that root or
+system services need without a user. Casks and App Store apps stay `darwin`
+class, as Homebrew is configured system-wide.
+
+```nix
+# modules/aspects/apps/cli.nix
+den.aspects.cli = {
+  ripgrep.homeManager = { pkgs, ... }: { home.packages = [ pkgs.ripgrep ]; };
+};
+```
+
 Keep entries sorted alphabetically and add a short comment per entry when the
 name is not self-explanatory. Including the parent (`den.aspects.mas`) does
 not pull in its entries; always include entries by name.
