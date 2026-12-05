@@ -36,6 +36,7 @@
     # NixOS hosts: stateVersion + home-manager wiring (previously duplicated
     # per host in modules/flake/configurations.nix).
     nixos = { ... }: {
+      nixpkgs.config.allowUnfree = true;
       system.stateVersion = "26.05";
       home-manager.useGlobalPkgs = true;
       home-manager.useUserPackages = true;
@@ -46,6 +47,7 @@
     # options. stateVersion is set by the darwin-base aspect (it is an
     # integer there, not a release string).
     darwin = { ... }: {
+      nixpkgs.config.allowUnfree = true;
       home-manager.useGlobalPkgs = true;
       home-manager.useUserPackages = true;
       home-manager.backupFileExtension = "backup";

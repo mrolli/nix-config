@@ -9,6 +9,11 @@
 {
   den.aspects.roles.base.includes = with den.aspects; [
     bat
+    cli.dos2unix
+    cli.eza
+    cli.jq
+    cli.ripgrep
+    cli.yq-go
     direnv
     doggo
     editorconfig
