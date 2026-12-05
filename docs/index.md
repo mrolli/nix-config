@@ -17,6 +17,9 @@ This repo is the successor of my [dotfiles] and the [macos-deplaybook].
   and override shared aspect settings.
 - [Secrets management](secrets-management.md) — choose, provision, and rotate
   secrets stored in sops or 1Password.
+- [Design patterns](design-patterns.md) — hosts, roles and aspects; nested
+  aspects for simple apps and when to promote them to their own file.
+- [Roles](roles.md) — purpose bundles of app aspects included by hosts.
 - Aspect guides explain behavior that is not obvious from package installation
   and ordinary settings:
   - [1Password](apps/onepassword.md), [Git](apps/git.md),
