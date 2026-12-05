@@ -9,9 +9,10 @@ nix-darwin. Add daemon settings via `determinateNix.customSettings`.
 `system.stateVersion` is a compatibility baseline, not a nix-darwin release
 selector; do not bump it during ordinary upgrades.
 
-The hostname battery sets `networking.hostName`; computerName and NetBIOSName
-derive from that evaluated value unless a host overrides the latter. This
-aspect also enables sudo Touch ID and sets shared power, timezone, and startup
+The hostname battery sets `networking.hostName`; computerName derives from
+that evaluated value. The SMB NetBIOS name is left to macOS: since macOS 27,
+activation can no longer write it. This aspect also enables sudo Touch ID and
+sets shared power, timezone, and startup
 policies.
 
 See [nix-darwin options] and the [Determinate Nix on macOS guide] for the
