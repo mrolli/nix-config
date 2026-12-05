@@ -51,18 +51,25 @@
           ) settings
         );
 
+      # Sandboxed apps (Safari, Mail, Word, ...) store preferences in
+      # TCC-protected containers. macOS may deny these writes during
+      # activation even when the terminal has Full Disk Access, so warn once
+      # per domain instead of aborting the switch.
+      tryWriteDefaults = domain: settings: ''
+        _defaultsOk=1
+        ${lib.concatMapStringsSep "\n" (line: "${line} || _defaultsOk=0") (
+          lib.splitString "\n" (writeDefaults domain settings)
+        )}
+        [ "$_defaultsOk" = 1 ] || warnEcho ${lib.escapeShellArg "Could not write all settings for ${domain}; macOS denied access to its container."}
+      '';
+
       lightApps =
         domains:
         if
           builtins.isList domains && builtins.all (domain: builtins.isString domain && domain != "") domains
         then
-          # Sandboxed apps store preferences in TCC-protected containers; writes
-          # fail unless the terminal has Full Disk Access, so don't abort.
           lib.concatMapStringsSep "\n" (
-            domain:
-            "${
-              writeDefaults domain { NSRequiresAquaSystemAppearance = true; }
-            } || warnEcho ${lib.escapeShellArg "Could not set light mode for ${domain}; grant the terminal Full Disk Access."}"
+            domain: tryWriteDefaults domain { NSRequiresAquaSystemAppearance = true; }
           ) domains
         else
           throw "lightApps expects a list of non-empty macOS preference domains";
@@ -305,7 +312,7 @@
 
 
         # Safari Settings
-        ${writeDefaults "com.apple.Safari" {
+        ${tryWriteDefaults "com.apple.Safari" {
           # Restore browsing session at launch
           AlwaysRestoreSessionAtLaunch = true;
 
@@ -357,7 +364,7 @@
           # Update extensions automatically
           InstallExtensionUpdatesAutomatically = true;
         }}
-        ${writeDefaults "com.apple.Safari.SandboxBroker" {
+        ${tryWriteDefaults "com.apple.Safari.SandboxBroker" {
           ShowDevelopMenu = true;
         }}
 
