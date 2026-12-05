@@ -20,6 +20,7 @@ nav = [
   { "Onboarding" = "onboarding.md" },
   { "User onboarding" = "user-onboarding.md" },
   { "Secrets management" = "secrets-management.md" },
+  { "Design patterns" = "design-patterns.md" },
   { "Roles" = "roles.md" },
   { "Applications" = [
     { "1Password" = "apps/onepassword.md" },
