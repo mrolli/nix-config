@@ -63,6 +63,22 @@ den.aspects.cli = {
 };
 ```
 
+A cask or formula from a third-party tap names its tap in the entry itself:
+use the fully qualified `user/tap/name` and add the tap to `homebrew.taps`
+in the same entry. The lists merge across aspects, so no central tap list is
+needed. Declaring the tap matters: with `onActivation.cleanup` enabled,
+`brew bundle` untaps every tap missing from the Brewfile.
+
+```nix
+# modules/aspects/apps/casks.nix
+den.aspects.casks = {
+  foo.darwin.homebrew = {
+    taps = [ "user/tap" ];
+    casks = [ "user/tap/foo" ];
+  };
+};
+```
+
 Keep entries sorted alphabetically and add a short comment per entry when the
 name is not self-explanatory. Including the parent (`den.aspects.mas`) does
 not pull in its entries; always include entries by name.
