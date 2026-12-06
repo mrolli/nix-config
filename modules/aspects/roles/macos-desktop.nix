@@ -11,6 +11,7 @@
     casks.raycast
     ghostty
     mas.keymapp
+    mas.purple-tree
     onepassword
     wezterm
   ];

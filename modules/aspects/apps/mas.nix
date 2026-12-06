@@ -10,5 +10,7 @@
     keymapp.darwin.homebrew.masApps.keymapp = 6472865291;
     # Apple digital audio workstation
     logic-pro.darwin.homebrew.masApps."Logic Pro" = 634148309;
+    # Disk usage visualisation tool
+    purple-tree.darwin.homebrew.masApps."Purple Tree" = 764936294;
   };
 }
