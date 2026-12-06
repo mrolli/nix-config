@@ -12,6 +12,8 @@
     helium-browser.darwin.homebrew.casks = [ "helium-browser" ];
     # IINA media player
     iina.darwin.homebrew.casks = [ "iina" ];
+    # Native Instruments installer and licensing tool
+    native-access.darwin.homebrew.casks = [ "native-access" ];
     protonvpn.darwin.homebrew.casks = [ "protonvpn" ];
     raycast.darwin.homebrew.casks = [ "raycast" ];
     windows-app.darwin.homebrew.casks = [ "windows-app" ];

@@ -11,6 +11,7 @@
       den.aspects.roles.developer
       den.aspects.roles.ai
       den.aspects.roles.media
+      den.aspects.roles.music-production
 
       # Extra aspects
       den.aspects.brews.bildschirmUniversum

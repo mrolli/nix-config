@@ -71,3 +71,17 @@ plus the scripts built on them. Include on hosts used for media.
 <!-- GENERATED SOURCE: roles-media -->
 [Source: `modules/aspects/roles/media.nix`](https://github.com/mrolli/nix-config/blob/HEAD/modules/aspects/roles/media.nix)
 <!-- END GENERATED SOURCE: roles-media -->
+
+## `roles.music-production`
+
+<!-- BEGIN GENERATED: roles-music-production -->
+<!-- Generated from modules/aspects/roles/music-production.nix; edit the marked Nix block instead. -->
+Role: music production tools.
+
+DAW, synthesisers, plugin installers and audio interface tools. Include on
+hosts used for making music.
+<!-- END GENERATED: roles-music-production -->
+
+<!-- GENERATED SOURCE: roles-music-production -->
+[Source: `modules/aspects/roles/music-production.nix`](https://github.com/mrolli/nix-config/blob/HEAD/modules/aspects/roles/music-production.nix)
+<!-- END GENERATED SOURCE: roles-music-production -->
