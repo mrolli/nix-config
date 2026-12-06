@@ -10,6 +10,7 @@
     casks.appcleaner
     casks.raycast
     ghostty
+    mas.ifinance
     mas.keymapp
     mas.purple-tree
     onepassword

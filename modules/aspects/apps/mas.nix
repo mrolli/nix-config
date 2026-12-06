@@ -6,6 +6,8 @@
 { ... }:
 {
   den.aspects.mas = {
+    # Personal finance manager
+    ifinance.darwin.homebrew.masApps."iFinance 5" = 1500241909;
     # ZSA keyboard layout viewer and flasher
     keymapp.darwin.homebrew.masApps.keymapp = 6472865291;
     # Apple digital audio workstation
