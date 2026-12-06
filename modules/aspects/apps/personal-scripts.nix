@@ -40,9 +40,8 @@
         ];
         text = builtins.readFile ../../../scripts/darwin-switch-summary.sh;
       };
-      pdfTex = pkgs.texlive.combine {
-        inherit (pkgs.texlive) scheme-small collection-fontsrecommended;
-      };
+      # scheme-small lacks collection-fontsrecommended, so add it.
+      pdfTex = pkgs.texliveSmall.withPackages (ps: [ ps.collection-fontsrecommended ]);
     in
     lib.mkMerge [
       # LEGO related CLI scripts
