@@ -13,6 +13,7 @@
     mas.ifinance
     mas.keymapp
     mas.purple-tree
+    mas.remote-desktop
     onepassword
     wezterm
   ];

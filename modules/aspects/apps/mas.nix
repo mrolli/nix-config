@@ -14,5 +14,7 @@
     logic-pro.darwin.homebrew.masApps."Logic Pro" = 634148309;
     # Disk usage visualisation tool
     purple-tree.darwin.homebrew.masApps."Purple Tree" = 764936294;
+    # Remote management of Macs on the network
+    remote-desktop.darwin.homebrew.masApps."Apple Remote Desktop" = 409907375;
   };
 }
