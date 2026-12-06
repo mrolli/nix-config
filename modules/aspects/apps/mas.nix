@@ -8,5 +8,7 @@
   den.aspects.mas = {
     # ZSA keyboard layout viewer and flasher
     keymapp.darwin.homebrew.masApps.keymapp = 6472865291;
+    # Apple digital audio workstation
+    logic-pro.darwin.homebrew.masApps."Logic Pro" = 634148309;
   };
 }
