@@ -16,6 +16,8 @@
     native-access.darwin.homebrew.casks = [ "native-access" ];
     protonvpn.darwin.homebrew.casks = [ "protonvpn" ];
     raycast.darwin.homebrew.casks = [ "raycast" ];
+    # Open-source virtual modular synthesiser; the nixpkgs build targets Linux
+    vcv-rack.darwin.homebrew.casks = [ "vcv-rack" ];
     windows-app.darwin.homebrew.casks = [ "windows-app" ];
   };
 }

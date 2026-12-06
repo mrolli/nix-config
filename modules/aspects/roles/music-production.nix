@@ -8,5 +8,6 @@
 {
   den.aspects.roles.music-production.includes = with den.aspects; [
     casks.native-access
+    casks.vcv-rack
   ];
 }
