@@ -6,6 +6,8 @@
 { ... }:
 {
   den.aspects.casks = {
+    # Alfred application launcher and productivity software
+    alfred.darwin.homebrew.casks = [ "alfred" ];
     appcleaner.darwin.homebrew.casks = [ "appcleaner" ];
     # IINA media player
     iina.darwin.homebrew.casks = [ "iina" ];

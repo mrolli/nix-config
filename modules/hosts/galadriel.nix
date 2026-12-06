@@ -8,10 +8,14 @@
       den.aspects.darwin-base
       den.aspects.homebrew
 
+      # Roles
       den.aspects.roles.base
       den.aspects.roles.developer
       den.aspects.roles.ai
       den.aspects.roles.media
+
+      # Extra aspects
+      den.aspects.casks.alfred
     ];
 
     darwin =
@@ -20,10 +24,6 @@
         homebrew = {
           # Remove packages not managed here
           onActivation.cleanup = "uninstall";
-          brews = [ ];
-          casks = [
-            "alfred"
-          ];
         };
       };
 
