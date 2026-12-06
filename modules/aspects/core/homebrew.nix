@@ -6,13 +6,6 @@
       homebrew = {
         enable = true;
         enableZshIntegration = true;
-        taps = [
-        ];
-        brews = [ ];
-        casks = [
-          "appcleaner"
-          "iina"
-        ];
       };
 
       # Node tooling is managed by Nix, not brew. Brew strips non-HOMEBREW_*

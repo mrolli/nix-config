@@ -5,6 +5,7 @@
 {
   den.aspects.roles.media.includes = with den.aspects; [
     asciinema
+    casks.iina
     mpv
     personal-scripts
     yt-dlp
