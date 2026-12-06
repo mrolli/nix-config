@@ -2,8 +2,7 @@
 # Role: GUI desktop apps for every macOS host.
 #
 # Apps every macOS user may want, regardless of the host's purpose; host-only
-# apps are included by the host instead. Included automatically by
-# `darwin-base`, so macOS hosts do not list it themselves.
+# apps are included by the host instead. Include on every macOS host aspect.
 # @enddoc
 { den, ... }:
 {

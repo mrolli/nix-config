@@ -6,6 +6,7 @@
       den.aspects.homebrew
 
       den.aspects.roles.base
+      den.aspects.roles.macos-desktop
       den.aspects.roles.developer
       den.aspects.roles.ai
       den.aspects.roles.media
