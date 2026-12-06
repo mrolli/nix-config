@@ -37,9 +37,15 @@ _prompt_confirm() {
 
 # Update Homebrew, upgrade formulae/casks, clean up, run doctor, and
 # optionally upgrade App Store apps via mas.
+# Casks listed in the array BREWUP_GREEDY_CASKS (filled by app aspects, e.g.
+# wezterm@nightly) are upgraded with --greedy, as brew skips them otherwise.
 brewup() {
   brew update
   brew upgrade
+  if (( ${#BREWUP_GREEDY_CASKS} )); then
+    echo "${fg[blue]}==>${reset_color} Upgrading greedy casks: ${BREWUP_GREEDY_CASKS[*]}"
+    brew upgrade --cask --greedy "${BREWUP_GREEDY_CASKS[@]}"
+  fi
 
   echo "${fg[blue]}==>${reset_color} Running brew cleanup"
   brew cleanup
