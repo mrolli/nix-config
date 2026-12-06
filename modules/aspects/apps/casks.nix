@@ -9,8 +9,11 @@
     # Alfred application launcher and productivity software
     alfred.darwin.homebrew.casks = [ "alfred" ];
     appcleaner.darwin.homebrew.casks = [ "appcleaner" ];
+    helium-browser.darwin.homebrew.casks = [ "helium-browser" ];
     # IINA media player
     iina.darwin.homebrew.casks = [ "iina" ];
     protonvpn.darwin.homebrew.casks = [ "protonvpn" ];
+    raycast.darwin.homebrew.casks = [ "raycast" ];
+    windows-app.darwin.homebrew.casks = [ "windows-app" ];
   };
 }

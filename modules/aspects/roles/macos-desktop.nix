@@ -8,6 +8,7 @@
 {
   den.aspects.roles.macos-desktop.includes = with den.aspects; [
     casks.appcleaner
+    casks.raycast
     ghostty
     mas.keymapp
     onepassword
