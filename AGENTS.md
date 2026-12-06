@@ -26,7 +26,8 @@ promote one to its own file.
 ## Aspect conventions
 
 - Publish modules under `den.aspects.<name>.<class>` (`nixos`, `darwin`,
-  `homeManager`); compose via `includes`.
+  `homeManager`); compose via `includes`. Option paths without a class key
+  (e.g. `den.aspects.foo.homebrew`) are silently ignored.
 - Define each preference in one place; no competing modules.
 - App aspects may carry personal settings; check before including one for
   another user.
@@ -39,12 +40,19 @@ promote one to its own file.
 - Roster key and `hostName` may differ; derive defaults from the evaluated
   option and use `lib.mkDefault` where hosts may override.
 - Darwin: Determinate Nix owns the daemon; keep `nix.enable = false` and use
-  `determinateNix.customSettings`. User macOS preferences go in Darwin-gated
-  Home Manager modules with per-key writes; key remaps via
-  `services.macos-remap-keys`.
+  `determinateNix.customSettings`. `users.knownUsers` is empty: macOS
+  accounts and their login shell (`/bin/zsh`) are managed by hand. User
+  macOS preferences go in Darwin-gated Home Manager modules with per-key
+  writes; key remaps via `services.macos-remap-keys`.
 - Fast-moving packages: use
   `(inputs.self.lib.unstablePkgs pkgs.stdenv.hostPlatform.system).<pkg>`,
   not a system-wide switch. `stateVersion`s are compatibility baselines.
+
+## Issues
+
+- List todo steps as a plain bullet list; no `- [ ]` checkboxes.
+- Omit an explicit verify step; verification is implicit in every change.
+- Reference the issue in the implementing commit (`Closes #N`).
 
 ## Validation
 
