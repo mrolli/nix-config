@@ -197,8 +197,10 @@ jq -n \
   def normalize($path):
     ($path | split("/") | last | sub("^[a-z0-9]{32}-"; "")) as $drvName
     | (
-        if ($drvName | test("^(?<name>.+)-(?<version>[0-9][A-Za-z0-9.+:_~-]*)$")) then
-          ($drvName | capture("^(?<name>.+)-(?<version>[0-9][A-Za-z0-9.+:_~-]*)$"))
+        # Lazy name: like Nix parseDrvName, the version starts at the first
+        # "-" followed by a digit (keeps e.g. "0-unstable-2026-11-20" whole).
+        if ($drvName | test("^(?<name>.+?)-(?<version>[0-9][A-Za-z0-9.+:_~-]*)$")) then
+          ($drvName | capture("^(?<name>.+?)-(?<version>[0-9][A-Za-z0-9.+:_~-]*)$"))
         else
           { name: $drvName, version: null }
         end
