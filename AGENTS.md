@@ -52,7 +52,6 @@ promote one to its own file.
 
 - List todo steps as a plain bullet list; no `- [ ]` checkboxes.
 - Omit an explicit verify step; verification is implicit in every change.
-- Reference the issue in the implementing commit (`Closes #N`).
 
 ## Validation
 
