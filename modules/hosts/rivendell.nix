@@ -13,6 +13,7 @@
       den.aspects.roles.media
 
       # Extra aspects
+      den.aspects.brews.bildschirmUniversum
       den.aspects.casks.helium-browser
       den.aspects.casks.windows-app
     ];
@@ -26,9 +27,6 @@
         homebrew = {
           # Remove packages not managed here
           #onActivation.cleanup = "uninstall";
-          brews = [
-            "id-unibe-ch/tap/bildschirmUniversum"
-          ];
         };
       };
   };

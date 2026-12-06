@@ -48,13 +48,16 @@ Group files by install source, so each entry follows the same shape:
 | `apps/mas.nix` | `den.aspects.mas.<app>` | Mac App Store apps (`homebrew.masApps`) |
 | `apps/cli.nix` | `den.aspects.cli.<tool>` | nixpkgs packages without configuration |
 | `apps/casks.nix` | `den.aspects.casks.<app>` | Homebrew casks without configuration |
+| `apps/brews.nix` | `den.aspects.brews.<tool>` | Homebrew formulae nixpkgs lacks (`homebrew.brews`) |
 
 Install nixpkgs tools per user via Home Manager (`homeManager.home.packages`),
 not system-wide. Users on the host receive them through
 `den.batteries.host-aspects`, and the store path is shared, so nothing is
 duplicated. Use `environment.systemPackages` only for tools that root or
-system services need without a user. Casks and App Store apps stay `darwin`
-class, as Homebrew is configured system-wide.
+system services need without a user. Prefer nixpkgs over a Homebrew formula;
+use `apps/brews.nix` only for tools nixpkgs lacks or ships broken on macOS.
+Casks, formulae and App Store apps stay `darwin` class, as Homebrew is
+configured system-wide.
 
 ```nix
 # modules/aspects/apps/cli.nix
@@ -77,6 +80,14 @@ den.aspects.casks = {
     casks = [ "user/tap/foo" ];
   };
 };
+
+# modules/aspects/apps/brews.nix
+den.aspects.brews = {
+  bar.darwin.homebrew = {
+    taps = [ "user/tap" ];
+    brews = [ "user/tap/bar" ];
+  };
+};
 ```
 
 Keep entries sorted alphabetically and add a short comment per entry when the
@@ -97,7 +108,8 @@ Promotion steps:
 1. Create `modules/aspects/apps/<app>.nix` with `den.aspects.<app>` and move
    the entry there.
 2. Remove the entry from the group file.
-3. Replace `mas.<app>` (or `cli.<app>`, `casks.<app>`) with `<app>` in every
-   role or host that includes it: `grep -rn '\.<app>\b' modules/`.
+3. Replace `mas.<app>` (or `cli.<app>`, `casks.<app>`, `brews.<app>`) with
+   `<app>` in every role or host that includes it:
+   `grep -rn '\.<app>\b' modules/`.
 
 [nested aspect]: <https://denful.den.dev/guides/configure-aspects/#nested-aspects>
