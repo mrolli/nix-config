@@ -1,9 +1,8 @@
 # @doc id=roles-base target=docs/roles.md
 # Role: baseline shell environment wanted on every host.
 #
-# Shell, prompt, navigation, Git/SSH, secrets and Neovim as the default
-# editor. Include on every host aspect; apps reach users through
-# `den.batteries.host-aspects`.
+# Tools a terminal session should never lack, on any platform. Include on
+# every host aspect; apps reach users through `den.batteries.host-aspects`.
 # @enddoc
 { den, ... }:
 {

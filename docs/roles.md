@@ -10,9 +10,8 @@ to the user aspect.
 <!-- Generated from modules/aspects/roles/base.nix; edit the marked Nix block instead. -->
 Role: baseline shell environment wanted on every host.
 
-Shell, prompt, navigation, Git/SSH, secrets and Neovim as the default
-editor. Include on every host aspect; apps reach users through
-`den.batteries.host-aspects`.
+Tools a terminal session should never lack, on any platform. Include on
+every host aspect; apps reach users through `den.batteries.host-aspects`.
 <!-- END GENERATED: roles-base -->
 
 <!-- GENERATED SOURCE: roles-base -->
@@ -24,8 +23,9 @@ editor. Include on every host aspect; apps reach users through
 <!-- Generated from modules/aspects/roles/macos-desktop.nix; edit the marked Nix block instead. -->
 Role: GUI desktop apps for every macOS host.
 
-Terminals, 1Password and keymapp. Included automatically by `darwin-base`,
-so macOS hosts do not list it themselves.
+Apps every macOS user may want, regardless of the host's purpose; host-only
+apps are included by the host instead. Included automatically by
+`darwin-base`, so macOS hosts do not list it themselves.
 <!-- END GENERATED: roles-macos-desktop -->
 
 <!-- GENERATED SOURCE: roles-macos-desktop -->
@@ -38,7 +38,8 @@ so macOS hosts do not list it themselves.
 Role: globally installed development tooling.
 
 Only tools used ad hoc or across many repositories belong here. Tools a
-project pins to a version belong in that project's `devenv.nix`.
+project pins to a version belong in that project's `devenv.nix`. Include on
+hosts used for development.
 <!-- END GENERATED: roles-developer -->
 
 <!-- GENERATED SOURCE: roles-developer -->
@@ -49,6 +50,10 @@ project pins to a version belong in that project's `devenv.nix`.
 <!-- BEGIN GENERATED: roles-ai -->
 <!-- Generated from modules/aspects/roles/ai.nix; edit the marked Nix block instead. -->
 Role: AI coding assistants.
+
+Agentic CLIs and their shared tooling, usable across all repositories;
+project-specific agent setup belongs in the project. Include on hosts used
+for development.
 <!-- END GENERATED: roles-ai -->
 
 <!-- GENERATED SOURCE: roles-ai -->
@@ -59,6 +64,9 @@ Role: AI coding assistants.
 <!-- BEGIN GENERATED: roles-media -->
 <!-- Generated from modules/aspects/roles/media.nix; edit the marked Nix block instead. -->
 Role: media playback, download and recording tools.
+
+Players, downloaders and recorders for audio, video and terminal sessions,
+plus the scripts built on them. Include on hosts used for media.
 <!-- END GENERATED: roles-media -->
 
 <!-- GENERATED SOURCE: roles-media -->
