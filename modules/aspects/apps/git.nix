@@ -77,6 +77,10 @@
           lg = "log --graph --pretty=format:'%C(yellow)%h%Creset -%C(red)%d%Creset %s %C(green)(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit";
           # Show commits with diff the given file was involved in
           ld = "log --follow -p --stat --";
+          # Fast-forward main to the current branch and delete it locally.
+          # Pushes the branch first so the PR head matches; rebase beforehand
+          # and push main afterwards to close the PR.
+          prmerge = ''!f() { b=$(git branch --show-current); [ "$b" != main ] || { echo "prmerge: already on main" >&2; return 1; }; git fpush && git switch main && git merge --ff-only "$b" && git branch -d "$b"; }; f'';
           # Make sure to not overwrite new remote changes
           fpush = "push --force-with-lease --force-if-includes";
           # Print current worktree's top-level directory
