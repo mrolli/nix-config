@@ -18,10 +18,18 @@ in
   den.aspects.cli = {
     # Rust package manager and build tool
     cargo = package "cargo";
+    # Easily and securely send things from one computer to another
+    croc = package "croc";
     dos2unix = package "dos2unix";
     # Modern ls replacement
     eza = package "eza";
+    # A cinematic Git commit replay tool
+    gitlogue = package "gitlogue";
+    # Cross-platform API testing client for REST, GraphQL, and HTTP APIs
+    httpie = package "httpie";
     jq = package "jq";
+    # Cleans node_modules, target, build, and friends from your projects
+    kondo = package "kondo";
     ripgrep = package "ripgrep";
     # YAML/JSON/XML processor (Go implementation of yq)
     yq-go = package "yq-go";

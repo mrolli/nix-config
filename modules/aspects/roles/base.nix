@@ -8,9 +8,13 @@
 {
   den.aspects.roles.base.includes = with den.aspects; [
     bat
+    cli.croc
     cli.dos2unix
     cli.eza
+    cli.gitlogue
+    cli.httpie
     cli.jq
+    cli.kondo
     cli.ripgrep
     cli.yq-go
     direnv
