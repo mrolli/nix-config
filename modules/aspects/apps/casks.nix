@@ -11,5 +11,6 @@
     appcleaner.darwin.homebrew.casks = [ "appcleaner" ];
     # IINA media player
     iina.darwin.homebrew.casks = [ "iina" ];
+    protonvpn.darwin.homebrew.casks = [ "protonvpn" ];
   };
 }

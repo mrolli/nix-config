@@ -16,6 +16,7 @@
 
       # Extra aspects
       den.aspects.casks.alfred
+      den.aspects.casks.protonvpn
     ];
 
     darwin =
