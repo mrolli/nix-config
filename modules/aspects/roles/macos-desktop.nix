@@ -10,6 +10,7 @@
     casks.appcleaner
     casks.raycast
     ghostty
+    mas.blackmagic-disk-speed-test
     mas.ifinance
     mas.keymapp
     mas.mactracker

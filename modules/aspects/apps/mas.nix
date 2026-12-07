@@ -6,6 +6,8 @@
 { ... }:
 {
   den.aspects.mas = {
+    # Disk throughput benchmark
+    blackmagic-disk-speed-test.darwin.homebrew.masApps."Blackmagic Disk Speed Test" = 425264550;
     # Personal finance manager
     ifinance.darwin.homebrew.masApps."iFinance 5" = 1500241909;
     # ZSA keyboard layout viewer and flasher
