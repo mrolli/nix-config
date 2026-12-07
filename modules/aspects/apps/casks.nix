@@ -9,6 +9,8 @@
     # Alfred application launcher and productivity software
     alfred.darwin.homebrew.casks = [ "alfred" ];
     appcleaner.darwin.homebrew.casks = [ "appcleaner" ];
+    # Focusrite audio interface controller
+    focusrite-control-2.darwin.homebrew.casks = [ "focusrite-control-2" ];
     helium-browser.darwin.homebrew.casks = [ "helium-browser" ];
     # IINA media player
     iina.darwin.homebrew.casks = [ "iina" ];

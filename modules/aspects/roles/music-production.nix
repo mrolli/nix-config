@@ -7,6 +7,7 @@
 { den, ... }:
 {
   den.aspects.roles.music-production.includes = with den.aspects; [
+    casks.focusrite-control-2
     casks.native-access
     casks.vcv-rack
     mas.logic-pro
