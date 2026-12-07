@@ -5,6 +5,7 @@
 # The GUI is a self-updating Homebrew cask on Darwin; the CLI is installed from
 # nixpkgs-unstable. The GUI must be in `/Applications` for CLI and browser
 # integrations.
+# The Safari extension comes from the Mac App Store (`homebrew.masApps`).
 #
 # `programs.ssh.settings."*".IdentityAgent` points OpenSSH to the agent socket.
 # On macOS the path is inside the 1Password Group Containers directory; Linux
@@ -23,16 +24,13 @@
 # [SSH identities]: <../users/mrolli-ssh.md>
 # [Git signing]: <git.md#ssh-commit-signing>
 # @enddoc
-# 1Password app, CLI and SSH agent.
-# The app is a self-updating Homebrew cask on Darwin (it must live in
-# /Applications for the CLI and browser integrations); the CLI comes from
-# nixpkgs-unstable. Which SSH keys the agent offers is selected per user in
-# ~/.config/1Password/ssh/agent.toml.
-# https://developer.1password.com/docs/ssh/agent/
 { inputs, ... }:
 {
   den.aspects.onepassword = {
-    darwin.homebrew.casks = [ "1password" ];
+    darwin.homebrew = {
+      casks = [ "1password" ];
+      masApps."1Password for Safari" = 1569813296;
+    };
 
     homeManager =
       { pkgs, ... }:

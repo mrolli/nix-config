@@ -8,6 +8,7 @@ SSH agent.
 The GUI is a self-updating Homebrew cask on Darwin; the CLI is installed from
 nixpkgs-unstable. The GUI must be in `/Applications` for CLI and browser
 integrations.
+The Safari extension comes from the Mac App Store (`homebrew.masApps`).
 
 `programs.ssh.settings."*".IdentityAgent` points OpenSSH to the agent socket.
 On macOS the path is inside the 1Password Group Containers directory; Linux
