@@ -6,6 +6,8 @@
 { ... }:
 {
   den.aspects.mas = {
+    # Ad blocker for Safari
+    adguard-mini.darwin.homebrew.masApps."AdGuard Mini" = 1440147259;
     # Disk throughput benchmark
     blackmagic-disk-speed-test.darwin.homebrew.masApps."Blackmagic Disk Speed Test" = 425264550;
     # Personal finance manager
