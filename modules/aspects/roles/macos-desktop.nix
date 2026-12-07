@@ -12,6 +12,7 @@
     ghostty
     mas.ifinance
     mas.keymapp
+    mas.mactracker
     mas.purple-tree
     mas.remote-desktop
     onepassword

@@ -12,6 +12,8 @@
     keymapp.darwin.homebrew.masApps.keymapp = 6472865291;
     # Apple digital audio workstation
     logic-pro.darwin.homebrew.masApps."Logic Pro" = 634148309;
+    # Apple hardware reference database
+    mactracker.darwin.homebrew.masApps.Mactracker = 430255202;
     # Disk usage visualisation tool
     purple-tree.darwin.homebrew.masApps."Purple Tree" = 764936294;
     # Remote management of Macs on the network
