@@ -9,6 +9,7 @@
 {
   den.aspects.roles.developer.includes = with den.aspects; [
     azure-cli
+    brews.dnsglobe
     cachix
     cli.cargo
     devenv

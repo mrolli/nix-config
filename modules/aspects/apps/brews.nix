@@ -12,5 +12,7 @@
       taps = [ "id-unibe-ch/tap" ];
       brews = [ "id-unibe-ch/tap/bildschirmUniversum" ];
     };
+    # Global DNS propagation checker (TUI)
+    dnsglobe.darwin.homebrew.brews = [ "dnsglobe" ];
   };
 }
