@@ -25,6 +25,8 @@ in
     dust = package "dust";
     # Modern ls replacement
     eza = package "eza";
+    # System information tool
+    fastfetch = package "fastfetch";
     # A cinematic Git commit replay tool
     gitlogue = package "gitlogue";
     # Cross-platform API testing client for REST, GraphQL, and HTTP APIs

@@ -12,6 +12,7 @@
     cli.dos2unix
     cli.dust
     cli.eza
+    cli.fastfetch
     cli.gitlogue
     cli.httpie
     cli.jq
