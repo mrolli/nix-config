@@ -13,6 +13,7 @@
     cachix
     cli.cargo
     cli.kubectl
+    cli.powershell
     devenv
     github-cli
   ];

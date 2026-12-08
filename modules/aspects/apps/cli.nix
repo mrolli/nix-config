@@ -38,6 +38,8 @@ in
     kondo = package "kondo";
     # Kubernetes CLI
     kubectl = package "kubectl";
+    # PowerShell (pwsh)
+    powershell = package "powershell";
     # A modern replacement for ps
     procs = package "procs";
     ripgrep = package "ripgrep";
