@@ -10,6 +10,7 @@
     bat
     cli.croc
     cli.dos2unix
+    cli.dust
     cli.eza
     cli.gitlogue
     cli.httpie

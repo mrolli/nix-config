@@ -21,6 +21,8 @@ in
     # Easily and securely send things from one computer to another
     croc = package "croc";
     dos2unix = package "dos2unix";
+    # Like du but more intuitive
+    dust = package "dust";
     # Modern ls replacement
     eza = package "eza";
     # A cinematic Git commit replay tool
