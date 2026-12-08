@@ -20,6 +20,7 @@
     cli.kondo
     cli.procs
     cli.ripgrep
+    cli.tokei
     cli.yq-go
     direnv
     doggo

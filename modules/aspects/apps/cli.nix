@@ -39,6 +39,8 @@ in
     # A modern replacement for ps
     procs = package "procs";
     ripgrep = package "ripgrep";
+    # Count your code, quickly
+    tokei = package "tokei";
     # YAML/JSON/XML processor (Go implementation of yq)
     yq-go = package "yq-go";
   };
