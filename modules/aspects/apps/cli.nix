@@ -36,6 +36,8 @@ in
     jq = package "jq";
     # Cleans node_modules, target, build, and friends from your projects
     kondo = package "kondo";
+    # Kubernetes CLI
+    kubectl = package "kubectl";
     # A modern replacement for ps
     procs = package "procs";
     ripgrep = package "ripgrep";

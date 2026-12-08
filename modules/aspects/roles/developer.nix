@@ -12,6 +12,7 @@
     brews.dnsglobe
     cachix
     cli.cargo
+    cli.kubectl
     devenv
     github-cli
   ];
