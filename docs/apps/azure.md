@@ -8,7 +8,11 @@ The [Azure CLI] (`az`) and its extensions come from nixpkgs-unstable, as
 Microsoft releases often; extensions are declared here instead of installed
 with `az extension add`.
 
+On Darwin, the [Azure Developer CLI] (`azd`) comes from Microsoft's Homebrew
+tap, as it is not in nixpkgs.
+
 [Azure CLI]: <https://learn.microsoft.com/cli/azure/>
+[Azure Developer CLI]: <https://learn.microsoft.com/azure/developer/azure-developer-cli/>
 <!-- END GENERATED: azure -->
 
 <!-- GENERATED SOURCE: azure -->
