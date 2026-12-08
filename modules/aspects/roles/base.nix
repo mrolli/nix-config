@@ -13,6 +13,7 @@
     cli.dust
     cli.eza
     cli.fastfetch
+    cli.fd
     cli.gitlogue
     cli.httpie
     cli.jq

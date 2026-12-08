@@ -27,6 +27,8 @@ in
     eza = package "eza";
     # System information tool
     fastfetch = package "fastfetch";
+    # Find entries in the filesystem
+    fd = package "fd";
     # A cinematic Git commit replay tool
     gitlogue = package "gitlogue";
     # Cross-platform API testing client for REST, GraphQL, and HTTP APIs
