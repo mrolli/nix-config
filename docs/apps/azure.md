@@ -8,11 +8,13 @@ The [Azure CLI] (`az`) and its extensions come from nixpkgs-unstable, as
 Microsoft releases often; extensions are declared here instead of installed
 with `az extension add`.
 
-On Darwin, the [Azure Developer CLI] (`azd`) comes from Microsoft's Homebrew
-tap, as it is not in nixpkgs.
+On Darwin, the [Azure Developer CLI] (`azd`) and the [Azure Functions Core
+Tools] (`func`) come from Microsoft's Homebrew taps: `azd` is not in nixpkgs,
+and nixpkgs lags far behind on `func`.
 
 [Azure CLI]: <https://learn.microsoft.com/cli/azure/>
 [Azure Developer CLI]: <https://learn.microsoft.com/azure/developer/azure-developer-cli/>
+[Azure Functions Core Tools]: <https://learn.microsoft.com/azure/azure-functions/functions-run-local>
 <!-- END GENERATED: azure -->
 
 <!-- GENERATED SOURCE: azure -->
