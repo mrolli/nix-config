@@ -3,7 +3,8 @@
 #
 # The [Azure CLI] (`az`) and its extensions come from nixpkgs-unstable, as
 # Microsoft releases often; extensions are declared here instead of installed
-# with `az extension add`.
+# with `az extension add`. [kubelogin] (Azure variant) provides Entra ID
+# credentials to `kubectl` for AKS clusters.
 #
 # On Darwin, the [Azure Developer CLI] (`azd`) and the [Azure Functions Core
 # Tools] (`func`) come from Microsoft's Homebrew taps: `azd` is not in nixpkgs,
@@ -12,6 +13,7 @@
 # [Azure CLI]: <https://learn.microsoft.com/cli/azure/>
 # [Azure Developer CLI]: <https://learn.microsoft.com/azure/developer/azure-developer-cli/>
 # [Azure Functions Core Tools]: <https://learn.microsoft.com/azure/azure-functions/functions-run-local>
+# [kubelogin]: <https://azure.github.io/kubelogin/>
 # @enddoc
 { inputs, ... }:
 {
@@ -43,6 +45,7 @@
               ssh
             ]
           ))
+          pkgs.kubelogin
         ];
       };
   };
