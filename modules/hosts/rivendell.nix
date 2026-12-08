@@ -17,6 +17,7 @@
       den.aspects.brews.bildschirmUniversum
       den.aspects.casks.helium-browser
       den.aspects.casks.windows-app
+      den.aspects.mas.delinea-password-filler
     ];
 
     darwin =

@@ -10,6 +10,8 @@
     adguard-mini.darwin.homebrew.masApps."AdGuard Mini" = 1440147259;
     # Disk throughput benchmark
     blackmagic-disk-speed-test.darwin.homebrew.masApps."Blackmagic Disk Speed Test" = 425264550;
+    # Secret Server credential filler for Safari (work)
+    delinea-password-filler.darwin.homebrew.masApps."Delinea Web Password Filler" = 1543686606;
     # Personal finance manager
     ifinance.darwin.homebrew.masApps."iFinance 5" = 1500241909;
     # ZSA keyboard layout viewer and flasher
