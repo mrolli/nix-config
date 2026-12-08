@@ -36,6 +36,8 @@ in
     jq = package "jq";
     # Cleans node_modules, target, build, and friends from your projects
     kondo = package "kondo";
+    # A modern replacement for ps
+    procs = package "procs";
     ripgrep = package "ripgrep";
     # YAML/JSON/XML processor (Go implementation of yq)
     yq-go = package "yq-go";

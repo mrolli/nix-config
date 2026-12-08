@@ -18,6 +18,7 @@
     cli.httpie
     cli.jq
     cli.kondo
+    cli.procs
     cli.ripgrep
     cli.yq-go
     direnv
