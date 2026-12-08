@@ -22,6 +22,7 @@
     cli.ripgrep
     cli.tokei
     cli.watch
+    cli.xidel
     cli.yq-go
     direnv
     doggo
