@@ -6,6 +6,13 @@
       homebrew = {
         enable = true;
         enableZshIntegration = true;
+
+        # `brew trust` keeps its store in $XDG_CONFIG_HOME/homebrew/trust.json,
+        # or ~/.homebrew/trust.json if unset. Activation runs `brew bundle`
+        # under sudo without the user's XDG vars, so pass XDG_CONFIG_HOME
+        # explicitly: shell and activation then share one trust store.
+        onActivation.extraEnv.XDG_CONFIG_HOME =
+          config.home-manager.users.${config.homebrew.user}.xdg.configHome;
       };
 
       # Node tooling is managed by Nix, not brew. Brew strips non-HOMEBREW_*

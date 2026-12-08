@@ -19,9 +19,17 @@
 {
   den.aspects.azure = {
     darwin.homebrew = {
+      # Trust whole taps: upgrading a versioned formula (`…@4`) also loads its
+      # unversioned sibling from the same tap.
       taps = [
-        "azure/azd"
-        "azure/functions"
+        {
+          name = "azure/azd";
+          trusted = true;
+        }
+        {
+          name = "azure/functions";
+          trusted = true;
+        }
       ];
       brews = [
         "azure/azd/azd"

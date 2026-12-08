@@ -72,11 +72,24 @@ in the same entry. The lists merge across aspects, so no central tap list is
 needed. Declaring the tap matters: with `onActivation.cleanup` enabled,
 `brew bundle` untaps every tap missing from the Brewfile.
 
+Homebrew refuses to load anything from a third-party tap that is not
+trusted. Mark the tap itself as trusted (`trusted = true`), not only the
+entry: loading one formula can load others from the same tap, e.g. upgrading
+`foo@4` also reads `foo`. Trust is stored in
+`$XDG_CONFIG_HOME/homebrew/trust.json`; the `homebrew` core aspect passes
+`XDG_CONFIG_HOME` to activation, so `brew trust` in a shell and `brew bundle`
+during a switch use the same file.
+
 ```nix
 # modules/aspects/apps/casks.nix
 den.aspects.casks = {
   foo.darwin.homebrew = {
-    taps = [ "user/tap" ];
+    taps = [
+      {
+        name = "user/tap";
+        trusted = true;
+      }
+    ];
     casks = [ "user/tap/foo" ];
   };
 };
@@ -84,7 +97,12 @@ den.aspects.casks = {
 # modules/aspects/apps/brews.nix
 den.aspects.brews = {
   bar.darwin.homebrew = {
-    taps = [ "user/tap" ];
+    taps = [
+      {
+        name = "user/tap";
+        trusted = true;
+      }
+    ];
     brews = [ "user/tap/bar" ];
   };
 };

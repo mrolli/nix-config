@@ -9,7 +9,12 @@
 {
   den.aspects.brews = {
     bildschirmUniversum.darwin.homebrew = {
-      taps = [ "id-unibe-ch/tap" ];
+      taps = [
+        {
+          name = "id-unibe-ch/tap";
+          trusted = true;
+        }
+      ];
       brews = [ "id-unibe-ch/tap/bildschirmUniversum" ];
     };
     # Global DNS propagation checker (TUI)
