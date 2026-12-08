@@ -21,6 +21,7 @@
     cli.procs
     cli.ripgrep
     cli.tokei
+    cli.watch
     cli.yq-go
     direnv
     doggo

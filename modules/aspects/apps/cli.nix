@@ -41,6 +41,8 @@ in
     ripgrep = package "ripgrep";
     # Count your code, quickly
     tokei = package "tokei";
+    # Run commands periodically
+    watch = package "watch";
     # YAML/JSON/XML processor (Go implementation of yq)
     yq-go = package "yq-go";
   };
