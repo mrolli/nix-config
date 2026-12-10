@@ -189,7 +189,7 @@ let
             zstyle ':completion:*' squeeze-slashes true
             zstyle ':completion:*' complete-options true
             zstyle ':completion:*' rehash true
-            zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
+            zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always --icons=always --group-directories-first $realpath'
           '')
 
           (lib.mkOrder 800 ''
