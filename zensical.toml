@@ -26,6 +26,7 @@ nav = [
     { "1Password" = "apps/onepassword.md" },
     { "Cachix" = "apps/cachix.md" },
     { "Claude Code" = "apps/claude-code.md" },
+    { "eza" = "apps/eza.md" },
     { "Git" = "apps/git.md" },
     { "GitHub Copilot CLI" = "apps/github-copilot-cli.md" },
     { "Neovim" = "apps/neovim.md" },

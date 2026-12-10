@@ -96,14 +96,6 @@ let
           vi = "$EDITOR";
           vim = "$EDITOR";
 
-          # Use eza instead of ls if available
-          ls = "eza --icons --group-directories-first";
-          la = "eza -a -g --icons --group-directories-first";
-          ld = "eza -D -a -g --icons";
-          ll = "eza -lahg --icons --git --group-directories-first";
-          lt = "eza --tree --level=2 --icons";
-          tree = "eza --tree --icons";
-
           # Always enable colors for *grep outputs
           grep = "grep --color=auto";
           fgrep = "fgrep --color=auto";
@@ -189,7 +181,7 @@ let
             zstyle ':completion:*' squeeze-slashes true
             zstyle ':completion:*' complete-options true
             zstyle ':completion:*' rehash true
-            zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always --icons=always --group-directories-first $realpath'
+            zstyle ':fzf-tab:complete:cd:*' fzf-preview 'LS_COLORS= eza -1 --color=always --icons=always --group-directories-first $realpath'
           '')
 
           (lib.mkOrder 800 ''

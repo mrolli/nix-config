@@ -23,8 +23,6 @@ in
     dos2unix = package "dos2unix";
     # Like du but more intuitive
     dust = package "dust";
-    # Modern ls replacement
-    eza = package "eza";
     # System information tool
     fastfetch = package "fastfetch";
     # Find entries in the filesystem

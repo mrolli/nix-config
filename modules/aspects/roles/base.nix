@@ -11,7 +11,6 @@
     cli.croc
     cli.dos2unix
     cli.dust
-    cli.eza
     cli.fastfetch
     cli.fd
     cli.gitlogue
@@ -28,6 +27,7 @@
     doggo
     editorconfig
     environment
+    eza
     fzf
     git
     glow
