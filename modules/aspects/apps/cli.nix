@@ -41,6 +41,19 @@ in
     # A modern replacement for ps
     procs = package "procs";
     ripgrep = package "ripgrep";
+    # Telnet client only: the rest of inetutils (ifconfig, ping, logger, …)
+    # would shadow the macOS tools, and its ifconfig breaks on macOS.
+    telnet.homeManager =
+      { pkgs, ... }:
+      {
+        home.packages = [
+          (pkgs.runCommand "telnet-${pkgs.inetutils.version}" { } ''
+            mkdir -p $out/bin $out/share/man/man1
+            ln -s ${pkgs.inetutils}/bin/telnet $out/bin/telnet
+            ln -s ${pkgs.inetutils.man}/share/man/man1/telnet.1.gz $out/share/man/man1/telnet.1.gz
+          '')
+        ];
+      };
     # Count your code, quickly
     tokei = package "tokei";
     # Run commands periodically

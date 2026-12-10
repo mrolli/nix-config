@@ -19,6 +19,7 @@
     cli.kondo
     cli.procs
     cli.ripgrep
+    cli.telnet
     cli.tokei
     cli.watch
     cli.xidel
