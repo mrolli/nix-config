@@ -85,3 +85,17 @@ hosts used for making music.
 <!-- GENERATED SOURCE: roles-music-production -->
 [Source: `modules/aspects/roles/music-production.nix`](https://github.com/mrolli/nix-config/blob/HEAD/modules/aspects/roles/music-production.nix)
 <!-- END GENERATED SOURCE: roles-music-production -->
+
+## `roles.gaming`
+
+<!-- BEGIN GENERATED: roles-gaming -->
+<!-- Generated from modules/aspects/roles/gaming.nix; edit the marked Nix block instead. -->
+Role: games and game platforms.
+
+Game launchers and stores. Include on hosts used for gaming; no host does
+yet.
+<!-- END GENERATED: roles-gaming -->
+
+<!-- GENERATED SOURCE: roles-gaming -->
+[Source: `modules/aspects/roles/gaming.nix`](https://github.com/mrolli/nix-config/blob/HEAD/modules/aspects/roles/gaming.nix)
+<!-- END GENERATED SOURCE: roles-gaming -->

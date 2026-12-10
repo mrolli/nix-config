@@ -18,6 +18,8 @@
     native-access.darwin.homebrew.casks = [ "native-access" ];
     protonvpn.darwin.homebrew.casks = [ "protonvpn" ];
     raycast.darwin.homebrew.casks = [ "raycast" ];
+    # Game distribution platform; nixpkgs' steam is Linux-only
+    steam.darwin.homebrew.casks = [ "steam" ];
     # Open-source virtual modular synthesiser; the nixpkgs build targets Linux
     vcv-rack.darwin.homebrew.casks = [ "vcv-rack" ];
     windows-app.darwin.homebrew.casks = [ "windows-app" ];
