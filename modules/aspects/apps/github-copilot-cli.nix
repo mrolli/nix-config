@@ -131,6 +131,11 @@
             ];
             tools = [ "*" ];
           };
+          aws-knowledge-mcp = {
+            type = "http";
+            url = "https://knowledge-mcp.global.api.aws";
+            tools = [ "*" ];
+          };
           terraform-mcp-server = {
             type = "local";
             command = lib.getExe pkgs.terraform-mcp-server;
