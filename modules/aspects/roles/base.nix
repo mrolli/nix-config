@@ -8,6 +8,7 @@
 {
   den.aspects.roles.base.includes = with den.aspects; [
     bat
+    brews.mas
     cli.croc
     cli.dos2unix
     cli.dust

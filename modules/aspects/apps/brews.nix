@@ -19,5 +19,7 @@
     };
     # Global DNS propagation checker (TUI)
     dnsglobe.darwin.homebrew.brews = [ "dnsglobe" ];
+    # Mac App Store CLI; brew bundle uses it for masApps
+    mas.darwin.homebrew.brews = [ "mas" ];
   };
 }
