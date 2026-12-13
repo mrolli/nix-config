@@ -8,17 +8,37 @@ Commands use `<host>` for the Den host name (the key in
 `modules/flake/den-hosts.nix`, e.g. `rivendell` or `galadriel`), not the
 macOS hostname.
 
+## 0. Before reinstalling: back up local state
+
+Only what is committed and pushed comes back from this repository. Before
+wiping a Mac, save what exists only on its disk:
+
+- The sops host key `~/.config/sops/age/keys.txt` (see step 5). Without it,
+  all secrets must be re-encrypted for a new key.
+- Untracked files, stashes, and unpushed branches in this checkout and other
+  local clones: `git status`, `git stash list`, `git branch -vv`.
+- Config files not managed by Nix, e.g. try-outs in `~/.config`.
+- App data without cloud sync, e.g. game saves outside Steam Cloud.
+
+Check: every item is on a backup disk or pushed.
+
 ## 1. Prepare macOS
 
 1. Finish the macOS setup assistant, sign in to the Apple ID, and apply all
    software updates.
-2. Install the Command Line Tools (provides `git`):
+2. Open the App Store and sign in there too. `mas` cannot sign in by itself;
+   without it, the Mac App Store apps fail to install during the first switch.
+3. Grant Full Disk Access to Terminal.app (System Settings → Privacy &
+   Security → Full Disk Access). Activation writes preferences of sandboxed
+   apps; without access it skips them with a warning, and a second switch is
+   needed.
+4. Install the Command Line Tools (provides `git`):
 
    ```sh
    xcode-select --install
    ```
 
-3. Install [Homebrew]. nix-darwin manages the brews and casks, but does not
+5. Install [Homebrew]. nix-darwin manages the brews and casks, but does not
    install Homebrew itself:
 
    ```sh
@@ -152,7 +172,7 @@ Some other logins are not managed by this repository:
 1. Authenticate CLI tools that keep their own tokens, e.g. `gh auth login`
    and `az login`.
 2. Grant permissions macOS asks for (Full Disk Access, Accessibility) to the
-   terminal and the apps that need them.
+   apps that need them, including the terminal installed by the switch.
 
 ## 8. Day-to-day switching
 
