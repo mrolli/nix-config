@@ -23,6 +23,8 @@ in
     dos2unix = package "dos2unix";
     # Like du but more intuitive
     dust = package "dust";
+    # Tool to read and write EXIF metadata
+    exiftool = package "exiftool";
     # System information tool
     fastfetch = package "fastfetch";
     # Find entries in the filesystem

@@ -12,6 +12,7 @@
     cli.croc
     cli.dos2unix
     cli.dust
+    cli.exiftool
     cli.fastfetch
     cli.fd
     cli.gitlogue
