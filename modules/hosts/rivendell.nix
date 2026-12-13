@@ -28,7 +28,7 @@
 
         homebrew = {
           # Remove packages not managed here
-          #onActivation.cleanup = "uninstall";
+          onActivation.cleanup = "uninstall";
         };
       };
   };
