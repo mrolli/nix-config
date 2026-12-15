@@ -17,6 +17,10 @@ wiping a Mac, save what exists only on its disk:
   all secrets must be re-encrypted for a new key.
 - Untracked files, stashes, and unpushed branches in this checkout and other
   local clones: `git status`, `git stash list`, `git branch -vv`.
+- The zsh history `~/.local/share/zsh/zhistory` (see step 8).
+- A Raycast export (`.rayconfig`, via "Export Settings & Data"): hotkeys,
+  aliases, extensions and snippets live in Raycast's encrypted database, not
+  in this repository. Keep its password in 1Password.
 - Config files not managed by Nix, e.g. try-outs in `~/.config`.
 - App data without cloud sync, e.g. game saves outside Steam Cloud.
 
@@ -173,8 +177,35 @@ Some other logins are not managed by this repository:
    and `az login`.
 2. Grant permissions macOS asks for (Full Disk Access, Accessibility) to the
    apps that need them, including the terminal installed by the switch.
+3. Restore the Raycast export with "Import Settings & Data".
 
-## 8. Day-to-day switching
+## 8. Restore shell history
+
+Restore the zsh history after the first switch; before it, zsh still uses the
+macOS default `~/.zsh_history` and ignores the restored file.
+
+Every running zsh keeps its history in memory. When the file outgrows the
+size limit, zsh rewrites it from that memory, so a shell started before the
+restore can overwrite the restored entries. Restore from a single shell that
+no longer writes history:
+
+1. Quit all terminal apps and editor terminals except one terminal window.
+2. In that window:
+
+   ```sh
+   pgrep -lx zsh   # only this shell is left
+   unset HISTFILE  # this shell no longer writes history
+   cp <backup>/zhistory ~/.local/share/zsh/zhistory
+   chmod 600 ~/.local/share/zsh/zhistory
+   exit
+   ```
+
+Commands run between the first switch and the restore are lost.
+
+Check: in a new terminal, `fc -l 1 | wc -l` is close to the line count of the
+backup, and the up arrow finds old commands.
+
+## 9. Day-to-day switching
 
 From now on, apply changes with the helper; it builds, shows a summary, and
 asks before switching:
