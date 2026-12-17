@@ -20,6 +20,9 @@
       den.aspects.mas.delinea-password-filler
     ];
 
+    # English UI with Swiss region formats; other hosts default to de-CH.
+    homeManager.macos.locale = "en-CH";
+
     darwin =
       { ... }:
       {
