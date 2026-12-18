@@ -16,5 +16,6 @@
     cli.powershell
     devenv
     github-cli
+    spc
   ];
 }

@@ -33,6 +33,10 @@
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
+    # SPC is the University of Bern ServiceNow CLI and TUI.
+    spc.url = "github:id-unibe-ch/spc";
+    spc.inputs.nixpkgs.follows = "nixpkgs";
+
     # Third-party Copilot CLI skills, pinned as plain source trees and linked
     # into ~/.config/copilot/skills by modules/aspects/apps/github-copilot-cli.nix.
     skill-nixos-management = {

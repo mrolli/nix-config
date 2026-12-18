@@ -406,7 +406,8 @@
         "skill-nixomatic": "skill-nixomatic",
         "skill-nixos-best-practices": "skill-nixos-best-practices",
         "skill-nixos-management": "skill-nixos-management",
-        "sops-nix": "sops-nix"
+        "sops-nix": "sops-nix",
+        "spc": "spc"
       }
     },
     "skill-nixomatic": {
@@ -474,6 +475,26 @@
       "original": {
         "owner": "Mic92",
         "repo": "sops-nix",
+        "type": "github"
+      }
+    },
+    "spc": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797597629,
+        "narHash": "sha256-2r1XqqXo6QvSkqfGUkKYtFvtom5y9hzgiwIz9z1VnoA=",
+        "owner": "id-unibe-ch",
+        "repo": "spc",
+        "rev": "e4e3186db6ebb2573032804a9675e3e75c71e7db",
+        "type": "github"
+      },
+      "original": {
+        "owner": "id-unibe-ch",
+        "repo": "spc",
         "type": "github"
       }
     },
