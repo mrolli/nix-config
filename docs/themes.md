@@ -75,3 +75,23 @@ Gruvbox Material's `original` palette does not replace Gruvbox:
 
 [morhetz/gruvbox]: https://github.com/morhetz/gruvbox
 [sainnhe/gruvbox-material]: https://github.com/sainnhe/gruvbox-material
+
+<!-- BEGIN GENERATED: theme -->
+<!-- Generated from modules/aspects/core/theme.nix; edit the marked Nix block instead. -->
+## Choosing a theme
+
+Every Home Manager user has the option `theme.name`, set in the user
+aspect, e.g. `modules/users/mrolli.nix`:
+
+```nix
+homeManager.theme.name = "gruvbox-material-dark-soft";
+```
+
+Apps read the chosen theme from the read-only `config.theme.current`
+(`colors`, `ansi`, `palette`, `appearance`, …). Switching means changing the
+name and rebuilding; running apps pick it up on reload or restart.
+<!-- END GENERATED: theme -->
+
+<!-- GENERATED SOURCE: theme -->
+[Source: `modules/aspects/core/theme.nix`](https://github.com/mrolli/nix-config/blob/HEAD/modules/aspects/core/theme.nix)
+<!-- END GENERATED SOURCE: theme -->

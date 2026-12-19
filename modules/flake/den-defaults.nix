@@ -16,6 +16,9 @@
       den.batteries.define-user
       den.batteries.hostname
 
+      # Colour theme option (`theme.name`) for every Home Manager user.
+      den.aspects.theme
+
       # Record the den host name (flake attribute) in the Darwin system
       # closure (/run/current-system/darwin-host), so
       # scripts/darwin-switch-summary.sh can find its configuration without
