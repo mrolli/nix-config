@@ -176,8 +176,8 @@ To debug a specific value and find out, what it is computed to, i.e.
 ```bash
 # Print the hostname of a host
 nix eval .#darwinConfigurations.<host>.config.networking.hostName
-# Print the settings of Ghostty of a host
-nix eval --json .#darwinConfigurations.<host>.config.home-manager.users.mrolli.programs.ghostty.settings | jq
+# Print the Starship settings of a host
+nix eval --json .#darwinConfigurations.<host>.config.home-manager.users.mrolli.programs.starship.settings | jq
 ```
 
 ## Validation

@@ -36,7 +36,7 @@ Roles and hosts include the entry individually, like any other aspect:
 
 ```nix
 den.aspects.roles.macos-desktop.includes = with den.aspects; [
-  ghostty
+  casks.raycast
   mas.keymapp
 ];
 ```

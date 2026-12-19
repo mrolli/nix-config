@@ -33,7 +33,6 @@ nav = [
     { "direnv" = "apps/direnv.md" },
     { "eza" = "apps/eza.md" },
     { "fzf" = "apps/fzf.md" },
-    { "Ghostty" = "apps/ghostty.md" },
     { "Git" = "apps/git.md" },
     { "GitHub CLI" = "apps/github-cli.md" },
     { "GitHub Copilot CLI" = "apps/github-copilot-cli.md" },

@@ -77,8 +77,7 @@
             git
             git-filter-repo
             gh
-            # ncurses also ships terminfo for ghostty; let ghostty's own entry win.
-            (lib.lowPrio ncurses)
+            ncurses
             openssl
             pandoc
             pdfTex

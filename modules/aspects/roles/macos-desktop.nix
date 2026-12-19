@@ -9,7 +9,6 @@
   den.aspects.roles.macos-desktop.includes = with den.aspects; [
     casks.appcleaner
     casks.raycast
-    ghostty
     mas.adguard-mini
     mas.blackmagic-disk-speed-test
     mas.ifinance
