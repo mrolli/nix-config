@@ -22,6 +22,7 @@ nav = [
   { "Secrets management" = "secrets-management.md" },
   { "Design patterns" = "design-patterns.md" },
   { "Roles" = "roles.md" },
+  { "Themes" = "themes.md" },
   { "Applications" = [
     { "1Password" = "apps/onepassword.md" },
     { "asciinema" = "apps/asciinema.md" },

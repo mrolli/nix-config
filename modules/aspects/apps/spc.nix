@@ -7,7 +7,7 @@
   den.aspects.spc.homeManager =
     { pkgs, ... }:
     let
-      palette = import ../../_lib/gruvbox-palette.nix;
+      palette = (import ../../_lib/themes).gruvbox-dark-hard.palette;
     in
     {
       home.packages = [ inputs.spc.packages.${pkgs.stdenv.hostPlatform.system}.default ];
