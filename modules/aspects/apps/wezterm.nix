@@ -35,7 +35,18 @@
     darwin.homebrew.casks = [ "wezterm@nightly" ];
 
     homeManager =
-      { lib, pkgs, ... }:
+      {
+        config,
+        lib,
+        pkgs,
+        ...
+      }:
+      let
+        theme = config.theme.current;
+        hex = c: "#${c}";
+        c = builtins.mapAttrs (_: hex) theme.colors;
+        ansi = map hex theme.ansi;
+      in
       {
         # Not using programs.wezterm: its package option is not nullable.
         programs.zsh.initContent = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin ''
@@ -49,6 +60,30 @@
 
         xdg.configFile = {
           "wezterm/wezterm.lua".source = ./wezterm/wezterm.lua;
+          # Colour scheme from theme.name, in WezTerm's default scheme dir.
+          "wezterm/colors/${theme.name}.toml".source =
+            (pkgs.formats.toml { }).generate "wezterm-${theme.name}.toml"
+              {
+                colors = {
+                  ansi = lib.sublist 0 8 ansi;
+                  brights = lib.sublist 8 8 ansi;
+                  background = c.bg;
+                  foreground = c.fg;
+                  cursor_bg = c.fg;
+                  cursor_border = c.fg;
+                  cursor_fg = c.bg;
+                  selection_bg = c.selection_bg;
+                  selection_fg = c.fg;
+                };
+                metadata.name = theme.name;
+              };
+          # Theme name and colours for wezterm.lua and the status bar.
+          "wezterm/theme.lua".text =
+            "return "
+            + lib.generators.toLua { } {
+              inherit (theme) name;
+              colors = c;
+            };
           "wezterm/keybindings.lua".source = ./wezterm/keybindings.lua;
           "wezterm/plugins/statusbar.lua".source = ./wezterm/plugins/statusbar.lua;
           "wezterm/plugins/trackinfo.lua".source = ./wezterm/plugins/trackinfo.lua;

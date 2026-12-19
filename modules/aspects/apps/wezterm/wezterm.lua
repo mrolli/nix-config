@@ -1,6 +1,7 @@
 -- Pull in the wezterm API
 local wezterm = require("wezterm")
 local keybindings = require("keybindings")
+local theme = require("theme")
 local trackinfo = require("plugins.trackinfo")
 local weather = require("plugins.weather")
 local statusbar = require("plugins.statusbar")
@@ -42,7 +43,7 @@ table.insert(config.hyperlink_rules, {
 config.audible_bell = "Disabled"
 config.window_decorations = "RESIZE"
 config.tab_bar_at_bottom = true
-config.color_scheme = "Gruvbox dark, soft (base16)"
+config.color_scheme = theme.name
 config.font = wezterm.font_with_fallback({
   "JetBrains Mono",
   { family = "Symbols Nerd Font Mono", scale = 0.8 },
@@ -56,19 +57,19 @@ config.scrollback_lines = 10000
 config.window_frame = {
   font = wezterm.font({ family = "Roboto", weight = "Regular" }),
   font_size = 14.0,
-  active_titlebar_bg = "#3c3836",
-  inactive_titlebar_bg = "#3c3836",
+  active_titlebar_bg = theme.colors.bg1,
+  inactive_titlebar_bg = theme.colors.bg1,
 }
 
 config.colors = {
   tab_bar = {
     active_tab = {
-      bg_color = "#d79921",
-      fg_color = "#3c3836",
+      bg_color = theme.colors.yellow,
+      fg_color = theme.colors.bg1,
     },
     inactive_tab = {
-      bg_color = "#504945",
-      fg_color = "#ebdbb2",
+      bg_color = theme.colors.bg2,
+      fg_color = theme.colors.fg,
     },
   },
 }

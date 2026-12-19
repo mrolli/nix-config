@@ -1,4 +1,5 @@
 local wezterm = require("wezterm")
+local theme = require("theme")
 
 local M = {}
 
@@ -14,18 +15,18 @@ M.config = {
 
   -- Color palette for the backgrounds of each cell
   colors_bg = {
-    "#3c3836",
-    "#504945",
-    "#d79921",
-    "#fe8019",
+    theme.colors.bg1,
+    theme.colors.bg2,
+    theme.colors.yellow,
+    theme.colors.orange,
   },
 
   -- Foreground color for the text across the fade
   colors_fg = {
-    "#ebdbb2",
-    "#ebdbb2",
-    "#3c3836",
-    "#3c3836",
+    theme.colors.fg,
+    theme.colors.fg,
+    theme.colors.bg1,
+    theme.colors.bg1,
   },
 }
 
