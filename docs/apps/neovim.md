@@ -11,6 +11,13 @@ Spell additions are symlinked out of the Nix store to the live checkout so
 The aspect also overrides the `diff` Tree-sitter parser: the pinned
 `lazyvim-nix` queries require a parser revision newer than its current
 manifest. Remove the override when the upstream manifest is coherent.
+
+The colorscheme follows `theme.name`. Each theme family uses its upstream
+plugin: sainnhe's `gruvbox-material` for `gruvbox-material-*`, and
+`ellisonleao/gruvbox.nvim` (a port of morhetz's palette) for `gruvbox-*`.
+The generated `nvim/lua/theme.lua` names the family and variant. To support
+another family, add its plugin spec and colorscheme name to
+`lazyvim/plugins/colorscheme.lua`.
 See the [Home Manager LazyVim module] and [LazyVim] documentation for
 configuring the editor.
 
