@@ -353,8 +353,15 @@ in
     bg1 = p.bg1;
     bg2 = p.bg3;
     bg3 = p.bg5;
+    # Text scale like Gruvbox: fg0 strongest … fg_dim weakest.
+    fg0 = p.fg1;
     fg = p.fg0;
+    fg2 = p.fg0;
+    # Not upstream: halfway between fg and fg_dim, as Gruvbox's fg3 is.
+    fg3 = mid p.fg0 p.grey2;
     fg_dim = p.grey2;
+    # Equals Gruvbox's bg4 in dark and light.
+    bg4 = p.grey0;
     gray = p.grey1;
     inherit (p)
       red

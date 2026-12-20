@@ -167,8 +167,12 @@ in
       aqua
       orange
       ;
+    fg0 = r.fg0;
     fg = r.fg1;
+    fg2 = r.fg2;
+    fg3 = r.fg3;
     fg_dim = r.fg4;
+    bg4 = r.bg4;
     # `Visual` uses bg3.
     selection_bg = r.bg3;
   };

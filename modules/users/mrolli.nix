@@ -3,7 +3,7 @@
   den.aspects.mrolli = {
     homeManager = {
       home.preferXdgDirectories = true;
-      theme.name = "gruvbox-dark-soft";
+      theme.name = "gruvbox-material-original-dark-soft";
     };
 
     # Apps come from the host's roles (modules/aspects/roles) via host-aspects.

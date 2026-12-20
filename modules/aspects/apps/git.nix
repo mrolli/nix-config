@@ -30,6 +30,10 @@
       pkgs,
       ...
     }:
+    let
+      theme = config.theme.current;
+      c = builtins.mapAttrs (_: v: "#${v}") theme.colors;
+    in
     {
       programs.git.enable = true;
 
@@ -181,13 +185,15 @@
           features = "mychama";
           interactive.keep-plus-minus-markers = false;
           mychama = {
-            # Based on theme chamaleon with little changes
-            dark = true;
+            # Based on theme chamaleon with little changes; colours from
+            # theme.name.
+            dark = theme.appearance == "dark";
             navigate = true;
             line-numbers = true;
             side-by-side = false;
             keep-plus-minus-markers = false;
-            syntax-theme = "gruvbox-dark";
+            # Same as bat; "ansi" when bat is not enabled.
+            syntax-theme = config.programs.bat.config.theme or "ansi";
             file-style = "bright-yellow bold";
             file-decoration-style = "bright-yellow ul";
             file-added-label = "[+]";
@@ -202,23 +208,23 @@
             line-numbers-right-style = "green";
             line-numbers-minus-style = "red italic black";
             line-numbers-plus-style = "green italic black";
-            line-numbers-zero-style = "#434C5E italic";
+            line-numbers-zero-style = "${c.bg3} italic";
             minus-style = "bold red";
-            minus-emph-style = "bold #202020 #FF5555";
+            minus-emph-style = "bold ${c.bg} ${c.red}";
             minus-non-emph-style = "bold";
             plus-style = "bold green";
-            plus-emph-style = "bold #202020 #50FA7B";
+            plus-emph-style = "bold ${c.bg} ${c.green}";
             plus-non-emph-style = "bold";
-            zero-style = "#a89984 italic";
+            zero-style = "${c.fg_dim} italic";
             blame-code-style = "syntax";
             blame-format = "{author:<18} ({commit:>9}) {timestamp:^16}";
-            blame-palette = "#2E3440 #3B4252 #434C5E #4C566A";
+            blame-palette = "${c.bg} ${c.bg1} ${c.bg2} ${c.bg3}";
             merge-conflict-begin-symbol = "~";
             merge-conflict-end-symbol = "~";
-            merge-conflict-ours-diff-header-style = "#F1FA8C bold";
-            merge-conflict-ours-diff-header-decoration-style = "#434C5E box";
-            merge-conflict-theirs-diff-header-style = "#F1FA8C bold";
-            merge-conflict-theirs-diff-header-decoration-style = "#434C5E box";
+            merge-conflict-ours-diff-header-style = "${c.yellow} bold";
+            merge-conflict-ours-diff-header-decoration-style = "${c.bg3} box";
+            merge-conflict-theirs-diff-header-style = "${c.yellow} bold";
+            merge-conflict-theirs-diff-header-decoration-style = "${c.bg3} box";
           };
         };
       };

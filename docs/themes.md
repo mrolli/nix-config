@@ -48,8 +48,13 @@ Gruvbox Material's default palette `material` carries no palette word.
 
 Colours are hex strings without `#`, e.g. `"1d2021"`.
 
-`colors` keys: `bg`, `bg1`, `bg2`, `bg3`, `fg`, `fg_dim`, `gray`, `red`,
+`colors` keys: `bg`, `bg1` … `bg4` (darkest to lightest in dark themes), `fg0`,
+`fg`, `fg2`, `fg3`, `fg_dim` (strongest to weakest text), `gray`, `red`,
 `green`, `yellow`, `blue`, `purple`, `aqua`, `orange`, `selection_bg`.
+
+Gruvbox Material has fewer text shades: `fg0` is its `fg1`, `fg` and `fg2` are
+its `fg0`, `bg4` is its `grey0`; `fg3` is derived halfway between `fg` and
+`fg_dim`, as in Gruvbox.
 
 `modules/_lib/themes/default.nix` checks every theme for these keys, hex values
 and 16 `ansi` entries; a broken theme fails evaluation.
@@ -61,6 +66,14 @@ and 16 `ansi` entries; a broken theme fails evaluation.
 - `gruvbox-material.nix`: the tables of `gruvbox_material#get_palette` and the
   terminal mapping of `colors/gruvbox-material.vim`.
 - `default.nix`: builds all variants and aliases, validates them.
+- `tmtheme-rules.nix`: the 126 rules of bat's built-in `gruvbox-dark`
+  ([gruvbox-tmTheme], MIT), with each colour replaced by its theme key.
+- `tmtheme.nix`: turns the rules and a theme into a `.tmTheme` file (TextMate
+  format). bat uses it for every theme; delta reuses bat's theme. Only one rule
+  differs from the original: the PlainTasks header background, which has no
+  palette colour.
+
+[gruvbox-tmTheme]: https://github.com/subnut/gruvbox-tmTheme
 
 ## Muted colours
 
