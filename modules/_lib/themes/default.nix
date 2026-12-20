@@ -7,6 +7,7 @@ let
     ./gruvbox.nix
     ./gruvbox-material.nix
     ./catppuccin.nix
+    ./tokyonight.nix
   ];
 
   themeList = builtins.concatMap (f: f.themes) families;

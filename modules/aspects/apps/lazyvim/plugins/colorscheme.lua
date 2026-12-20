@@ -7,6 +7,7 @@ local colorschemes = {
   ["gruvbox-material"] = "gruvbox-material",
   gruvbox = "gruvbox",
   catppuccin = "catppuccin",
+  tokyonight = "tokyonight",
 }
 
 local colorscheme = colorschemes[theme.family]
@@ -58,6 +59,14 @@ return {
     priority = 1000,
     opts = {
       flavour = theme.variant.flavor,
+    },
+  },
+  -- Tokyo Night; LazyVim ships it lazy with priority 1000
+  -- see https://github.com/folke/tokyonight.nvim
+  {
+    "folke/tokyonight.nvim",
+    opts = {
+      style = theme.variant.style,
     },
   },
   {

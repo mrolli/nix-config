@@ -15,7 +15,8 @@ manifest. Remove the override when the upstream manifest is coherent.
 The colorscheme follows `theme.name`. Each theme family uses its upstream
 plugin: sainnhe's `gruvbox-material` for `gruvbox-material-*`,
 `ellisonleao/gruvbox.nvim` (a port of morhetz's palette) for `gruvbox-*`,
-and `catppuccin/nvim` for `catppuccin-*`.
+`catppuccin/nvim` for `catppuccin-*`, and `folke/tokyonight.nvim` for
+`tokyonight-*`.
 The generated `nvim/lua/theme.lua` names the family and variant. To support
 another family, add its plugin spec and colorscheme name to
 `lazyvim/plugins/colorscheme.lua`.

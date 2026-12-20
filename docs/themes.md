@@ -20,6 +20,7 @@ by `theme.name`; see [Choosing a theme](#choosing-a-theme).
 | Gruvbox Material, `mix` | `gruvbox-material-mix-{dark,light}-{hard,medium,soft}` | [sainnhe/gruvbox-material] |
 | Gruvbox Material, `original` | `gruvbox-material-original-{dark,light}-{hard,medium,soft}` | [sainnhe/gruvbox-material] |
 | Catppuccin | `catppuccin-{latte,frappe,macchiato,mocha}` (latte is light) | [catppuccin/palette] |
+| Tokyo Night | `tokyonight-{night,storm,moon,day}` (day is light) | [folke/tokyonight.nvim] |
 
 Aliases name the upstream defaults:
 
@@ -37,7 +38,7 @@ Gruvbox Material's default palette `material` carries no palette word.
 | Key | Content |
 | --- | --- |
 | `name` | Theme name, as listed above |
-| `family` | `gruvbox`, `gruvbox-material` or `catppuccin` |
+| `family` | `gruvbox`, `gruvbox-material`, `catppuccin` or `tokyonight` |
 | `appearance` | `dark` or `light` |
 | `variant` | Family-specific upstream settings; see [Variants](#variants) |
 | `source` | Upstream repository |
@@ -62,6 +63,12 @@ Catppuccin maps after its style guide: `bg` … `bg3` are `base`, `surface0` …
 `overlay2` (comments); `purple`, `aqua`, `orange` are `mauve`, `teal`, `peach`.
 `selection_bg` is `overlay2` at 25 % over `base`, made opaque.
 
+Tokyo Night: `bg` … `bg4` are `bg`, `bg_highlight`, `fg_gutter`,
+`terminal_black`, `dark3`; `fg0` and `fg` are `fg`, `fg2` is `fg_dark`, `fg3`
+is derived halfway between `fg_dark` and `dark5`, `fg_dim` is `dark5`; `gray`
+is `comment`; `purple` and `aqua` are `magenta` and `cyan` (the ANSI colours);
+`selection_bg` is `bg_visual`.
+
 `modules/_lib/themes/default.nix` checks every theme for these keys, hex values
 and 16 `ansi` entries; a broken theme fails evaluation.
 
@@ -75,6 +82,7 @@ upstream plugin (e.g. Neovim):
 | `gruvbox` | `contrast` | `hard`, `medium`, `soft` |
 | `gruvbox-material` | `foreground`, `background` | `material`, `mix`, `original`; `hard`, `medium`, `soft` |
 | `catppuccin` | `flavor` | `latte`, `frappe`, `macchiato`, `mocha` |
+| `tokyonight` | `style` | `night`, `storm`, `moon`, `day` |
 
 ## Files
 
@@ -83,6 +91,8 @@ upstream plugin (e.g. Neovim):
 - `gruvbox-material.nix`: the tables of `gruvbox_material#get_palette` and the
   terminal mapping of `colors/gruvbox-material.vim`.
 - `catppuccin.nix`: the colours and terminal colours of `palette.json`.
+- `tokyonight.nix`: the resolved `colors` table of the generated
+  `extras/lua/tokyonight_<style>.lua`, terminal colours included.
 - `hex.nix`: hex helpers (`mid`, `blend`) for derived colours.
 - `default.nix`: collects every family's themes and aliases, validates them.
   Each family file returns `{ themes = [ … ]; aliases = { … }; }`.
@@ -102,7 +112,8 @@ accents, e.g. red `fb4934` and `9d0006` give `cc241d`. Gruvbox Material has no
 such set; `muted` derives one by the same rule from its dark and light
 palette. This is not upstream data. For the `original` palette it equals
 Gruvbox's neutral colours. Catppuccin uses the same rule between `mocha` and
-`latte`, the same for all four flavors.
+`latte`, Tokyo Night between `night` and `day`; each the same for all its
+variants.
 
 | Colour | `material` | `mix` | `original` |
 | --- | --- | --- | --- |
@@ -114,15 +125,15 @@ Gruvbox's neutral colours. Catppuccin uses the same rule between `mocha` and
 | aqua | `6a976f` | `699a6d` | `689d6a` |
 | orange | `d5742c` | `d5681d` | `d65d0e` |
 
-| Colour | Catppuccin |
-| --- | --- |
-| red | `e24d70` |
-| green | `73c166` |
-| yellow | `ecb866` |
-| blue | `538df7` |
-| purple (mauve) | `a96ff3` |
-| aqua (teal) | `55bab7` |
-| orange (peach) | `fc8b49` |
+| Colour | Catppuccin | Tokyo Night |
+| --- | --- | --- |
+| red | `e24d70` | `f65079` |
+| green | `73c166` | `7ba151` |
+| yellow | `ecb866` | `b68d53` |
+| blue | `538df7` | `548ff0` |
+| purple | `a96ff3` (mauve) | `a977f4` (magenta) |
+| aqua | `55bab7` (teal) | `3ea0cb` (cyan) |
+| orange | `fc8b49` (peach) | `d87d32` |
 
 ## Gruvbox versus Gruvbox Material `original`
 
@@ -139,6 +150,7 @@ Gruvbox Material's `original` palette does not replace Gruvbox:
 [morhetz/gruvbox]: https://github.com/morhetz/gruvbox
 [sainnhe/gruvbox-material]: https://github.com/sainnhe/gruvbox-material
 [catppuccin/palette]: https://github.com/catppuccin/palette
+[folke/tokyonight.nvim]: https://github.com/folke/tokyonight.nvim
 
 <!-- BEGIN GENERATED: theme -->
 <!-- Generated from modules/aspects/core/theme.nix; edit the marked Nix block instead. -->
