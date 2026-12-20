@@ -342,6 +342,9 @@ let
           ;
         # Default `Visual` uses bg3.
         selection_bg = p.bg3;
+        # Status bar and tab accents (WezTerm).
+        accent = mid palette2.${foreground}.dark.yellow palette2.${foreground}.light.yellow;
+        accent2 = p.orange;
       };
     };
 

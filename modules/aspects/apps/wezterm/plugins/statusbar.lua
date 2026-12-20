@@ -17,8 +17,8 @@ M.config = {
   colors_bg = {
     theme.colors.bg1,
     theme.colors.bg2,
-    theme.muted.yellow,
-    theme.colors.orange,
+    theme.colors.accent,
+    theme.colors.accent2,
   },
 
   -- Foreground color for the text across the fade

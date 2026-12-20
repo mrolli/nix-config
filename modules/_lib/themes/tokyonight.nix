@@ -346,6 +346,10 @@ let
         purple = p.magenta;
         aqua = p.cyan;
         selection_bg = p.bg_visual;
+        # Status bar and tab accents (WezTerm).
+        # Upstream's WezTerm theme uses blue for the active tab.
+        accent = p.blue;
+        accent2 = p.magenta;
       };
     };
 in

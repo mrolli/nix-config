@@ -176,6 +176,9 @@ let
         bg4 = r.bg4;
         # `Visual` uses bg3.
         selection_bg = r.bg3;
+        # Status bar and tab accents (WezTerm).
+        accent = gb.neutral_yellow;
+        accent2 = r.orange;
       };
     };
 

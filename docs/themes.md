@@ -52,7 +52,10 @@ Colours are hex strings without `#`, e.g. `"1d2021"`.
 
 `colors` keys: `bg`, `bg1` … `bg4` (darkest to lightest in dark themes), `fg0`,
 `fg`, `fg2`, `fg3`, `fg_dim` (strongest to weakest text), `gray`, `red`,
-`green`, `yellow`, `blue`, `purple`, `aqua`, `orange`, `selection_bg`.
+`green`, `yellow`, `blue`, `purple`, `aqua`, `orange`, `selection_bg`,
+`accent`, `accent2` (the family's signature colours for status bars and tabs:
+Gruvbox muted yellow and orange, Catppuccin mauve and blue, Tokyo Night blue
+and magenta).
 
 Gruvbox Material has fewer text shades: `fg0` is its `fg1`, `fg` and `fg2` are
 its `fg0`, `bg4` is its `grey0`; `fg3` is derived halfway between `fg` and

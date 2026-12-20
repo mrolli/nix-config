@@ -43,6 +43,8 @@ let
     "aqua"
     "orange"
     "selection_bg"
+    "accent"
+    "accent2"
   ];
 
   mutedKeys = [

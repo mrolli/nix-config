@@ -279,6 +279,9 @@ let
         orange = p.peach;
         # Style guide: overlay2 at 20-30% opacity; opaque at 25% over base.
         selection_bg = blend 25 p.overlay2 p.base;
+        # Status bar and tab accents (WezTerm).
+        accent = p.mauve;
+        accent2 = p.blue;
       };
     };
 in
