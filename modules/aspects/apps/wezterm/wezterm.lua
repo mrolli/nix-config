@@ -13,6 +13,13 @@ local statusbar = require("plugins.statusbar")
 --   window:gui_window():maximize()
 -- end)
 
+-- Home Manager relinks these files one by one; a reload in between sees a mix
+-- of old and new files (e.g. the old theme.lua). Watching the directories
+-- makes the last relink trigger a final reload with the complete set.
+for _, dir in ipairs({ "", "/plugins", "/colors" }) do
+  wezterm.add_to_config_reload_watch_list(wezterm.config_dir .. dir)
+end
+
 -- This table will hold the configuration.
 local config = {}
 
