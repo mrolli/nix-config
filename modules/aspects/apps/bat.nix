@@ -7,8 +7,13 @@
     { config, pkgs, ... }:
     let
       theme = config.theme.current;
-      # Generated from theme.name for every theme; no built-in bat themes.
-      tmTheme = pkgs.writeText "${theme.name}.tmTheme" (import ../../_lib/themes/tmtheme.nix theme);
+      # The theme's upstream bat theme if it has one (`tmtheme`), else generated
+      # from its colours; never bat's built-in themes.
+      tmTheme =
+        if theme ? tmtheme then
+          pkgs.fetchurl theme.tmtheme
+        else
+          pkgs.writeText "${theme.name}.tmTheme" (import ../../_lib/themes/tmtheme.nix theme);
     in
     {
       programs.bat = {

@@ -46,6 +46,7 @@ Gruvbox Material's default palette `material` carries no palette word.
 | `ansi` | Terminal colours 0–15, as upstream maps them |
 | `muted` | Darker, calmer accents (red … aqua, orange); see [Muted colours](#muted-colours) |
 | `colors` | Common keys every theme provides; apps read these |
+| `tmtheme` | Optional: upstream bat theme as `pkgs.fetchurl` arguments |
 
 Colours are hex strings without `#`, e.g. `"1d2021"`.
 
@@ -99,7 +100,10 @@ upstream plugin (e.g. Neovim):
 - `tmtheme-rules.nix`: the 126 rules of bat's built-in `gruvbox-dark`
   ([gruvbox-tmTheme], MIT), with each colour replaced by its theme key.
 - `tmtheme.nix`: turns the rules and a theme into a `.tmTheme` file (TextMate
-  format). bat uses it for every theme; delta reuses bat's theme. Only one rule
+  format). bat uses it for every theme without an upstream `tmtheme`
+  (Gruvbox, Gruvbox Material); delta reuses bat's theme. Catppuccin and Tokyo
+  Night use their own bat themes ([catppuccin/bat], tokyonight's
+  `extras/sublime`). Only one rule
   differs from the original: the PlainTasks header background, which has no
   palette colour.
 
@@ -151,6 +155,7 @@ Gruvbox Material's `original` palette does not replace Gruvbox:
 [sainnhe/gruvbox-material]: https://github.com/sainnhe/gruvbox-material
 [catppuccin/palette]: https://github.com/catppuccin/palette
 [folke/tokyonight.nvim]: https://github.com/folke/tokyonight.nvim
+[catppuccin/bat]: https://github.com/catppuccin/bat
 
 <!-- BEGIN GENERATED: theme -->
 <!-- Generated from modules/aspects/core/theme.nix; edit the marked Nix block instead. -->

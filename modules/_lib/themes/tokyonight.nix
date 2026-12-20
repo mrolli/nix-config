@@ -289,6 +289,14 @@ let
     orange = "orange";
   };
 
+  # Upstream bat themes, extras/sublime (Apache-2.0); fetched by the bat aspect.
+  tmthemeHashes = {
+    night = "sha256-lVwUoWsEkXQo/6i1Z+LTdg+HLxBEoa0VeFcAEnTc7s0=";
+    storm = "sha256-mFzh62y1oqO/Vr9hJN6RZfrnsBnJb8TZI+93XG0UiB4=";
+    moon = "sha256-mi+G7OEp85EwbzAnaF5Vf1zeglyj28rwNlpHxvHQbRc=";
+    day = "sha256-9hl3aBgGMbkcj4YPbsTuYSDDZ/3aIVXiYMuLCHUnoH4=";
+  };
+
   theme =
     style:
     let
@@ -303,6 +311,12 @@ let
 
       palette = p;
       ansi = ansiColors.${style};
+
+      tmtheme = {
+        name = "tokyonight-${style}.tmTheme";
+        url = "https://raw.githubusercontent.com/folke/tokyonight.nvim/590951094a8f0b422b17c45788500fd719de86aa/extras/sublime/tokyonight_${style}.tmTheme";
+        hash = tmthemeHashes.${style};
+      };
 
       # Not upstream: derived like morhetz's neutral set, halfway between the
       # `night` and `day` accents; the same for every style.

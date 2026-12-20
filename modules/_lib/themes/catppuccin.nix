@@ -208,6 +208,26 @@ let
     orange = "peach";
   };
 
+  # Upstream bat themes, catppuccin/bat (MIT); fetched by the bat aspect.
+  tmthemes = {
+    latte = {
+      file = "Latte";
+      hash = "sha256-ot22W/z3MogC7kdw0eNO9Ak6IP1cMAvjE4yZ+KRe1cs=";
+    };
+    frappe = {
+      file = "Frappe";
+      hash = "sha256-NEbYo8+561Wbxlo4lOaujzV5Aw+sYTDE+W/1JPPieE8=";
+    };
+    macchiato = {
+      file = "Macchiato";
+      hash = "sha256-EQCQ9lW5cOVp2C+zeAwWF2m1m6I0wpDQA5wejEm7WgY=";
+    };
+    mocha = {
+      file = "Mocha";
+      hash = "sha256-OVVm8IzrMBuTa5HAd2kO+U9662UbEhVT8gHJnCvUqnc=";
+    };
+  };
+
   theme =
     flavor:
     let
@@ -222,6 +242,12 @@ let
 
       palette = p;
       ansi = ansiColors.${flavor};
+
+      tmtheme = {
+        name = "catppuccin-${flavor}.tmTheme";
+        url = "https://raw.githubusercontent.com/catppuccin/bat/6810349b28055dce54076712fc05fc68da4b8ec0/themes/Catppuccin%20${tmthemes.${flavor}.file}.tmTheme";
+        inherit (tmthemes.${flavor}) hash;
+      };
 
       # Not upstream: derived like morhetz's neutral set, halfway between the
       # darkest flavor's (mocha) and the light flavor's (latte) accents; the
