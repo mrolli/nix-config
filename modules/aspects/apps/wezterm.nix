@@ -83,6 +83,7 @@
             + lib.generators.toLua { } {
               inherit (theme) name;
               colors = c;
+              muted = builtins.mapAttrs (_: hex) theme.muted;
             };
           "wezterm/keybindings.lua".source = ./wezterm/keybindings.lua;
           "wezterm/plugins/statusbar.lua".source = ./wezterm/plugins/statusbar.lua;

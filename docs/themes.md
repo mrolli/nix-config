@@ -43,6 +43,7 @@ Gruvbox Material's default palette `material` carries no palette word.
 | `source` | Upstream repository |
 | `palette` | Upstream colour names and values, family-specific |
 | `ansi` | Terminal colours 0–15, as upstream maps them |
+| `muted` | Darker, calmer accents (red … aqua, orange); Gruvbox: its neutral set, Gruvbox Material: same as `colors` |
 | `colors` | Common keys every theme provides; apps read these |
 
 Colours are hex strings without `#`, e.g. `"1d2021"`.

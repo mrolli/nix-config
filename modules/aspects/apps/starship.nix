@@ -135,20 +135,13 @@
 
           # Colours from theme.name; the names are ANSI-like, so plain styles
           # such as "red" or Starship's default "bold cyan" use the theme too.
-          # Accents come from the normal terminal colours 1-6: the darker
-          # neutral set in morhetz themes, the same as `colors` in others.
+          # Accents from `muted`: morhetz's darker neutral set, the same
+          # as `colors` in themes without one.
           palettes.theme = builtins.mapAttrs (_: c: "#${c}") (
             theme.colors
+            // theme.muted
             // {
-              red = builtins.elemAt theme.ansi 1;
-              green = builtins.elemAt theme.ansi 2;
-              yellow = builtins.elemAt theme.ansi 3;
-              blue = builtins.elemAt theme.ansi 4;
-              purple = builtins.elemAt theme.ansi 5;
-              aqua = builtins.elemAt theme.ansi 6;
-              cyan = builtins.elemAt theme.ansi 6;
-              # Not a terminal colour; morhetz has a darker one.
-              orange = theme.palette.neutral_orange or theme.colors.orange;
+              cyan = theme.muted.aqua;
               white = theme.colors.fg;
             }
           );

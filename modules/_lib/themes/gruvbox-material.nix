@@ -288,6 +288,19 @@ in
   # Upstream repeats the eight colours for the bright half.
   ansi = normal ++ normal;
 
+  # No muted set upstream: the same accents as `colors`.
+  muted = {
+    inherit (p)
+      red
+      green
+      yellow
+      blue
+      purple
+      aqua
+      orange
+      ;
+  };
+
   colors = {
     bg = p.bg0;
     bg1 = p.bg1;

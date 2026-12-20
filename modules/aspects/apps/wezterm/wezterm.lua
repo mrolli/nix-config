@@ -64,7 +64,7 @@ config.window_frame = {
 config.colors = {
   tab_bar = {
     active_tab = {
-      bg_color = theme.colors.yellow,
+      bg_color = theme.muted.yellow,
       fg_color = theme.colors.bg1,
     },
     inactive_tab = {

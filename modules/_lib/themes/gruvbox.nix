@@ -141,6 +141,17 @@ in
     r.fg1
   ];
 
+  # Muted accents: the neutral set, terminal colours 1-6 plus orange.
+  muted = {
+    red = gb.neutral_red;
+    green = gb.neutral_green;
+    yellow = gb.neutral_yellow;
+    blue = gb.neutral_blue;
+    purple = gb.neutral_purple;
+    aqua = gb.neutral_aqua;
+    orange = gb.neutral_orange;
+  };
+
   colors = {
     bg = r.bg0;
     inherit (r)

@@ -17,7 +17,7 @@ M.config = {
   colors_bg = {
     theme.colors.bg1,
     theme.colors.bg2,
-    theme.colors.yellow,
+    theme.muted.yellow,
     theme.colors.orange,
   },
 

@@ -42,6 +42,7 @@ let
     "source"
     "palette"
     "ansi"
+    "muted"
     "colors"
   ];
   colorKeys = [
@@ -62,6 +63,16 @@ let
     "selection_bg"
   ];
 
+  mutedKeys = [
+    "red"
+    "green"
+    "yellow"
+    "blue"
+    "purple"
+    "aqua"
+    "orange"
+  ];
+
   isHex = v: builtins.isString v && builtins.match "[0-9a-f]{6}" v != null;
   fail = theme: msg: throw "theme ${theme.name or "<unnamed>"}: ${msg}";
 
@@ -71,6 +82,7 @@ let
       missing = builtins.filter (k: !(theme ? ${k})) requiredKeys;
       missingColors = builtins.filter (k: !(theme.colors ? ${k})) colorKeys;
       badColors = builtins.filter (k: !(isHex theme.colors.${k})) colorKeys;
+      badMuted = builtins.filter (k: !(theme.muted ? ${k} && isHex theme.muted.${k})) mutedKeys;
       badPalette = builtins.filter (k: !(isHex theme.palette.${k})) (builtins.attrNames theme.palette);
     in
     if missing != [ ] then
@@ -79,6 +91,8 @@ let
       fail theme "missing colors ${toString missingColors}"
     else if badColors != [ ] then
       fail theme "colors not hex: ${toString badColors}"
+    else if badMuted != [ ] then
+      fail theme "muted missing or not hex: ${toString badMuted}"
     else if badPalette != [ ] then
       fail theme "palette not hex: ${toString badPalette}"
     else if builtins.length theme.ansi != 16 then
