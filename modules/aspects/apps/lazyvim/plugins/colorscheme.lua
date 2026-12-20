@@ -6,6 +6,7 @@ local theme = require("theme")
 local colorschemes = {
   ["gruvbox-material"] = "gruvbox-material",
   gruvbox = "gruvbox",
+  catppuccin = "catppuccin",
 }
 
 local colorscheme = colorschemes[theme.family]
@@ -24,8 +25,8 @@ return {
     lazy = false,
     priority = 1000,
     config = function()
-      vim.g.gruvbox_material_foreground = theme.foreground
-      vim.g.gruvbox_material_background = theme.contrast
+      vim.g.gruvbox_material_foreground = theme.variant.foreground
+      vim.g.gruvbox_material_background = theme.variant.background
       -- vim.g.gruvbox_material_enable_bold = 1
       -- vim.g.gruvbox_material_enable_itablic = 1
       -- vim.g.gruvbox_material_visual = "red background"
@@ -44,7 +45,19 @@ return {
     lazy = false,
     priority = 1000,
     opts = {
-      contrast = theme.contrast == "medium" and "" or theme.contrast,
+      contrast = theme.variant.contrast == "medium" and "" or theme.variant.contrast,
+    },
+  },
+  -- Catppuccin
+  -- see https://github.com/catppuccin/nvim
+  {
+    "catppuccin/nvim",
+    name = "catppuccin",
+    cond = theme.family == "catppuccin",
+    lazy = false,
+    priority = 1000,
+    opts = {
+      flavour = theme.variant.flavor,
     },
   },
   {

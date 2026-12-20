@@ -2,43 +2,20 @@
 # Each theme is validated here, so a broken one fails evaluation.
 # See docs/themes.md for names and structure.
 let
-  appearances = [
-    "dark"
-    "light"
-  ];
-  contrasts = [
-    "hard"
-    "medium"
-    "soft"
-  ];
-  foregrounds = [
-    "material"
-    "mix"
-    "original"
+  # Each family file returns `{ themes = [ … ]; aliases = { … }; }`.
+  families = map import [
+    ./gruvbox.nix
+    ./gruvbox-material.nix
+    ./catppuccin.nix
   ];
 
-  gruvbox = import ./gruvbox.nix;
-  gruvboxMaterial = import ./gruvbox-material.nix;
-
-  cartesian =
-    f: xs: ys:
-    builtins.concatMap (x: map (y: f x y) ys) xs;
-
-  themeList =
-    cartesian (appearance: contrast: gruvbox { inherit appearance contrast; }) appearances contrasts
-    ++ builtins.concatMap (
-      foreground:
-      cartesian (
-        appearance: contrast: gruvboxMaterial { inherit appearance contrast foreground; }
-      ) appearances contrasts
-    ) foregrounds;
+  themeList = builtins.concatMap (f: f.themes) families;
 
   requiredKeys = [
     "name"
     "family"
     "appearance"
-    "contrast"
-    "foreground"
+    "variant"
     "source"
     "palette"
     "ansi"
@@ -113,14 +90,7 @@ let
     }) themeList
   );
 
-  # Upstream defaults: morhetz contrast `medium`; gruvbox-material
-  # background `medium`, palette `material`.
-  aliases = {
-    gruvbox-dark = "gruvbox-dark-medium";
-    gruvbox-light = "gruvbox-light-medium";
-    gruvbox-material-dark = "gruvbox-material-dark-medium";
-    gruvbox-material-light = "gruvbox-material-light-medium";
-  };
+  aliases = builtins.foldl' (acc: f: acc // f.aliases) { } families;
 in
 assert builtins.length themeList == builtins.length (builtins.attrNames themes);
 themes // builtins.mapAttrs (_: target: themes.${target}) aliases

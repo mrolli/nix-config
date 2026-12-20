@@ -106,74 +106,99 @@ let
         aqua = gb.faded_aqua;
         orange = gb.faded_orange;
       };
-in
-{ appearance, contrast }:
-let
-  r = relative { inherit appearance contrast; };
+
+  theme =
+    { appearance, contrast }:
+    let
+      r = relative { inherit appearance contrast; };
+    in
+    {
+      name = "gruvbox-${appearance}-${contrast}";
+      family = "gruvbox";
+      inherit appearance;
+      variant = { inherit contrast; };
+      source = "https://github.com/morhetz/gruvbox";
+
+      # Absolute `s:gb` keys plus the relative `s:` names of this variant.
+      palette = gb // r;
+
+      # `g:terminal_color_0` .. `_15`.
+      ansi = [
+        r.bg0
+        gb.neutral_red
+        gb.neutral_green
+        gb.neutral_yellow
+        gb.neutral_blue
+        gb.neutral_purple
+        gb.neutral_aqua
+        r.fg4
+        r.gray
+        r.red
+        r.green
+        r.yellow
+        r.blue
+        r.purple
+        r.aqua
+        r.fg1
+      ];
+
+      # Muted accents: the neutral set, terminal colours 1-6 plus orange.
+      muted = {
+        red = gb.neutral_red;
+        green = gb.neutral_green;
+        yellow = gb.neutral_yellow;
+        blue = gb.neutral_blue;
+        purple = gb.neutral_purple;
+        aqua = gb.neutral_aqua;
+        orange = gb.neutral_orange;
+      };
+
+      colors = {
+        bg = r.bg0;
+        inherit (r)
+          bg1
+          bg2
+          bg3
+          gray
+          red
+          green
+          yellow
+          blue
+          purple
+          aqua
+          orange
+          ;
+        fg0 = r.fg0;
+        fg = r.fg1;
+        fg2 = r.fg2;
+        fg3 = r.fg3;
+        fg_dim = r.fg4;
+        bg4 = r.bg4;
+        # `Visual` uses bg3.
+        selection_bg = r.bg3;
+      };
+    };
+
+  cartesian =
+    f: xs: ys:
+    builtins.concatMap (x: map (y: f x y) ys) xs;
+  appearances = [
+    "dark"
+    "light"
+  ];
+  contrasts = [
+    "hard"
+    "medium"
+    "soft"
+  ];
 in
 {
-  name = "gruvbox-${appearance}-${contrast}";
-  family = "gruvbox";
-  inherit appearance contrast;
-  foreground = null;
-  source = "https://github.com/morhetz/gruvbox";
-
-  # Absolute `s:gb` keys plus the relative `s:` names of this variant.
-  palette = gb // r;
-
-  # `g:terminal_color_0` .. `_15`.
-  ansi = [
-    r.bg0
-    gb.neutral_red
-    gb.neutral_green
-    gb.neutral_yellow
-    gb.neutral_blue
-    gb.neutral_purple
-    gb.neutral_aqua
-    r.fg4
-    r.gray
-    r.red
-    r.green
-    r.yellow
-    r.blue
-    r.purple
-    r.aqua
-    r.fg1
-  ];
-
-  # Muted accents: the neutral set, terminal colours 1-6 plus orange.
-  muted = {
-    red = gb.neutral_red;
-    green = gb.neutral_green;
-    yellow = gb.neutral_yellow;
-    blue = gb.neutral_blue;
-    purple = gb.neutral_purple;
-    aqua = gb.neutral_aqua;
-    orange = gb.neutral_orange;
-  };
-
-  colors = {
-    bg = r.bg0;
-    inherit (r)
-      bg1
-      bg2
-      bg3
-      gray
-      red
-      green
-      yellow
-      blue
-      purple
-      aqua
-      orange
-      ;
-    fg0 = r.fg0;
-    fg = r.fg1;
-    fg2 = r.fg2;
-    fg3 = r.fg3;
-    fg_dim = r.fg4;
-    bg4 = r.bg4;
-    # `Visual` uses bg3.
-    selection_bg = r.bg3;
+  themes = cartesian (
+    appearance: contrast: theme { inherit appearance contrast; }
+  ) appearances contrasts;
+  # Upstream default contrast: medium.
+  aliases = {
+    gruvbox-dark = "gruvbox-dark-medium";
+    gruvbox-light = "gruvbox-light-medium";
   };
 }

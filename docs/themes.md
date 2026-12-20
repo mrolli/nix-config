@@ -8,8 +8,8 @@ Load one by name:
 (import ../../_lib/themes).gruvbox-dark-hard
 ```
 
-The relative path depends on the importing file. A per-user `theme.name`
-setting that switches all apps at once is planned but not built yet.
+The relative path depends on the importing file. Apps read the theme chosen
+by `theme.name`; see [Choosing a theme](#choosing-a-theme).
 
 ## Available themes
 
@@ -19,6 +19,7 @@ setting that switches all apps at once is planned but not built yet.
 | Gruvbox Material | `gruvbox-material-{dark,light}-{hard,medium,soft}` | [sainnhe/gruvbox-material] |
 | Gruvbox Material, `mix` | `gruvbox-material-mix-{dark,light}-{hard,medium,soft}` | [sainnhe/gruvbox-material] |
 | Gruvbox Material, `original` | `gruvbox-material-original-{dark,light}-{hard,medium,soft}` | [sainnhe/gruvbox-material] |
+| Catppuccin | `catppuccin-{latte,frappe,macchiato,mocha}` (latte is light) | [catppuccin/palette] |
 
 Aliases name the upstream defaults:
 
@@ -36,10 +37,9 @@ Gruvbox Material's default palette `material` carries no palette word.
 | Key | Content |
 | --- | --- |
 | `name` | Theme name, as listed above |
-| `family` | `gruvbox` or `gruvbox-material` |
+| `family` | `gruvbox`, `gruvbox-material` or `catppuccin` |
 | `appearance` | `dark` or `light` |
-| `contrast` | `hard`, `medium` or `soft` |
-| `foreground` | `material`, `mix`, `original`; `null` for Gruvbox |
+| `variant` | Family-specific upstream settings; see [Variants](#variants) |
 | `source` | Upstream repository |
 | `palette` | Upstream colour names and values, family-specific |
 | `ansi` | Terminal colours 0–15, as upstream maps them |
@@ -56,8 +56,25 @@ Gruvbox Material has fewer text shades: `fg0` is its `fg1`, `fg` and `fg2` are
 its `fg0`, `bg4` is its `grey0`; `fg3` is derived halfway between `fg` and
 `fg_dim`, as in Gruvbox.
 
+Catppuccin maps after its style guide: `bg` … `bg3` are `base`, `surface0` …
+`surface2`, `bg4` is `overlay0`; `fg0` and `fg` are `text`, `fg2` and `fg3` are
+`subtext1` and `subtext0`; `fg_dim` is `overlay1` (subtle), `gray` is
+`overlay2` (comments); `purple`, `aqua`, `orange` are `mauve`, `teal`, `peach`.
+`selection_bg` is `overlay2` at 25 % over `base`, made opaque.
+
 `modules/_lib/themes/default.nix` checks every theme for these keys, hex values
 and 16 `ansi` entries; a broken theme fails evaluation.
+
+## Variants
+
+`variant` keeps each family's own names, so apps can pass them on to the
+upstream plugin (e.g. Neovim):
+
+| Family | `variant` | Values |
+| --- | --- | --- |
+| `gruvbox` | `contrast` | `hard`, `medium`, `soft` |
+| `gruvbox-material` | `foreground`, `background` | `material`, `mix`, `original`; `hard`, `medium`, `soft` |
+| `catppuccin` | `flavor` | `latte`, `frappe`, `macchiato`, `mocha` |
 
 ## Files
 
@@ -65,7 +82,10 @@ and 16 `ansi` entries; a broken theme fails evaluation.
   `colors/gruvbox.vim`.
 - `gruvbox-material.nix`: the tables of `gruvbox_material#get_palette` and the
   terminal mapping of `colors/gruvbox-material.vim`.
-- `default.nix`: builds all variants and aliases, validates them.
+- `catppuccin.nix`: the colours and terminal colours of `palette.json`.
+- `hex.nix`: hex helpers (`mid`, `blend`) for derived colours.
+- `default.nix`: collects every family's themes and aliases, validates them.
+  Each family file returns `{ themes = [ … ]; aliases = { … }; }`.
 - `tmtheme-rules.nix`: the 126 rules of bat's built-in `gruvbox-dark`
   ([gruvbox-tmTheme], MIT), with each colour replaced by its theme key.
 - `tmtheme.nix`: turns the rules and a theme into a `.tmTheme` file (TextMate
@@ -81,7 +101,8 @@ Gruvbox's neutral accents lie exactly halfway between its dark and light
 accents, e.g. red `fb4934` and `9d0006` give `cc241d`. Gruvbox Material has no
 such set; `muted` derives one by the same rule from its dark and light
 palette. This is not upstream data. For the `original` palette it equals
-Gruvbox's neutral colours.
+Gruvbox's neutral colours. Catppuccin uses the same rule between `mocha` and
+`latte`, the same for all four flavors.
 
 | Colour | `material` | `mix` | `original` |
 | --- | --- | --- | --- |
@@ -92,6 +113,16 @@ Gruvbox's neutral colours.
 | purple | `b3728d` | `b26a8a` | `b16286` |
 | aqua | `6a976f` | `699a6d` | `689d6a` |
 | orange | `d5742c` | `d5681d` | `d65d0e` |
+
+| Colour | Catppuccin |
+| --- | --- |
+| red | `e24d70` |
+| green | `73c166` |
+| yellow | `ecb866` |
+| blue | `538df7` |
+| purple (mauve) | `a96ff3` |
+| aqua (teal) | `55bab7` |
+| orange (peach) | `fc8b49` |
 
 ## Gruvbox versus Gruvbox Material `original`
 
@@ -107,6 +138,7 @@ Gruvbox Material's `original` palette does not replace Gruvbox:
 
 [morhetz/gruvbox]: https://github.com/morhetz/gruvbox
 [sainnhe/gruvbox-material]: https://github.com/sainnhe/gruvbox-material
+[catppuccin/palette]: https://github.com/catppuccin/palette
 
 <!-- BEGIN GENERATED: theme -->
 <!-- Generated from modules/aspects/core/theme.nix; edit the marked Nix block instead. -->
