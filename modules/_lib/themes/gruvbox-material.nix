@@ -246,6 +246,56 @@ let
       grey2 = "7c6f64";
     };
   };
+
+  # Hex helpers for `mid`.
+  digits = [
+    "0"
+    "1"
+    "2"
+    "3"
+    "4"
+    "5"
+    "6"
+    "7"
+    "8"
+    "9"
+    "a"
+    "b"
+    "c"
+    "d"
+    "e"
+    "f"
+  ];
+  digitValue = builtins.listToAttrs (
+    builtins.genList (i: {
+      name = builtins.elemAt digits i;
+      value = i;
+    }) 16
+  );
+  byteAt =
+    hex: i:
+    16 * digitValue.${builtins.substring i 1 hex} + digitValue.${builtins.substring (i + 1) 1 hex};
+  toByte = n: builtins.elemAt digits (n / 16) + builtins.elemAt digits (n - 16 * (n / 16));
+  # Halfway between two colours per channel, rounded down.
+  mid =
+    a: b:
+    builtins.concatStringsSep "" (
+      map (i: toByte ((byteAt a i + byteAt b i) / 2)) [
+        0
+        2
+        4
+      ]
+    );
+
+  accents = [
+    "red"
+    "green"
+    "yellow"
+    "blue"
+    "purple"
+    "aqua"
+    "orange"
+  ];
 in
 {
   appearance,
@@ -288,18 +338,15 @@ in
   # Upstream repeats the eight colours for the bright half.
   ansi = normal ++ normal;
 
-  # No muted set upstream: the same accents as `colors`.
-  muted = {
-    inherit (p)
-      red
-      green
-      yellow
-      blue
-      purple
-      aqua
-      orange
-      ;
-  };
+  # Not upstream: derived like morhetz's neutral set, which is exactly
+  # halfway between his dark and light accents. Same for dark and light;
+  # for `original` it equals morhetz's neutral colours.
+  muted = builtins.listToAttrs (
+    map (k: {
+      name = k;
+      value = mid palette2.${foreground}.dark.${k} palette2.${foreground}.light.${k};
+    }) accents
+  );
 
   colors = {
     bg = p.bg0;

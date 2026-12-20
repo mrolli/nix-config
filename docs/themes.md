@@ -43,7 +43,7 @@ Gruvbox Material's default palette `material` carries no palette word.
 | `source` | Upstream repository |
 | `palette` | Upstream colour names and values, family-specific |
 | `ansi` | Terminal colours 0–15, as upstream maps them |
-| `muted` | Darker, calmer accents (red … aqua, orange); Gruvbox: its neutral set, Gruvbox Material: same as `colors` |
+| `muted` | Darker, calmer accents (red … aqua, orange); see [Muted colours](#muted-colours) |
 | `colors` | Common keys every theme provides; apps read these |
 
 Colours are hex strings without `#`, e.g. `"1d2021"`.
@@ -61,6 +61,24 @@ and 16 `ansi` entries; a broken theme fails evaluation.
 - `gruvbox-material.nix`: the tables of `gruvbox_material#get_palette` and the
   terminal mapping of `colors/gruvbox-material.vim`.
 - `default.nix`: builds all variants and aliases, validates them.
+
+## Muted colours
+
+Gruvbox's neutral accents lie exactly halfway between its dark and light
+accents, e.g. red `fb4934` and `9d0006` give `cc241d`. Gruvbox Material has no
+such set; `muted` derives one by the same rule from its dark and light
+palette. This is not upstream data. For the `original` palette it equals
+Gruvbox's neutral colours.
+
+| Colour | `material` | `mix` | `original` |
+| --- | --- | --- | --- |
+| red | `d55956` | `d03f39` | `cc241d` |
+| green | `8a9749` | `919732` | `98971a` |
+| yellow | `c68b30` | `ce9228` | `d79921` |
+| blue | `618f8e` | `538a8b` | `458588` |
+| purple | `b3728d` | `b26a8a` | `b16286` |
+| aqua | `6a976f` | `699a6d` | `689d6a` |
+| orange | `d5742c` | `d5681d` | `d65d0e` |
 
 ## Gruvbox versus Gruvbox Material `original`
 
