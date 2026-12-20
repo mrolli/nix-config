@@ -306,13 +306,11 @@ let
       # Upstream repeats the eight colours for the bright half.
       ansi = normal ++ normal;
 
-      # Not upstream: derived like morhetz's neutral set, which is exactly
-      # halfway between his dark and light accents. Same for dark and light;
-      # for `original` it equals morhetz's neutral colours.
+      # No muted set upstream: the same accents as `colors`.
       muted = builtins.listToAttrs (
         map (k: {
           name = k;
-          value = mid palette2.${foreground}.dark.${k} palette2.${foreground}.light.${k};
+          value = p.${k};
         }) accents
       );
 
@@ -343,7 +341,7 @@ let
         # Default `Visual` uses bg3.
         selection_bg = p.bg3;
         # Status bar and tab accents (WezTerm).
-        accent = mid palette2.${foreground}.dark.yellow palette2.${foreground}.light.yellow;
+        accent = p.yellow;
         accent2 = p.orange;
       };
     };

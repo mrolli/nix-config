@@ -54,8 +54,8 @@ Colours are hex strings without `#`, e.g. `"1d2021"`.
 `fg`, `fg2`, `fg3`, `fg_dim` (strongest to weakest text), `gray`, `red`,
 `green`, `yellow`, `blue`, `purple`, `aqua`, `orange`, `selection_bg`,
 `accent`, `accent2` (the family's signature colours for status bars and tabs:
-Gruvbox muted yellow and orange, Catppuccin mauve and blue, Tokyo Night blue
-and magenta).
+Gruvbox muted yellow and orange, Gruvbox Material yellow and orange,
+Catppuccin mauve and blue, Tokyo Night blue and magenta).
 
 Gruvbox Material has fewer text shades: `fg0` is its `fg1`, `fg` and `fg2` are
 its `fg0`, `bg4` is its `grey0`; `fg3` is derived halfway between `fg` and
@@ -116,21 +116,9 @@ upstream plugin (e.g. Neovim):
 
 Gruvbox's neutral accents lie exactly halfway between its dark and light
 accents, e.g. red `fb4934` and `9d0006` give `cc241d`. Gruvbox Material has no
-such set; `muted` derives one by the same rule from its dark and light
-palette. This is not upstream data. For the `original` palette it equals
-Gruvbox's neutral colours. Catppuccin uses the same rule between `mocha` and
-`latte`, Tokyo Night between `night` and `day`; each the same for all its
-variants.
-
-| Colour | `material` | `mix` | `original` |
-| --- | --- | --- | --- |
-| red | `d55956` | `d03f39` | `cc241d` |
-| green | `8a9749` | `919732` | `98971a` |
-| yellow | `c68b30` | `ce9228` | `d79921` |
-| blue | `618f8e` | `538a8b` | `458588` |
-| purple | `b3728d` | `b26a8a` | `b16286` |
-| aqua | `6a976f` | `699a6d` | `689d6a` |
-| orange | `d5742c` | `d5681d` | `d65d0e` |
+such set; its `muted` equals its normal accents. Catppuccin and Tokyo Night
+derive one by Gruvbox's rule, between `mocha` and `latte` and between `night`
+and `day`; each the same for all its variants. This is not upstream data.
 
 | Colour | Catppuccin | Tokyo Night |
 | --- | --- | --- |
