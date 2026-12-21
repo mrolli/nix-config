@@ -105,6 +105,9 @@ upstream plugin (e.g. Neovim):
 - `claude-code.nix`: turns a theme into a Claude Code custom theme (JSON).
   Token roles follow [mkutlak/claude-code-catppuccin]; diff tokens are tinted
   backgrounds.
+- `glamour.nix`: turns a theme into a glamour style (JSON) for glow and gh.
+  Layout is glamour's built-in `dark.json`; code blocks come out in the
+  nearest 256-colour match, as glamour renders them that way.
 - `tmtheme.nix`: turns the rules and a theme into a `.tmTheme` file (TextMate
   format). bat uses it for every theme without an upstream `tmtheme`
   (Gruvbox, Gruvbox Material); delta reuses bat's theme. Catppuccin and Tokyo
