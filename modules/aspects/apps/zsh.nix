@@ -56,6 +56,10 @@ let
         syntaxHighlighting.highlighters = [
           "brackets"
         ];
+        # Comments in the theme's gray, as in Neovim; the default
+        # `fg=black,bold` is barely visible in some themes. Other styles keep
+        # the terminal's ANSI colours.
+        syntaxHighlighting.styles.comment = "fg=#${config.theme.current.colors.gray}";
         # fastSyntaxHighlighting.enable = true;
 
         # bashcompinit enables bash-style `complete -C ...` completions
