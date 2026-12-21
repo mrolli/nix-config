@@ -23,26 +23,12 @@ let
           # starship already shows a nix_shell indicator, so the extra
           # "(devenv) " prompt prefix devenv adds on top is redundant.
           prompt_prefix: false
-        # tui:
-        #   theme:
-        #     preset: none
-        #     palette:
-        #       bg: "#282828"
-        #       fg: "#928374"
-        #       accent: "#d65d0e"
-        #     styles:
-        #       statusline:
-        #         background: bg
-        #         foreground: fg
-        #       statusline.profiles:
-        #         foreground: accent
-        #         modifiers: [bold]
-        #   statusline:
-        #     layouts:
-        #       main:
-        #         left: [project]
-        #         center: []
-        #         right: []
+        tui:
+          theme:
+            # The status line uses the terminal's 16 ANSI colours, so it
+            # follows `theme.name` through WezTerm. The default `devenv`
+            # preset uses fixed 256-colour and RGB values instead.
+            preset: terminal
       '';
     };
 in
