@@ -52,14 +52,18 @@ How each app follows `theme.name`. "Terminal colours" means the app uses the
 | less | Bold text in `accent` (`LESS_TERMCAP_md`) | `apps/zsh.nix` |
 | zsh highlighting | Terminal colours; comments in `gray` | `apps/zsh.nix` |
 | mpv | Highlights in `accent`; text and backgrounds stay white and black | `apps/mpv.nix` |
-| Helium | `BrowserThemeColor` policy from `bg` | `apps/helium-browser.nix` |
 | eza, zsh completion | Terminal colours (eza theme, `LS_COLORS`) | `apps/eza.nix`, `core/environment.nix` |
 | devenv | Terminal colours (status line preset `terminal`) | `apps/devenv.nix` |
 | Copilot CLI | Terminal colours (theme `default`) | `apps/github-copilot-cli.nix` |
 | ripgrep, jq, procs, dust, fastfetch, httpie | Terminal colours (defaults) | — |
 
-Not themed: Raycast and Alfred (custom themes need Raycast Pro or the Alfred
-Powerpack); the other casks have no themes of their own.
+Not themed:
+
+- Raycast and Alfred: custom themes need Raycast Pro or the Alfred Powerpack.
+- Helium: the Chromium policy `BrowserThemeColor`, written with `defaults`,
+  is only *recommended* (mandatory needs an MDM profile). Helium's own theme
+  choice, grey by default, overrides it, so its colour is set by hand.
+- The other casks have no themes of their own.
 
 ## Structure of a theme
 

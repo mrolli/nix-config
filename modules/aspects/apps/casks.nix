@@ -11,6 +11,10 @@
     appcleaner.darwin.homebrew.casks = [ "appcleaner" ];
     # Focusrite audio interface controller
     focusrite-control-2.darwin.homebrew.casks = [ "focusrite-control-2" ];
+    # Chromium-based browser. Not themed: `BrowserThemeColor` set as a user
+    # default is only a recommended policy, which Helium's own (grey) theme
+    # choice overrides; see docs/themes.md.
+    helium-browser.darwin.homebrew.casks = [ "helium-browser" ];
     # IINA media player
     iina.darwin.homebrew.casks = [ "iina" ];
     # Native Instruments installer and licensing tool
