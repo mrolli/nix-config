@@ -102,6 +102,9 @@ upstream plugin (e.g. Neovim):
   Each family file returns `{ themes = [ … ]; aliases = { … }; }`.
 - `tmtheme-rules.nix`: the 126 rules of bat's built-in `gruvbox-dark`
   ([gruvbox-tmTheme], MIT), with each colour replaced by its theme key.
+- `claude-code.nix`: turns a theme into a Claude Code custom theme (JSON).
+  Token roles follow [mkutlak/claude-code-catppuccin]; diff tokens are tinted
+  backgrounds.
 - `tmtheme.nix`: turns the rules and a theme into a `.tmTheme` file (TextMate
   format). bat uses it for every theme without an upstream `tmtheme`
   (Gruvbox, Gruvbox Material); delta reuses bat's theme. Catppuccin and Tokyo
@@ -147,6 +150,7 @@ Gruvbox Material's `original` palette does not replace Gruvbox:
 [catppuccin/palette]: https://github.com/catppuccin/palette
 [folke/tokyonight.nvim]: https://github.com/folke/tokyonight.nvim
 [catppuccin/bat]: https://github.com/catppuccin/bat
+[mkutlak/claude-code-catppuccin]: https://github.com/mkutlak/claude-code-catppuccin
 
 <!-- BEGIN GENERATED: theme -->
 <!-- Generated from modules/aspects/core/theme.nix; edit the marked Nix block instead. -->

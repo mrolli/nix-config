@@ -9,6 +9,12 @@
 # Authentication and user-specific Claude settings remain managed by Claude
 # Code itself, not by this Nix aspect.
 #
+# The colour theme follows `theme.name`: the aspect writes a custom theme to
+# `themes/<theme>.json` in the config directory and selects it as
+# `custom:<theme>`. It sets Claude Code's colour tokens from the theme's
+# colours (diff tokens as tinted backgrounds, the mascot in orange) on top of
+# the `dark-ansi` or `light-ansi` preset, so unset tokens follow the terminal.
+#
 # See the [Home Manager Claude Code options] and [Claude Code documentation]
 # for configuration details.
 #
@@ -50,7 +56,8 @@
         configDir = "${config.xdg.configHome}/claude";
 
         settings = {
-          theme = "dark-ansi";
+          # Generated from `theme.name`; see xdg.configFile below.
+          theme = "custom:${config.theme.name}";
           timeFormat = "24-hour";
           pluginConfigs = {
             "cc-plugin-agents-md@builtin" = {
@@ -64,5 +71,10 @@
         agentsDir = ./copilot/agents;
         skills = externalSkills // localSkills;
       };
+
+      # Custom theme from the user's theme; the file name is the slug.
+      xdg.configFile."claude/themes/${config.theme.name}.json".text = builtins.toJSON (
+        import ../../_lib/themes/claude-code.nix config.theme.current
+      );
     };
 }
