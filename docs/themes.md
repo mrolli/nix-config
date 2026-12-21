@@ -33,6 +33,34 @@ Aliases name the upstream defaults:
 
 Gruvbox Material's default palette `material` carries no palette word.
 
+## Apps
+
+How each app follows `theme.name`. "Terminal colours" means the app uses the
+16 ANSI colours, which WezTerm takes from the theme; nothing is generated.
+
+| App | How | Where |
+| --- | --- | --- |
+| WezTerm | Colour scheme and status bar accents (`accent`, `accent2`) | `apps/wezterm.nix` |
+| Neovim | Upstream plugin per family, set from `family` and `variant` | `apps/neovim.nix`, `lazyvim/plugins/colorscheme.lua` |
+| bat, delta | Upstream `.tmTheme` (Catppuccin, Tokyo Night) or generated (Gruvbox) | `apps/bat.nix`, `apps/git.nix` |
+| Starship | Palette from `colors` and `muted` | `apps/starship.nix` |
+| SPC | TUI colours from `colors` | `apps/spc.nix` |
+| Claude Code | Generated custom theme | `apps/claude-code.nix` |
+| fzf, fzf-tab | `FZF_DEFAULT_OPTS` colours from `colors` | `apps/fzf.nix`, `apps/zsh.nix` |
+| glow, gh | Generated glamour style, `GLAMOUR_STYLE` | `apps/glow.nix` |
+| man | bat's man syntax (`MANPAGER`) | `core/environment.nix` |
+| less | Bold text in `accent` (`LESS_TERMCAP_md`) | `apps/zsh.nix` |
+| zsh highlighting | Terminal colours; comments in `gray` | `apps/zsh.nix` |
+| mpv | Highlights in `accent`; text and backgrounds stay white and black | `apps/mpv.nix` |
+| Helium | `BrowserThemeColor` policy from `bg` | `apps/helium-browser.nix` |
+| eza, zsh completion | Terminal colours (eza theme, `LS_COLORS`) | `apps/eza.nix`, `core/environment.nix` |
+| devenv | Terminal colours (status line preset `terminal`) | `apps/devenv.nix` |
+| Copilot CLI | Terminal colours (theme `default`) | `apps/github-copilot-cli.nix` |
+| ripgrep, jq, procs, dust, fastfetch, httpie | Terminal colours (defaults) | — |
+
+Not themed: Raycast and Alfred (custom themes need Raycast Pro or the Alfred
+Powerpack); the other casks have no themes of their own.
+
 ## Structure of a theme
 
 | Key | Content |
