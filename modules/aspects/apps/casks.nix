@@ -11,7 +11,6 @@
     appcleaner.darwin.homebrew.casks = [ "appcleaner" ];
     # Focusrite audio interface controller
     focusrite-control-2.darwin.homebrew.casks = [ "focusrite-control-2" ];
-    helium-browser.darwin.homebrew.casks = [ "helium-browser" ];
     # IINA media player
     iina.darwin.homebrew.casks = [ "iina" ];
     # Native Instruments installer and licensing tool
