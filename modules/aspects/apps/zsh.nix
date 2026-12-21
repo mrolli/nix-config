@@ -37,6 +37,9 @@ let
       lib,
       ...
     }:
+    let
+      lessBold = (import ../../_lib/themes/hex.nix).rgb config.theme.current.colors.accent;
+    in
     {
       programs.zsh = {
         enable = true;
@@ -198,10 +201,12 @@ let
 
           ''
             # Values that must be computed at shell start (not static Nix
-            # values): LESS_TERMCAP_md needs tput's terminfo lookup, and macOS
-            # pre-sets LSCOLORS which would otherwise shadow LS_COLORS.
+            # values): macOS pre-sets LSCOLORS which would otherwise shadow
+            # LS_COLORS.
             unset LSCOLORS
-            export LESS_TERMCAP_md="$(tput bold; tput setaf 136)"
+            # Bold text in less (man pages read with bat use their own colours)
+            # in the theme's accent; needs a real ESC, hence $'…'.
+            export LESS_TERMCAP_md=$'\e[1;38;2;${lessBold}m'
 
             # Search history with Up/Down based on what's already typed on
             # the prompt line. Bound after zsh-vi-mode loads (order 900) so

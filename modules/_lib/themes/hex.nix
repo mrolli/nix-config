@@ -42,6 +42,17 @@ in
   # Halfway between two colours per channel, rounded down.
   mid = a: b: perChannel (i: toByte ((byteAt a i + byteAt b i) / 2));
 
+  # Decimal channels "r;g;b", as in a truecolor escape (`\e[38;2;r;g;bm`).
+  rgb =
+    hex:
+    builtins.concatStringsSep ";" (
+      map (i: toString (byteAt hex i)) [
+        0
+        2
+        4
+      ]
+    );
+
   # `fg` at `percent` opacity over `bg`, rounded to nearest.
   blend =
     percent: fg: bg:

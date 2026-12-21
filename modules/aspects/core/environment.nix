@@ -23,7 +23,12 @@
         SVNEDITOR = "nvim";
 
         PAGER = "less";
-        MANPAGER = "bat -p";
+        # bat highlights man pages with its theme (man syntax); `col -bx`
+        # strips man's overstrike bold/underline, which bat cannot read.
+        # MANROFFOPT="-c" makes groff emit that overstrike rather than SGR
+        # escapes (Linux man-db; macOS mandoc ignores it).
+        MANPAGER = "sh -c 'col -bx | bat -l man -p'";
+        MANROFFOPT = "-c";
         LESS = "--quit-if-one-screen --no-init --ignore-case --chop-long-lines --RAW-CONTROL-CHARS --quiet --dumb";
 
         CLICOLOR = "1";
