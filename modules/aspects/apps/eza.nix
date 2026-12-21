@@ -20,7 +20,12 @@
   den.aspects.eza.homeManager =
     { config, pkgs, ... }:
     let
-      fg = foreground: { inherit foreground; };
+      # A theme only replaces the properties it names; eza's defaults make
+      # some kinds bold (e.g. directories), so plain must say so.
+      fg = foreground: {
+        inherit foreground;
+        is_bold = false;
+      };
       bold = foreground: {
         inherit foreground;
         is_bold = true;
