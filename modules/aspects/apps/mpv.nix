@@ -1,10 +1,17 @@
 # Install and configure mpv
 # https://nix-community.github.io/home-manager/options/home-manager/programs/mpv.html
 # https://mpv.io/manual/
+#
+# Only highlights follow `theme.name` (the theme's accent): the selected
+# entry in menus and console, and the OSC's progress bar and time. Text and
+# backgrounds keep mpv's white and black, readable over any video.
 { ... }:
 {
   den.aspects.mpv.homeManager =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
+    let
+      accent = "#${config.theme.current.colors.accent}";
+    in
     {
       home.packages = [ pkgs.mpv ];
 
@@ -15,12 +22,18 @@
         #ytdl-raw-options="cookies-from-browser=Safari"
         # Enable hardware decoding if available, =yes is implied.
         hwdec
+        # Quoted: an unquoted '#' would start a comment.
+        osd-selected-color="${accent}"
 
         # [secondary-screen]
         # screen=1
         #
         [no-video]
         no-video
+      '';
+
+      xdg.configFile."mpv/script-opts/osc.conf".text = ''
+        timecode_color=${accent}
       '';
 
       xdg.configFile."mpv/input.conf".text = ''
