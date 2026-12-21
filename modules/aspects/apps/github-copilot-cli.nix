@@ -103,7 +103,7 @@
           renderMarkdown = true;
           respectGitignore = true;
           screenReader = false;
-          theme = "github";
+          theme = "default";
         };
 
         context = ./copilot/instructions.md;
