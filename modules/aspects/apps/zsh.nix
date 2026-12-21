@@ -181,6 +181,8 @@ let
             zstyle ':completion:*' squeeze-slashes true
             zstyle ':completion:*' complete-options true
             zstyle ':completion:*' rehash true
+            # Take fzf's colours (apps/fzf.nix) from FZF_DEFAULT_OPTS.
+            zstyle ':fzf-tab:*' use-fzf-default-opts yes
             zstyle ':fzf-tab:complete:cd:*' fzf-preview 'LS_COLORS= eza -1 --color=always --icons=always --group-directories-first $realpath'
           '')
 
