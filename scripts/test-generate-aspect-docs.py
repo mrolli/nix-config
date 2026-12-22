@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import importlib.util
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -55,6 +56,35 @@ class GeneratorTests(unittest.TestCase):
                 "(https://github.com/example/repo/blob/HEAD/modules/example.nix)",
                 result,
             )
+
+    def test_backslash_in_doc_is_kept(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            (root / "modules").mkdir()
+            (root / "docs").mkdir()
+            (root / "zensical.toml").write_text(f'[project]\nrepo_url = "{REPO_URL}"\n')
+            (root / "modules" / "example.nix").write_text(
+                "# @doc id=example target=docs/example.md\n"
+                "# Match digits with `\\d+` and a path like `C:\\new`.\n"
+                "# @enddoc\n"
+            )
+            target = root / "docs" / "example.md"
+            target.write_text(
+                "# Example\n\n"
+                "<!-- BEGIN GENERATED: example -->\n"
+                "old\n"
+                "<!-- END GENERATED: example -->\n"
+            )
+            document = MODULE.parse_sources(root)[0]
+
+            self.assertTrue(MODULE.update_target(document, root, REPO_URL))
+            self.assertIn("`\\d+` and a path like `C:\\new`", target.read_text())
+            check = subprocess.run(
+                [sys.executable, str(SCRIPT), "--root", str(root), "--check"],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(check.returncode, 0, check.stderr)
 
     def test_missing_block_is_appended(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

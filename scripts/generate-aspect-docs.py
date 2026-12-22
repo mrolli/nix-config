@@ -129,7 +129,8 @@ def update_target(document: Document, root: Path, repo_url: str) -> bool:
             f"{document.target.relative_to(root)} contains multiple generated blocks "
             f"for {document.identifier!r}"
         )
-    updated, replacements = pattern.subn(block, original, count=1)
+    # A function, not a template: `@doc` text may contain backslashes.
+    updated, replacements = pattern.subn(lambda _: block, original, count=1)
     if replacements == 0:
         updated = original.rstrip() + "\n\n" + block + "\n"
 
@@ -190,7 +191,7 @@ def main() -> int:
                         f"{document.target.relative_to(root)} must contain exactly one "
                         f"generated block for {document.identifier!r}"
                     )
-                updated = pattern.sub(block, original, count=1)
+                updated = pattern.sub(lambda _: block, original, count=1)
                 if updated != original:
                     raise ValueError(
                         f"stale generated block: {document.target.relative_to(root)} ({document.identifier})"
