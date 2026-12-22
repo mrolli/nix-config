@@ -335,14 +335,21 @@
 
           # Trackpad, mouse, keyboard, Bluetooth accessories, and input
           ${writeDefaults "com.apple.AppleMultitouchTrackpad" {
-            # Trackpad: Haptic feedback (light, silent clicking)
+            # Trackpad: Click pressure medium (0 light, 1 medium, 2 firm) for
+            # click and force click; quiet clicking (ActuationStrength 0)
             FirstClickThreshold = 0;
+            SecondClickThreshold = 0;
             ActuationStrength = 0;
 
             # Trackpad: Enable tap to click; OS default: false
             Clicking = true;
           }}
           ${writeDefaults "com.apple.driver.AppleBluetoothMultitouch.trackpad" {
+            # Magic Trackpad: same click pressure and quiet clicking
+            FirstClickThreshold = 2;
+            SecondClickThreshold = 2;
+            ActuationStrength = 0;
+
             # Trackpad: Enable tap to click; OS default: false
             Clicking = true;
           }}
