@@ -110,10 +110,9 @@
           reba = "!r() { git rebase -i $(git merge-base main $(git rev-parse --abbrev-ref HEAD)); }; r";
           # Remove the old tag with this name and tag the latest commit with it.
           retag = "!r() { git tag -d $1 && git push origin :refs/tags/$1 && git tag $1; }; r";
-          revert = "revert -n";
+          rvn = "revert -n";
           s = "status -sb";
           st = "status";
-          tag = "tag -l";
           # Checkout previous commit on current branch
           cop = "checkout HEAD^1";
           # Checkout next commit on current branch
