@@ -117,9 +117,6 @@ let
           # command word following the alias is also checked for alias expansion."
           sudo = "sudo ";
 
-          # Because we all forget sudo
-          pls = "sudo !!";
-
           # Print each PATH entry on a separate line
           path = "echo -e \${PATH//:/\\\\n}";
           fpath = "echo -e \${FPATH//:/\\\\n}";
