@@ -25,9 +25,11 @@
         # Quoted: an unquoted '#' would start a comment.
         osd-selected-color="${accent}"
 
-        # [secondary-screen]
-        # screen=1
-        #
+        # Used by `tytplay --video`. Without a second screen, mpv falls
+        # back to the main one.
+        [secondary-screen]
+        screen=1
+
         [no-video]
         no-video
       '';
