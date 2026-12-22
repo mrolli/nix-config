@@ -34,10 +34,12 @@
         enable = true;
         customSettings = {
           auto-optimise-store = true;
+          # Trusted users are root-equivalent for the Nix daemon. Only the
+          # primary user; on macOS `wheel` holds only root, and `admin` may
+          # belong to an MDM account.
           trusted-users = [
             "root"
-            "mrolli"
-            "@wheel"
+            config.system.primaryUser
           ];
         };
       };
