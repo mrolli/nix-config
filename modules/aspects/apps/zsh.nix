@@ -157,14 +157,6 @@ let
             src = pkgs.zsh-vi-mode;
             file = "share/zsh-vi-mode/zsh-vi-mode.plugin.zsh";
           }
-          {
-            # fzf-tab: fuzzy tab-completion menu (Aloxaf/fzf-tab); loaded
-            # after zsh-vi-mode, still before syntax highlighting (order
-            # 1200), matching the old zinit load order.
-            name = "zsh-fzf-tab";
-            src = pkgs.zsh-fzf-tab;
-            file = "share/fzf-tab/fzf-tab.plugin.zsh";
-          }
         ];
 
         initContent = lib.mkMerge [
@@ -188,6 +180,15 @@ let
             # Take fzf's colours (apps/fzf.nix) from FZF_DEFAULT_OPTS.
             zstyle ':fzf-tab:*' use-fzf-default-opts yes
             zstyle ':fzf-tab:complete:cd:*' fzf-preview 'LS_COLORS= eza -1 --color=always --icons=always --group-directories-first $realpath'
+          '')
+
+          (lib.mkOrder 600 ''
+            # fzf-tab: fuzzy tab-completion menu (Aloxaf/fzf-tab). Its README
+            # wants it after compinit (570) and before widget-wrapping
+            # plugins such as zsh-autosuggestions (700). fzf's own
+            # completion.zsh, sourced later, keeps `**<Tab>` and hands plain
+            # Tab to fzf-tab via `fzf_default_completion`.
+            source ${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh
           '')
 
           (lib.mkOrder 800 ''
