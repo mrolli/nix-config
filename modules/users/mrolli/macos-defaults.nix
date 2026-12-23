@@ -10,6 +10,24 @@
     let
       screenshotDirectory = "${config.home.homeDirectory}/Documents/Screenshots";
 
+      # Paths below the home directory excluded from Time Machine backups.
+      timeMachineExclusions = map (path: "${config.home.homeDirectory}/${path}") [
+        ".ansible"
+        ".ansible_async"
+        ".cache"
+        ".cargo"
+        ".conda"
+        ".colima"
+        ".docker"
+        ".local"
+        ".npm"
+        ".ollama/models"
+        ".packer.d"
+        ".vagrant"
+        ".vagrant.d"
+        "Downloads/NoBackup"
+      ];
+
       # Scalar type flag for a single `defaults write`/`-dict-add` value, shared
       # between top-level keys and nested dict entries.
       scalarTypedValue =
@@ -423,25 +441,22 @@
           ${writeDefaults "com.apple.TimeMachine" {
             # Prevent Time Machine from prompting to use new hard drives as backup volume
             DoNotOfferNewDisksForBackup = true;
-
-            # Ignore certain paths from Time Machine backupss
-            SkipPaths = [
-              "~mrolli/.ansible"
-              "~mrolli/.ansible_async"
-              "~mrolli/.cache"
-              "~mrolli/.cargo"
-              "~mrolli/.conda"
-              "~mrolli/.colima"
-              "~mrolli/.docker"
-              "~mrolli/.local"
-              "~mrolli/.npm"
-              "~mrolli/.ollama/models"
-              "~mrolli/.packer.d"
-              "~mrolli/.vagrant"
-              "~mrolli/.vagrant.d"
-              "~mrolli/Downloads/NoBackup"
-            ];
           }}
+
+          # Time Machine exclusions. backupd reads `SkipPaths` only from
+          # /Library/Preferences, so the user-domain key had no effect.
+          # Sticky exclusions (an xattr on the item) need no root, but do not
+          # show up in System Settings; check with `tmutil isexcluded <path>`.
+          # Missing paths are skipped and picked up by a later switch.
+          for excluded in ${lib.escapeShellArgs timeMachineExclusions}; do
+            if [ -e "$excluded" ]; then
+              run /usr/bin/tmutil addexclusion "$excluded"
+            fi
+          done
+          # Drop the ineffective user-domain key written by earlier switches.
+          if /usr/bin/defaults read com.apple.TimeMachine SkipPaths >/dev/null 2>&1; then
+            run /usr/bin/defaults delete com.apple.TimeMachine SkipPaths
+          fi
 
           # Disable local Time Machine backups
           #run tmutil disablelocal
