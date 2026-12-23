@@ -26,6 +26,7 @@ nav = [
   { "Applications" = [
     { "1Password" = "apps/onepassword.md" },
     { "asciinema" = "apps/asciinema.md" },
+    { "AI tooling" = "apps/ai.md" },
     { "Azure" = "apps/azure.md" },
     { "bat" = "apps/bat.md" },
     { "Cachix" = "apps/cachix.md" },

@@ -37,8 +37,8 @@
     spc.url = "github:id-unibe-ch/spc";
     spc.inputs.nixpkgs.follows = "nixpkgs";
 
-    # Third-party Copilot CLI skills, pinned as plain source trees and linked
-    # into ~/.config/copilot/skills by modules/aspects/apps/github-copilot-cli.nix.
+    # Third-party skills for Claude Code and Copilot CLI, pinned as plain
+    # source trees and linked into both tools by modules/aspects/apps/ai.nix.
     skill-nixos-management = {
       url = "github:michalzubkowicz/nixos-management-skill";
       flake = false;

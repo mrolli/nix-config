@@ -7,11 +7,10 @@
 # `config.json`, while newer CLI releases read `settings.json`. Remove this
 # compatibility override after the Home Manager module catches up.
 #
-# Local skills are discovered from `ai/skills/`; external skills are
-# pinned flake inputs. Agents and context are tracked under
-# `modules/aspects/apps/ai/`. MCP server definitions include `npx`-based
-# services and the packaged Terraform server; authentication is performed by
-# the individual services.
+# Instructions, agents, and skills come from the shared [AI tooling](ai.md)
+# aspect. MCP server definitions include `npx`-based services and the
+# packaged Terraform server; authentication is performed by the individual
+# services.
 #
 # See the [Home Manager Copilot CLI options] and upstream [Copilot CLI
 # configuration] reference for supported settings.
@@ -23,10 +22,14 @@
 # https://nix-community.github.io/home-manager/options/home-manager/programs/github-copilot-cli.html
 # https://github.com/sharkdp/bat
 {
+  den,
   inputs,
   ...
 }:
 {
+  # Instructions, agents and skills shared with Claude Code.
+  den.aspects.github-copilot-cli.includes = [ den.aspects.ai ];
+
   den.aspects.github-copilot-cli.homeManager =
     {
       config,
@@ -35,17 +38,6 @@
       ...
     }:
     let
-      # Every subdirectory of ./ai/skills is a local skill.
-      localSkills = lib.mapAttrs (name: _: ./ai/skills + "/${name}") (
-        lib.filterAttrs (_: type: type == "directory") (builtins.readDir (./ai/skills))
-      );
-
-      externalSkills = {
-        nixos-managing = "${inputs.skill-nixos-management}/nixos-managing";
-        nixos-best-practices = "${inputs.skill-nixos-best-practices}/skills/nixos-best-practices";
-        nixomatic = "${inputs.skill-nixomatic}/nixomatic";
-      };
-
       thisCfg = config.programs.github-copilot-cli;
     in
     {
@@ -105,10 +97,6 @@
           screenReader = false;
           theme = "default";
         };
-
-        context = ./ai/instructions.md;
-        agents = ./ai/agents;
-        skills = externalSkills // localSkills;
 
         mcpServers = {
           atlassian-mcp-server = {

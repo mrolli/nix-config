@@ -2,9 +2,9 @@
 # Configure Claude Code with shared repository instructions, agents, and skills.
 #
 # The package comes from nixpkgs-unstable. Home Manager places its configuration
-# under XDG config. Instructions, agents, and locally discovered skills reuse
-# the tracked files under `modules/aspects/apps/ai/`; external skills are
-# pinned flake inputs, so both coding assistants share the same guidance.
+# under XDG config. Instructions, agents, and skills come from the shared
+# [AI tooling](ai.md) aspect, so both coding assistants follow the same
+# guidance.
 #
 # Authentication and user-specific Claude settings remain managed by Claude
 # Code itself, not by this Nix aspect.
@@ -25,10 +25,14 @@
 # https://nix-community.github.io/home-manager/options/home-manager/programs/claud-code.html
 # https://github.com/anthropics/claude-code
 {
+  den,
   inputs,
   ...
 }:
 {
+  # Instructions, agents and skills shared with Copilot CLI.
+  den.aspects.claude-code.includes = [ den.aspects.ai ];
+
   den.aspects.claude-code.homeManager =
     {
       config,
@@ -36,18 +40,6 @@
       pkgs,
       ...
     }:
-    let
-      # Every subdirectory of ./ai/skills is a local skill.
-      localSkills = lib.mapAttrs (name: _: ./ai/skills + "/${name}") (
-        lib.filterAttrs (_: type: type == "directory") (builtins.readDir (./ai/skills))
-      );
-
-      externalSkills = {
-        nixos-managing = "${inputs.skill-nixos-management}/nixos-managing";
-        nixos-best-practices = "${inputs.skill-nixos-best-practices}/skills/nixos-best-practices";
-        nixomatic = "${inputs.skill-nixomatic}/nixomatic";
-      };
-    in
     {
       programs.claude-code = {
         enable = true;
@@ -67,9 +59,6 @@
             };
           };
         };
-        context = ./ai/instructions.md;
-        agentsDir = ./ai/agents;
-        skills = externalSkills // localSkills;
       };
 
       # Custom theme from the user's theme; the file name is the slug.
