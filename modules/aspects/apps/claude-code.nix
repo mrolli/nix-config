@@ -2,9 +2,9 @@
 # Configure Claude Code with shared repository instructions, agents, and skills.
 #
 # The package comes from nixpkgs-unstable. Home Manager places its configuration
-# under XDG config. Instructions, agents, and skills come from the shared
-# [AI tooling](ai.md) aspect, so both coding assistants follow the same
-# guidance.
+# under XDG config. Instructions, agents, skills, and MCP servers come from
+# the shared [AI tooling](ai.md) aspect, so both coding assistants follow the
+# same guidance.
 #
 # Authentication and user-specific Claude settings remain managed by Claude
 # Code itself, not by this Nix aspect.
@@ -46,6 +46,7 @@
         # claude-code moves quickly; take it from nixpkgs-unstable
         package = (inputs.self.lib.unstablePkgs pkgs.stdenv.hostPlatform.system).claude-code;
         configDir = "${config.xdg.configHome}/claude";
+        enableMcpIntegration = true;
 
         settings = {
           # Generated from `theme.name`; see xdg.configFile below.

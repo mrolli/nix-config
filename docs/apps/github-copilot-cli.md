@@ -2,18 +2,15 @@
 
 <!-- BEGIN GENERATED: github-copilot-cli -->
 <!-- Generated from modules/aspects/apps/github-copilot-cli.nix; edit the marked Nix block instead. -->
-Configure GitHub Copilot CLI, its MCP servers, skills, agents, and shared
-instructions.
+Configure GitHub Copilot CLI.
 
 The package comes from nixpkgs-unstable. Settings are written to the XDG
 `settings.json`; the pinned Home Manager module currently targets
 `config.json`, while newer CLI releases read `settings.json`. Remove this
 compatibility override after the Home Manager module catches up.
 
-Instructions, agents, and skills come from the shared [AI tooling](ai.md)
-aspect. MCP server definitions include `npx`-based services and the
-packaged Terraform server; authentication is performed by the individual
-services.
+Instructions, agents, skills, and MCP servers come from the shared
+[AI tooling](ai.md) aspect.
 
 See the [Home Manager Copilot CLI options] and upstream [Copilot CLI
 configuration] reference for supported settings.

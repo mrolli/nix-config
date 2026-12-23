@@ -1,6 +1,6 @@
 # @doc id=ai target=docs/apps/ai.md
-# Share instructions, agents, and skills between Claude Code and GitHub
-# Copilot CLI.
+# Share instructions, agents, skills, and MCP servers between Claude Code and
+# GitHub Copilot CLI.
 #
 # The [Claude Code](claude-code.md) and [GitHub Copilot CLI](github-copilot-cli.md)
 # aspects include this aspect; it configures each tool only when that tool is
@@ -15,6 +15,14 @@
 #
 # To add a skill, create `skills/<name>/SKILL.md`; both tools pick it up on
 # the next switch.
+#
+# MCP servers are defined once in Home Manager's `programs.mcp.servers`; each
+# tool converts them to its own format through `enableMcpIntegration`
+# (Copilot's `mcp-config.json`, Claude Code's generated `hm` plugin). Leave
+# out tool-specific keys such as Copilot's `tools`, which defaults to all
+# tools. Node.js and npm provide `npx` for the npm-based servers; the
+# Terraform server comes from nixpkgs. Authentication is performed by the
+# individual services.
 # @enddoc
 {
   inputs,
@@ -22,7 +30,12 @@
 }:
 {
   den.aspects.ai.homeManager =
-    { config, lib, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       # Every subdirectory of ./ai/skills is a local skill.
       localSkills = lib.mapAttrs (name: _: ./ai/skills + "/${name}") (
@@ -39,6 +52,48 @@
       context = ./ai/instructions.md;
     in
     {
+      programs.mcp = {
+        enable = true;
+        servers = {
+          atlassian-mcp-server = {
+            command = "npx";
+            args = [
+              "-y"
+              "mcp-remote@latest"
+              "https://mcp.atlassian.com/v1/mcp"
+            ];
+          };
+          azure-mcp = {
+            command = "npx";
+            args = [
+              "-y"
+              "@azure/mcp@latest"
+              "server"
+              "start"
+            ];
+          };
+          aws-knowledge-mcp = {
+            url = "https://knowledge-mcp.global.api.aws";
+          };
+          terraform-mcp-server = {
+            command = lib.getExe pkgs.terraform-mcp-server;
+          };
+        };
+      };
+
+      # Node.js for the npx-based MCP servers. npm's default global prefix is
+      # the read-only nodejs store path, which has no `lib/`; `npm list -g`
+      # then fails (breaking e.g. `brew bundle dump`). Use a writable prefix.
+      programs.npm = {
+        enable = true;
+        package = pkgs.nodejs_26;
+        settings.prefix = "${config.xdg.dataHome}/npm";
+      };
+      home.sessionPath = [ "${config.xdg.dataHome}/npm/bin" ];
+      home.activation.npmGlobalPrefix = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        run mkdir -p "${config.xdg.dataHome}/npm/lib"
+      '';
+
       programs.claude-code = lib.mkIf config.programs.claude-code.enable {
         inherit context skills;
         agentsDir = ./ai/agents;

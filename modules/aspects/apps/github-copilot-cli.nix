@@ -1,16 +1,13 @@
 # @doc id=github-copilot-cli target=docs/apps/github-copilot-cli.md
-# Configure GitHub Copilot CLI, its MCP servers, skills, agents, and shared
-# instructions.
+# Configure GitHub Copilot CLI.
 #
 # The package comes from nixpkgs-unstable. Settings are written to the XDG
 # `settings.json`; the pinned Home Manager module currently targets
 # `config.json`, while newer CLI releases read `settings.json`. Remove this
 # compatibility override after the Home Manager module catches up.
 #
-# Instructions, agents, and skills come from the shared [AI tooling](ai.md)
-# aspect. MCP server definitions include `npx`-based services and the
-# packaged Terraform server; authentication is performed by the individual
-# services.
+# Instructions, agents, skills, and MCP servers come from the shared
+# [AI tooling](ai.md) aspect.
 #
 # See the [Home Manager Copilot CLI options] and upstream [Copilot CLI
 # configuration] reference for supported settings.
@@ -41,24 +38,6 @@
       thisCfg = config.programs.github-copilot-cli;
     in
     {
-      # Dependencies used cor mcp serves
-      home.packages = with pkgs; [
-        terraform-mcp-server
-      ];
-
-      # Node.js for the npx-based MCP servers. npm's default global prefix is
-      # the read-only nodejs store path, which has no `lib/`; `npm list -g`
-      # then fails (breaking e.g. `brew bundle dump`). Use a writable prefix.
-      programs.npm = {
-        enable = true;
-        package = pkgs.nodejs_26;
-        settings.prefix = "${config.xdg.dataHome}/npm";
-      };
-      home.sessionPath = [ "${config.xdg.dataHome}/npm/bin" ];
-      home.activation.npmGlobalPrefix = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        run mkdir -p "${config.xdg.dataHome}/npm/lib"
-      '';
-
       programs.github-copilot-cli = {
         enable = true;
         # copilot moves quickly; take it from nixpkgs-unstable
@@ -97,39 +76,7 @@
           screenReader = false;
           theme = "default";
         };
-
-        mcpServers = {
-          atlassian-mcp-server = {
-            command = "npx";
-            args = [
-              "-y"
-              "mcp-remote@latest"
-              "https://mcp.atlassian.com/v1/mcp"
-            ];
-            tools = [ "*" ];
-          };
-          azure-mcp = {
-            type = "stdio";
-            command = "npx";
-            args = [
-              "-y"
-              "@azure/mcp@latest"
-              "server"
-              "start"
-            ];
-            tools = [ "*" ];
-          };
-          aws-knowledge-mcp = {
-            type = "http";
-            url = "https://knowledge-mcp.global.api.aws";
-            tools = [ "*" ];
-          };
-          terraform-mcp-server = {
-            type = "local";
-            command = lib.getExe pkgs.terraform-mcp-server;
-            tools = [ "*" ];
-          };
-        };
+        enableMcpIntegration = true;
       };
 
       # Home Manager 26.05 writes these settings to config.json; newer Copilot
