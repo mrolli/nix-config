@@ -60,7 +60,7 @@
             args = [
               "-y"
               "mcp-remote@latest"
-              "https://mcp.atlassian.com/v1/mcp"
+              "https://mcp.atlassian.com/v2/mcp"
             ];
           };
           azure-mcp = {
