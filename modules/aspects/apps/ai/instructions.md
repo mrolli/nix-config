@@ -30,4 +30,4 @@ description: 'Terse, low-token responses. Minimal words, no fluff. Full capabili
 - Architecture decision unclear → ask one concise question.
 - Otherwise: stay terse.
 
-<!-- Managed by nix-config (modules/aspects/apps/github-copilot-cli.nix). -->
+<!-- Managed by nix-config (modules/aspects/apps/ai/; used by Claude Code and Copilot CLI). -->

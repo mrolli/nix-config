@@ -10,9 +10,9 @@ The package comes from nixpkgs-unstable. Settings are written to the XDG
 `config.json`, while newer CLI releases read `settings.json`. Remove this
 compatibility override after the Home Manager module catches up.
 
-Local skills are discovered from `copilot/skills/`; external skills are
+Local skills are discovered from `ai/skills/`; external skills are
 pinned flake inputs. Agents and context are tracked under
-`modules/aspects/apps/copilot/`. MCP server definitions include `npx`-based
+`modules/aspects/apps/ai/`. MCP server definitions include `npx`-based
 services and the packaged Terraform server; authentication is performed by
 the individual services.
 

@@ -3,7 +3,7 @@
 #
 # The package comes from nixpkgs-unstable. Home Manager places its configuration
 # under XDG config. Instructions, agents, and locally discovered skills reuse
-# the tracked files under `modules/aspects/apps/copilot/`; external skills are
+# the tracked files under `modules/aspects/apps/ai/`; external skills are
 # pinned flake inputs, so both coding assistants share the same guidance.
 #
 # Authentication and user-specific Claude settings remain managed by Claude
@@ -37,9 +37,9 @@
       ...
     }:
     let
-      # Every subdirectory of ./copilot/skills is a local skill.
-      localSkills = lib.mapAttrs (name: _: ./copilot/skills + "/${name}") (
-        lib.filterAttrs (_: type: type == "directory") (builtins.readDir (./copilot/skills))
+      # Every subdirectory of ./ai/skills is a local skill.
+      localSkills = lib.mapAttrs (name: _: ./ai/skills + "/${name}") (
+        lib.filterAttrs (_: type: type == "directory") (builtins.readDir (./ai/skills))
       );
 
       externalSkills = {
@@ -67,8 +67,8 @@
             };
           };
         };
-        context = ./copilot/instructions.md;
-        agentsDir = ./copilot/agents;
+        context = ./ai/instructions.md;
+        agentsDir = ./ai/agents;
         skills = externalSkills // localSkills;
       };
 

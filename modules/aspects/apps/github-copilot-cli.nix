@@ -7,9 +7,9 @@
 # `config.json`, while newer CLI releases read `settings.json`. Remove this
 # compatibility override after the Home Manager module catches up.
 #
-# Local skills are discovered from `copilot/skills/`; external skills are
+# Local skills are discovered from `ai/skills/`; external skills are
 # pinned flake inputs. Agents and context are tracked under
-# `modules/aspects/apps/copilot/`. MCP server definitions include `npx`-based
+# `modules/aspects/apps/ai/`. MCP server definitions include `npx`-based
 # services and the packaged Terraform server; authentication is performed by
 # the individual services.
 #
@@ -35,9 +35,9 @@
       ...
     }:
     let
-      # Every subdirectory of ./copilot/skills is a local skill.
-      localSkills = lib.mapAttrs (name: _: ./copilot/skills + "/${name}") (
-        lib.filterAttrs (_: type: type == "directory") (builtins.readDir (./copilot/skills))
+      # Every subdirectory of ./ai/skills is a local skill.
+      localSkills = lib.mapAttrs (name: _: ./ai/skills + "/${name}") (
+        lib.filterAttrs (_: type: type == "directory") (builtins.readDir (./ai/skills))
       );
 
       externalSkills = {
@@ -106,8 +106,8 @@
           theme = "default";
         };
 
-        context = ./copilot/instructions.md;
-        agents = ./copilot/agents;
+        context = ./ai/instructions.md;
+        agents = ./ai/agents;
         skills = externalSkills // localSkills;
 
         mcpServers = {
