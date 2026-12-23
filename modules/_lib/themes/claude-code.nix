@@ -61,7 +61,8 @@ in
     bashMessageBackgroundColor = hex c.bg1;
     memoryBackgroundColor = hex c.bg1;
     composerSidebarBackground = hex c.bg1;
-    selectionBg = hex c.selection_bg;
+    # Distinct from the grey message backgrounds and their hover colour.
+    selectionBg = tint 45 c.blue;
     rate_limit_fill = hex c.blue;
     rate_limit_empty = hex c.bg2;
     red_FOR_SUBAGENTS_ONLY = hex c.red;
