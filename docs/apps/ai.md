@@ -23,9 +23,10 @@ MCP servers are defined once in Home Manager's `programs.mcp.servers`; each
 tool converts them to its own format through `enableMcpIntegration`
 (Copilot's `mcp-config.json`, Claude Code's generated `hm` plugin). Leave
 out tool-specific keys such as Copilot's `tools`, which defaults to all
-tools. Node.js and npm provide `npx` for the npm-based servers; the
-Terraform server comes from nixpkgs. Authentication is performed by the
-individual services.
+tools. The npm-based servers are pinned to exact versions, and the Azure
+server runs with `--read-only`. Node.js and npm provide `npx` for the
+npm-based servers; the Terraform server comes from nixpkgs. Authentication
+is performed by the individual services.
 <!-- END GENERATED: ai -->
 
 <!-- GENERATED SOURCE: ai -->

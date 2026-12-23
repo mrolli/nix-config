@@ -20,9 +20,10 @@
 # tool converts them to its own format through `enableMcpIntegration`
 # (Copilot's `mcp-config.json`, Claude Code's generated `hm` plugin). Leave
 # out tool-specific keys such as Copilot's `tools`, which defaults to all
-# tools. Node.js and npm provide `npx` for the npm-based servers; the
-# Terraform server comes from nixpkgs. Authentication is performed by the
-# individual services.
+# tools. The npm-based servers are pinned to exact versions, and the Azure
+# server runs with `--read-only`. Node.js and npm provide `npx` for the
+# npm-based servers; the Terraform server comes from nixpkgs. Authentication
+# is performed by the individual services.
 # @enddoc
 {
   inputs,
@@ -54,12 +55,15 @@
     {
       programs.mcp = {
         enable = true;
+        # npx packages are pinned: `@latest` would run whatever was published
+        # last, unreviewed. To bump, check `npm view <package> version` and
+        # the changelog, then update the version here.
         servers = {
           atlassian-mcp-server = {
             command = "npx";
             args = [
               "-y"
-              "mcp-remote@latest"
+              "mcp-remote@0.19.1"
               "https://mcp.atlassian.com/v2/mcp"
             ];
           };
@@ -67,9 +71,11 @@
             command = "npx";
             args = [
               "-y"
-              "@azure/mcp@latest"
+              "@azure/mcp@4.0.0-beta.14"
               "server"
               "start"
+              # Expose only tools that do not change Azure resources.
+              "--read-only"
             ];
           };
           aws-knowledge-mcp = {
