@@ -25,8 +25,8 @@ tool converts them to its own format through `enableMcpIntegration`
 out tool-specific keys such as Copilot's `tools`, which defaults to all
 tools. The npm-based servers are pinned to exact versions, and the Azure
 server runs with `--read-only`. Node.js and npm provide `npx` for the
-npm-based servers; the Terraform server comes from nixpkgs. Authentication
-is performed by the individual services.
+npm-based servers; the Terraform and NixOS (`mcp-nixos`) servers come
+from nixpkgs. Authentication is performed by the individual services.
 <!-- END GENERATED: ai -->
 
 <!-- GENERATED SOURCE: ai -->

@@ -22,8 +22,8 @@
 # out tool-specific keys such as Copilot's `tools`, which defaults to all
 # tools. The npm-based servers are pinned to exact versions, and the Azure
 # server runs with `--read-only`. Node.js and npm provide `npx` for the
-# npm-based servers; the Terraform server comes from nixpkgs. Authentication
-# is performed by the individual services.
+# npm-based servers; the Terraform and NixOS (`mcp-nixos`) servers come
+# from nixpkgs. Authentication is performed by the individual services.
 # @enddoc
 {
   inputs,
@@ -83,6 +83,11 @@
           };
           terraform-mcp-server = {
             command = lib.getExe pkgs.terraform-mcp-server;
+          };
+          # NixOS, Home Manager and nix-darwin options and nixpkgs packages;
+          # the `nix` agent looks things up here.
+          nixos = {
+            command = lib.getExe pkgs.mcp-nixos;
           };
         };
       };
