@@ -8,6 +8,13 @@ The editable LazyVim configuration is in `modules/aspects/apps/lazyvim/`.
 Spell additions are symlinked out of the Nix store to the live checkout so
 `zg` can write them. Add words there and commit the `.add` file.
 
+Mason is disabled: language servers, linters and formatters come from Nix.
+Servers for formats used everywhere (bash, json, markdown, toml, yaml) are
+installed here, through `extraPackages` or an extra's `installDependencies`.
+Project-specific servers and CLIs (`nixd`, `terraform-ls`, `bicep-lsp`,
+`terraform`, `tflint`) come from the project's devenv shell; Neovim
+inherits its PATH.
+
 The aspect also overrides the `diff` Tree-sitter parser: the pinned
 `lazyvim-nix` queries require a parser revision newer than its current
 manifest. Remove the override when the upstream manifest is coherent.

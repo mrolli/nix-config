@@ -19,7 +19,9 @@ return {
       servers = {
         -- automatically lsp configurations
         bashls = {},
-        bicep = {},
+        -- lspconfig sets no command for bicep; Bicep.LangServer comes from
+        -- the bicep-lsp package in the project's devenv shell.
+        bicep = { cmd = { "Bicep.LangServer" } },
         marksman = {},
         nixd = {},
         phpactor = false, -- disable if you're using devsense instead

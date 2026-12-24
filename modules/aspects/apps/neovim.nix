@@ -5,6 +5,13 @@
 # Spell additions are symlinked out of the Nix store to the live checkout so
 # `zg` can write them. Add words there and commit the `.add` file.
 #
+# Mason is disabled: language servers, linters and formatters come from Nix.
+# Servers for formats used everywhere (bash, json, markdown, toml, yaml) are
+# installed here, through `extraPackages` or an extra's `installDependencies`.
+# Project-specific servers and CLIs (`nixd`, `terraform-ls`, `bicep-lsp`,
+# `terraform`, `tflint`) come from the project's devenv shell; Neovim
+# inherits its PATH.
+#
 # The aspect also overrides the `diff` Tree-sitter parser: the pinned
 # `lazyvim-nix` queries require a parser revision newer than its current
 # manifest. Remove the override when the upstream manifest is coherent.
@@ -81,11 +88,21 @@
         # Core LazyVim dependencies (git, ripgrep, fd, lazygit, fzf, curl)
         installCoreDependencies = true;
 
+        # Mason is disabled, so every language server and tool the config
+        # uses must be on Neovim's PATH. Servers for the json, toml and yaml
+        # extras come from their `installDependencies`. Project-specific
+        # servers (nixd, terraform-ls, bicep-lsp) come from the project's
+        # devenv shell.
         extraPackages = with pkgs; [
-          # Tools
-          markdownlint-cli2
+          # Language servers configured in lazyvim/plugins/lsp.lua
+          bash-language-server
           marksman
+
+          # Linters and formatters
+          markdownlint-cli2
           markdown-toc
+          shellcheck
+          shfmt
           yamllint
         ];
 
@@ -94,14 +111,23 @@
           coding.mini-surround.enable = true;
           lang = {
             git.enable = true;
-            json.enable = true;
+            json = {
+              enable = true;
+              installDependencies = true;
+            };
             markdown = {
               enable = true;
               installDependencies = false;
             };
             terraform.enable = true;
-            toml.enable = true;
-            yaml.enable = true;
+            toml = {
+              enable = true;
+              installDependencies = true;
+            };
+            yaml = {
+              enable = true;
+              installDependencies = true;
+            };
           };
 
           util.dot.enable = true;
