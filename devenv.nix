@@ -9,7 +9,14 @@
   languages = {
     lua.enable = true;
     shell.enable = true;
-    nix.enable = true;
+    nix = {
+      enable = true;
+      # nixd for editors
+      lsp = {
+        enable = true;
+        package = pkgs.nixd;
+      };
+    };
     python = {
       enable = true;
       venv.enable = true;
