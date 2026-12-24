@@ -6,11 +6,11 @@
 # `zg` can write them. Add words there and commit the `.add` file.
 #
 # Mason is disabled: language servers, linters and formatters come from Nix.
-# Servers for formats used everywhere (bash, json, markdown, toml, yaml) are
-# installed here, through `extraPackages` or an extra's `installDependencies`.
-# Project-specific servers and CLIs (`nixd`, `terraform-ls`, `bicep-lsp`,
-# `terraform`, `tflint`) come from the project's devenv shell; Neovim
-# inherits its PATH.
+# Servers for languages used everywhere (bash, json, markdown, nix, toml,
+# yaml) are installed here, through `extraPackages` or an extra's
+# `installDependencies`. Project-specific servers and CLIs (`terraform-ls`,
+# `bicep-lsp`, `terraform`, `tflint`) come from the project's devenv shell;
+# Neovim inherits its PATH.
 #
 # The aspect also overrides the `diff` Tree-sitter parser: the pinned
 # `lazyvim-nix` queries require a parser revision newer than its current
@@ -91,12 +91,14 @@
         # Mason is disabled, so every language server and tool the config
         # uses must be on Neovim's PATH. Servers for the json, toml and yaml
         # extras come from their `installDependencies`. Project-specific
-        # servers (nixd, terraform-ls, bicep-lsp) come from the project's
-        # devenv shell.
+        # servers (terraform-ls, bicep-lsp) come from the project's devenv
+        # shell.
         extraPackages = with pkgs; [
           # Language servers configured in lazyvim/plugins/lsp.lua
           bash-language-server
           marksman
+          # Every project has Nix files (devenv.nix, flake.nix)
+          nixd
 
           # Linters and formatters
           markdownlint-cli2
