@@ -27,7 +27,7 @@ An app that needs nothing but installation does not get its own file. It is a
 { ... }:
 {
   den.aspects.mas = {
-    keymapp.darwin.homebrew.masApps.keymapp = 6472865291;
+    mactracker.darwin.homebrew.masApps.Mactracker = 430255202;
   };
 }
 ```
@@ -37,7 +37,7 @@ Roles and hosts include the entry individually, like any other aspect:
 ```nix
 den.aspects.roles.macos-desktop.includes = with den.aspects; [
   casks.raycast
-  mas.keymapp
+  mas.mactracker
 ];
 ```
 

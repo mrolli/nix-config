@@ -14,8 +14,6 @@
     delinea-password-filler.darwin.homebrew.masApps."Delinea Web Password Filler" = 1543686606;
     # Personal finance manager
     ifinance.darwin.homebrew.masApps."iFinance 5" = 1500241909;
-    # ZSA keyboard layout viewer and flasher
-    keymapp.darwin.homebrew.masApps."ZSA Keymapp" = 6472865291;
     # Apple digital audio workstation
     logic-pro.darwin.homebrew.masApps."Logic Pro" = 634148309;
     # Apple hardware reference database

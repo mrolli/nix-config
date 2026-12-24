@@ -17,6 +17,8 @@
     helium-browser.darwin.homebrew.casks = [ "helium-browser" ];
     # IINA media player
     iina.darwin.homebrew.casks = [ "iina" ];
+    # ZSA keyboard layout viewer and flasher; no longer in the App Store
+    keymapp.darwin.homebrew.casks = [ "keymapp" ];
     # Native Instruments installer and licensing tool
     native-access.darwin.homebrew.casks = [ "native-access" ];
     protonvpn.darwin.homebrew.casks = [ "protonvpn" ];
