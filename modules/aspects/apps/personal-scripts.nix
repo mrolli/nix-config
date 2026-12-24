@@ -31,12 +31,11 @@
     let
       darwinSwitchSummary = pkgs.writeShellApplication {
         name = "darwin-switch-summary";
+        # No `nix` here: the system's Determinate Nix CLI must stay first on
+        # PATH. darwin-rebuild and sudo also come from the system.
         runtimeInputs = with pkgs; [
-          nix
           jq
           coreutils
-          gnugrep
-          gnused
         ];
         text = builtins.readFile ../../../scripts/darwin-switch-summary.sh;
       };
