@@ -221,10 +221,10 @@
 
           # Finder Settings
           ${writeDefaults "com.apple.finder" {
-            # Sync the Documents folder automatically to the iCloud Drive
+            # Sync the Desktop folder automatically to the iCloud Drive
             FXICloudDriveDesktop = true;
 
-            # Sync the Desktop folder automatically to the iCloud Drive
+            # Sync the Documents folder automatically to the iCloud Drive
             FXICloudDriveDocuments = true;
 
             # Set the default location for new Finder windows
@@ -236,7 +236,7 @@
             NewWindowTarget = "PfLo";
             NewWindowTargetPath = "file://${config.home.homeDirectory}/Downloads/";
 
-            # Disable window animations and Get Info animations; required by yabai
+            # Disable window animations and Get Info animations
             DisableAllAnimations = true;
 
             # Show icons for hard drives, servers, and removable media on the desktop
@@ -279,10 +279,6 @@
 
             # Disable the warning before emptying the Trash
             WarnOnEmptyTrash = false;
-
-            # Empty Trash securely by default
-            EmptyTrashSecurely = true;
-
           }}
           # Show the ~/Library folder
           run /usr/bin/chflags nohidden ~/Library
