@@ -91,37 +91,8 @@
           ) domains
         else
           throw "lightApps expects a list of non-empty macOS preference domains";
-
-      # Language and region presets for `macos.locale` (option below).
-      # `@rg=<region>zzzz` is macOS's notation for a region that differs from
-      # the language.
-      localePresets = {
-        de-CH = {
-          AppleLanguages = [ "de-CH" ];
-          AppleLocale = "de_CH";
-        };
-        en-CH = {
-          AppleLanguages = [
-            "en-US"
-            "de-CH"
-          ];
-          AppleLocale = "en_US@rg=chzzzz";
-        };
-      };
     in
     {
-      # Language and region formats, chosen per host. Hosts default to Swiss
-      # German; a host aspect sets `homeManager.macos.locale = "en-CH"` for an
-      # English UI with Swiss region formats (dates, numbers, CHF).
-      options.macos.locale = lib.mkOption {
-        type = lib.types.enum (builtins.attrNames localePresets);
-        default = "de-CH";
-        description = ''
-          macOS language and region: `de-CH` for Swiss German everywhere,
-          `en-CH` for an English UI with Swiss region formats.
-        '';
-      };
-
       config = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
         # I'm a nvim user, I want the Escape key nearby!
         services.macos-remap-keys = {
@@ -139,7 +110,7 @@
 
           # Language and region formats; takes effect after logging out.
           ${writeDefaults "NSGlobalDomain" (
-            localePresets.${config.macos.locale}
+            config.macos.localeDefaults
             // {
               AppleMeasurementUnits = "Centimeters";
               AppleMetricUnits = true;

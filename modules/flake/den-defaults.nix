@@ -18,6 +18,8 @@
 
       # Colour theme option (`theme.name`) for every Home Manager user.
       den.aspects.theme
+      # macOS language and region option (`macos.locale`), set by hosts.
+      den.aspects.macos-locale
 
       # Record the den host name (flake attribute) in the Darwin system
       # closure (/run/current-system/darwin-host), so
