@@ -12,6 +12,11 @@
 # `bicep-lsp`, `terraform`, `tflint`) come from the project's devenv shell;
 # Neovim inherits its PATH.
 #
+# The Devsense PHP server (`phptools`) is not in nixpkgs. It is packaged from
+# npm's prebuilt binary in `modules/_pkgs/devsense-php-ls.nix`, with version
+# and hash pinned there; `nix flake update` does not change it. Update it with
+# `scripts/update-devsense-php-ls.sh`.
+#
 # The aspect also overrides the `diff` Tree-sitter parser: the pinned
 # `lazyvim-nix` queries require a parser revision newer than its current
 # manifest. Remove the override when the upstream manifest is coherent.
@@ -99,6 +104,8 @@
           marksman
           # Every project has Nix files (devenv.nix, flake.nix)
           nixd
+          # `phptools` (Devsense); not in nixpkgs, packaged in modules/_pkgs
+          (callPackage ../../_pkgs/devsense-php-ls.nix { })
 
           # Linters and formatters
           markdownlint-cli2
