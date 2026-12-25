@@ -3,7 +3,6 @@
   den.aspects.rivendell = {
     includes = [
       den.aspects.darwin-base
-      den.aspects.homebrew
 
       # Roles
       den.aspects.roles.base

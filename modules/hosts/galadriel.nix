@@ -6,7 +6,6 @@
       # (den.batteries.insecure [ "foo-1.2.3" ])
 
       den.aspects.darwin-base
-      den.aspects.homebrew
 
       # Roles
       den.aspects.roles.base
