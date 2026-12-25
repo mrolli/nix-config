@@ -14,9 +14,9 @@
       xdg.localBinInPath = true;
 
       home.sessionVariables = {
+        # Only LANG: LC_ALL would override every category, and the terminal
+        # (WezTerm, tmux) sets TERM itself.
         LANG = "en_US.UTF-8";
-        LC_ALL = "en_US.UTF-8";
-        TERM = "xterm-256color";
 
         EDITOR = "nvim";
         VISUAL = "nvim";
