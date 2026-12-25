@@ -1,5 +1,6 @@
 local wezterm = require("wezterm")
 local act = wezterm.action
+local session = require("plugins.session")
 
 return {
   keys = {
@@ -35,6 +36,8 @@ return {
     { key = "{", mods = "LEADER", action = act.RotatePanes("CounterClockwise") },
     { key = "}", mods = "LEADER", action = act.RotatePanes("Clockwise") },
     { key = "Enter", mods = "LEADER", action = act.ToggleFullScreen },
+    -- Save the session (windows, tabs, panes, cwd) now
+    { key = "s", mods = "LEADER", action = session.save_action },
 
     -- Window handling
     { key = "n", mods = "SHIFT|CTRL", action = act.SpawnWindow },

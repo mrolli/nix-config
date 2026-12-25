@@ -5,6 +5,7 @@ local theme = require("theme")
 local trackinfo = require("plugins.trackinfo")
 local weather = require("plugins.weather")
 local statusbar = require("plugins.statusbar")
+local session = require("plugins.session")
 
 -- Automatically start wezterm in full-screen mode
 -- local mux = wezterm.mux
@@ -28,9 +29,6 @@ local config = {}
 if wezterm.config_builder then
   config = wezterm.config_builder()
 end
-
--- Install resurrect plugin
-local resurrect = wezterm.plugin.require("https://github.com/YedPool/resurrect.wezterm")
 
 -- Make username/project paths clickable. this implies paths like the following are for github.
 -- ( "nvim-treesitter/nvim-treesitter" | wbthomason/packer.nvim | wez/wezterm | "wez/wezterm.git" )
@@ -115,10 +113,8 @@ wezterm.on("user-var-changed", function(window, pane, name, value)
   window:set_config_overrides(overrides)
 end)
 
--- Setup resurrect
-resurrect.setup(config, {
-  status_bar = false,
-})
+-- Save windows, tabs, panes and their cwd; restore them on startup
+session.setup()
 
 -- and finally, return the configuration to wezterm
 return config
