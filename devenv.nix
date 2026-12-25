@@ -7,7 +7,14 @@
 }:
 {
   languages = {
-    lua.enable = true;
+    lua = {
+      enable = true;
+      # lua-language-server for editors (WezTerm and Neovim config)
+      lsp = {
+        enable = true;
+        package = pkgs.lua-language-server;
+      };
+    };
     shell.enable = true;
     nix = {
       enable = true;
