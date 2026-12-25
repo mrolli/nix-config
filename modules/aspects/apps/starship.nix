@@ -102,6 +102,13 @@
 
           lua.symbol = " ";
 
+          # Name only: devenv and `nix develop` shells are always "impure", and
+          # the default symbol ends in two spaces.
+          nix_shell = {
+            symbol = " ";
+            format = "via [$symbol\\($name\\)]($style) ";
+          };
+
           nodejs = {
             symbol = " ";
             detect_extensions = [
