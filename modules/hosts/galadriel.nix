@@ -19,15 +19,5 @@
       den.aspects.casks.alfred
       den.aspects.casks.protonvpn
     ];
-
-    darwin =
-      { ... }:
-      {
-        homebrew = {
-          # Remove packages not managed here
-          onActivation.cleanup = "uninstall";
-        };
-      };
-
   };
 }

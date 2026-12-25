@@ -1,11 +1,15 @@
 { ... }:
 {
   den.aspects.homebrew.darwin =
-    { config, ... }:
+    { config, lib, ... }:
     {
       homebrew = {
         enable = true;
         enableZshIntegration = true;
+
+        # Remove formulae, casks and App Store apps not declared in Nix. A host
+        # can relax this (e.g. "none") while migrating.
+        onActivation.cleanup = lib.mkDefault "uninstall";
 
         # `brew trust` keeps its store in $XDG_CONFIG_HOME/homebrew/trust.json,
         # or ~/.homebrew/trust.json if unset. Activation runs `brew bundle`
