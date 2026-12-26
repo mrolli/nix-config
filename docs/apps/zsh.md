@@ -27,8 +27,8 @@ before `compinit`; the aspect sets their XDG cache paths explicitly.
 
 ### Integrations
 
-The aspect loads `op` and Terraform completions only when those commands are
-available. On Darwin it also loads the macOS helper functions. Personal
+Completions come from the installed packages (e.g. `_op` from the 1Password
+CLI). On Darwin the aspect also loads the macOS helper functions. Personal
 completions and scripts are supplied by the personal-scripts aspect.
 <!-- END GENERATED: zsh -->
 

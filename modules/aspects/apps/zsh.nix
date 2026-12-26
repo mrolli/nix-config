@@ -24,8 +24,8 @@
 #
 # ### Integrations
 #
-# The aspect loads `op` and Terraform completions only when those commands are
-# available. On Darwin it also loads the macOS helper functions. Personal
+# Completions come from the installed packages (e.g. `_op` from the 1Password
+# CLI). On Darwin the aspect also loads the macOS helper functions. Personal
 # completions and scripts are supplied by the personal-scripts aspect.
 # @enddoc
 { ... }:
@@ -65,11 +65,9 @@ let
         syntaxHighlighting.styles.comment = "fg=#${config.theme.current.colors.gray}";
         # fastSyntaxHighlighting.enable = true;
 
-        # bashcompinit enables bash-style `complete -C ...` completions
-        # (used by Terraform); compinit's cache moves under XDG_CACHE_HOME,
-        # matching the old completion.zsh.
+        # compinit's cache moves under XDG_CACHE_HOME, matching the old
+        # completion.zsh.
         completionInit = ''
-          autoload -U bashcompinit && bashcompinit
           autoload -U compinit && compinit -d "${config.xdg.cacheHome}/zsh/zcompdump"
         '';
 
@@ -207,16 +205,6 @@ let
             # its own arrow-key bindings don't win.
             bindkey "^[[A" history-beginning-search-backward
             bindkey "^[[B" history-beginning-search-forward
-
-            # 1Password CLI + Terraform completions, kept from the old
-            # config; both are Homebrew-managed (see homebrew.nix).
-            if command -v op &>/dev/null; then
-              eval "$(op completion zsh)"
-              compdef _op op
-            fi
-            if command -v terraform &>/dev/null; then
-              complete -C "$(command -v terraform)" terraform
-            fi
 
             if command -v devenv &>/dev/null 2>&1; then
               eval "$(devenv hook zsh)"
