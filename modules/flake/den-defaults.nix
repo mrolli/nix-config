@@ -38,19 +38,17 @@
       )
     ];
 
-    # NixOS hosts: stateVersion + home-manager wiring (previously duplicated
-    # per host in modules/flake/configurations.nix).
+    # NixOS hosts: unfree packages and home-manager wiring. stateVersion is
+    # host policy; set it in the host (or a nixos-base aspect).
     nixos = { ... }: {
       nixpkgs.config.allowUnfree = true;
-      system.stateVersion = "26.05";
       home-manager.useGlobalPkgs = true;
       home-manager.useUserPackages = true;
       home-manager.backupFileExtension = "backup";
     };
 
-    # nix-darwin hosts: the darwin home-manager module exposes the same
-    # options. stateVersion is set by the darwin-base aspect (it is an
-    # integer there, not a release string).
+    # nix-darwin hosts: the same wiring. stateVersion is set by the
+    # darwin-base aspect (an integer there, not a release string).
     darwin = { ... }: {
       nixpkgs.config.allowUnfree = true;
       home-manager.useGlobalPkgs = true;
