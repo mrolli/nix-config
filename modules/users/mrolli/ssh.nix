@@ -38,7 +38,11 @@ let
     id-signing = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFl7yeCzcyv4z1457WgkrUgoPJHTPE8eqcaLVGX9oH80";
   };
 in
+{ den, ... }:
 {
+  # The host list comes from sops
+  den.aspects.mrolli.includes = [ den.aspects.secrets ];
+
   den.aspects.mrolli.homeManager =
     { config, lib, ... }:
     {

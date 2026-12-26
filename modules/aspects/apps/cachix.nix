@@ -16,7 +16,11 @@
 # Install cachix and render its config with the personal auth token from sops.
 # https://docs.cachix.org
 # Secret: `cachix/authToken` in secrets/secrets.yaml (see docs/secrets-management.md).
+{ den, ... }:
 {
+  # The auth token comes from sops.
+  den.aspects.cachix.includes = [ den.aspects.secrets ];
+
   den.aspects.cachix.homeManager =
     { config, pkgs, ... }:
     {

@@ -35,8 +35,11 @@
 # [Home Manager LazyVim module]: <https://github.com/pfassina/lazyvim-nix>
 # [LazyVim]: <https://www.lazyvim.org/>
 # @enddoc
-{ inputs, ... }:
+{ den, inputs, ... }:
 {
+  # The Devsense license comes from sops.
+  den.aspects.neovim.includes = [ den.aspects.secrets ];
+
   den.aspects.neovim.homeManager =
     {
       config,
