@@ -1,8 +1,10 @@
 # @doc id=eza target=docs/apps/eza.md
 # Install eza, a modern replacement for `ls`, with shell aliases and a theme.
 #
-# The aliases (`ls`, `la`, `ld`, `ll`, `lt`, `tree`, `eza`) share one base
-# command with icons, Git status and directories first. They run eza with
+# The aliases (`ls`, `la`, `lsd`, `ll`, `lt`, `tree`, `eza`) share one base
+# command with icons, Git status and directories first. `tree` replaces
+# `tree(1)` in interactive shells; `command tree` reaches the real one if it is
+# installed. They run eza with
 # `LS_COLORS` emptied, because eza lets `LS_COLORS` override the file-kind
 # colours of its theme; the theme file thus controls all of eza's colours,
 # while `LS_COLORS` only serves zsh completion.
@@ -160,7 +162,8 @@
         eza = ezaCmd;
         ls = ezaCmd;
         la = "${ezaCmd} -a -g";
-        ld = "${ezaCmd} -D -a -g";
+        # Directories only; not `ld`, which would shadow the linker.
+        lsd = "${ezaCmd} -D -a -g";
         ll = "${ezaCmd} -lahg";
         lt = "${ezaCmd} --tree --level=2";
         tree = "${ezaCmd} --tree";
