@@ -10,8 +10,8 @@
 # that evaluated value. The SMB NetBIOS name is left to macOS: since macOS 27,
 # activation can no longer write it. This aspect also enables sudo Touch ID and
 # sets shared power, timezone, and startup
-# policies. It includes the `homebrew` aspect, as every macOS host uses
-# Homebrew for casks and App Store apps.
+# policies. It includes the `homebrew` aspect and the `mas` CLI, as every
+# macOS host uses Homebrew for casks and App Store apps.
 #
 # See [nix-darwin options] and the [Determinate Nix on macOS guide] for the
 # platform-specific options and daemon ownership model.
@@ -21,7 +21,10 @@
 # @enddoc
 { den, inputs, ... }:
 {
-  den.aspects.darwin-base.includes = [ den.aspects.homebrew ];
+  den.aspects.darwin-base.includes = with den.aspects; [
+    homebrew
+    brews.mas
+  ];
 
   den.aspects.darwin-base.darwin =
     { config, ... }:
