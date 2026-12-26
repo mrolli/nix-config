@@ -6,6 +6,12 @@
   den.aspects.github-cli.homeManager = {
     programs.gh = {
       enable = true;
+      # gh is git's credential helper for these hosts.
+      gitCredentialHelper.hosts = [
+        "https://github.com"
+        "https://gist.github.com"
+        "https://github.unibe.ch"
+      ];
       settings = {
         # What protocol to use when performing git operations. Supported values: ssh, https
         git_protocol = "https";

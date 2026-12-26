@@ -159,21 +159,8 @@
           smudge = "git-lfs smudge -- %f";
           process = "git-lfs filter-process";
         };
-        credential = {
-          "https://github.com".helper = [
-            ""
-            "!gh auth git-credential"
-          ];
-          "https://gist.github.com".helper = [
-            ""
-            "!gh auth git-credential"
-          ];
-          "https://github.unibe.ch".helper = [
-            ""
-            "!gh auth git-credential"
-          ];
-        }
-        // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+        # GitHub hosts use gh as credential helper (github-cli aspect).
+        credential = lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
           helper = "osxkeychain";
         };
         tag.gpgSign = true;
