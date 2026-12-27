@@ -2,8 +2,9 @@
 # Configure LazyVim through the `lazyvim-nix` Home Manager module.
 #
 # The editable LazyVim configuration is in `modules/aspects/apps/lazyvim/`.
-# Spell additions are symlinked out of the Nix store to the live checkout so
-# `zg` can write them. Add words there and commit the `.add` file.
+# Spell additions are symlinked out of the Nix store to the live checkout
+# (`nixConfig.checkoutDir`, default `~/.nix-config`) so `zg` can write them.
+# Add words there and commit the `.add` file.
 #
 # Mason is disabled: language servers, linters and formatters come from Nix.
 # Servers for languages used everywhere (bash, json, markdown, nix, toml,
@@ -49,7 +50,7 @@
     }:
     let
       # Live checkout, so `zg` writes straight into the repository.
-      spellDir = "${config.home.homeDirectory}/.nix-config/modules/aspects/apps/lazyvim/spell";
+      spellDir = "${config.nixConfig.checkoutDir}/modules/aspects/apps/lazyvim/spell";
     in
     {
       imports = [ inputs.lazyvim.homeManagerModules.default ];
