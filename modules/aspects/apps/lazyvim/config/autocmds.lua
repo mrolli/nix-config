@@ -10,19 +10,19 @@
 -- Make commentstring work for Bicep files
 vim.api.nvim_create_autocmd({ "FileType" }, {
   pattern = { "bicep", "bicep-params" },
-  command = "set commentstring=//\\ %s",
+  command = "setlocal commentstring=//\\ %s",
 })
 
 -- Automatically set text width for markdown files
 vim.api.nvim_create_autocmd({ "FileType" }, {
   pattern = { "markdown" },
-  command = "set tw=80",
+  command = "setlocal tw=80",
 })
 
--- Empty formatexpr for markdwon files to make gqq and gqap work again
+-- Empty formatexpr for markdown files to make gqq and gqap work again
 vim.api.nvim_create_autocmd({ "FileType" }, {
   pattern = { "markdown", "gitcommit" },
-  command = "set formatexpr=",
+  command = "setlocal formatexpr=",
 })
 
 -- Some filetypes should have wrapping enabled by default
