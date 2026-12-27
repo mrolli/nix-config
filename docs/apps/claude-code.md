@@ -9,8 +9,12 @@ under XDG config. Instructions, agents, skills, and MCP servers come from
 the shared [AI tooling](ai.md) aspect, so both coding assistants follow the
 same guidance.
 
-Authentication and user-specific Claude settings remain managed by Claude
-Code itself, not by this Nix aspect.
+User settings are declarative: `settings.json` is a read-only link into the
+Nix store, so changes made in Claude Code (`/config`, `/model`, `/plugin`)
+fail and belong in this aspect instead. Claude Code keeps authentication and
+app state in `.claude.json` and per-project permissions in
+`.claude/settings.local.json`; both stay writable. Try a setting first with
+`claude --settings <file>`.
 
 The colour theme follows `theme.name`: the aspect writes a custom theme to
 `themes/<theme>.json` in the config directory and selects it as
