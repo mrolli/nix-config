@@ -22,7 +22,9 @@ if ! api_key=$(op read "$api_key_entry"); then
   exit 1
 fi
 
-curl --silent --header "Authorization: key $api_key" "https://rebrickable.com/api/v3/lego/sets/?search=${search_terms/ /%20}&ordering=year" |
+curl --silent --get --header "Authorization: key $api_key" \
+  --data-urlencode "search=$search_terms" --data "ordering=year" \
+  "https://rebrickable.com/api/v3/lego/sets/" |
   jq -r '.results[] | [.set_num, .name, (.num_parts | tostring) + " Pieces", .year, .set_url] | @tsv' |
   column -t -s $'\t'
 
