@@ -206,7 +206,11 @@ let
             bindkey "^[[A" history-beginning-search-backward
             bindkey "^[[B" history-beginning-search-forward
 
-            if command -v devenv &>/dev/null 2>&1; then
+            # devenv projects auto-activate via this hook (`devenv allow`);
+            # direnv only serves non-devenv .envrc files, so never put
+            # `use devenv` in one. direnv's hook is evaluated later and runs
+            # first; its DEVENV_ROOT would make this hook a no-op anyway.
+            if command -v devenv >/dev/null 2>&1; then
               eval "$(devenv hook zsh)"
             fi
 
