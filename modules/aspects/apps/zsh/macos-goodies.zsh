@@ -6,6 +6,9 @@
 # zsh-only syntax such as $words[1], ${(s[, ])...}, and prompt theme vars.)
 # shellcheck disable=SC2148
 
+# $fg[...] and $reset_color used below come from the colors function.
+autoload -Uz colors && colors
+
 # Lock the screen (was the "afk" alias in zsh.nix; now a function so it can
 # live alongside the rest of the macOS goodies).
 afk() {
