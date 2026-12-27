@@ -42,17 +42,23 @@ local function build_datetime()
     .. wezterm.strftime("%R")
 end
 
+-- True for a string with visible content; fetchers return "" (truthy in
+-- Lua) or nil on failure.
+local function has_text(value)
+  return type(value) == "string" and value:match("%S") ~= nil
+end
+
 -- Build right status bar cells
 local function build_right_cells(trackinfo, weather)
   local cells = {}
 
   -- current music playing
-  if trackinfo then
+  if has_text(trackinfo) then
     table.insert(cells, trackinfo)
   end
 
   -- current weather data
-  if weather then
+  if has_text(weather) then
     table.insert(cells, weather)
   end
 
