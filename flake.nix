@@ -34,7 +34,7 @@
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
     # SPC is the University of Bern ServiceNow CLI and TUI.
-    spc.url = "github:id-unibe-ch/spc";
+    spc.url = "github:id-unibe-ch/spc/v0.5.0";
     spc.inputs.nixpkgs.follows = "nixpkgs";
 
     # Third-party skills for Claude Code and Copilot CLI, pinned as plain
