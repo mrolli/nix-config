@@ -24,7 +24,7 @@ REPO_URL = "https://github.com/example/repo"
 class GeneratorTests(unittest.TestCase):
     def test_updates_only_managed_block(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             (root / "modules").mkdir()
             (root / "docs").mkdir()
             (root / "modules" / "example.nix").write_text(
@@ -88,7 +88,7 @@ class GeneratorTests(unittest.TestCase):
 
     def test_missing_block_is_appended(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             (root / "modules").mkdir()
             (root / "docs").mkdir()
             (root / "modules" / "example.nix").write_text(
@@ -105,7 +105,7 @@ class GeneratorTests(unittest.TestCase):
 
     def test_repo_url_is_read_from_zensical_toml(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             (root / "zensical.toml").write_text(
                 '[project]\nrepo_url = "https://github.com/example/repo/"\n'
             )
@@ -113,7 +113,7 @@ class GeneratorTests(unittest.TestCase):
 
     def test_missing_repo_url_fails(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             with self.assertRaisesRegex(ValueError, "repo_url is not set in zensical.toml"):
                 MODULE.load_repo_url(root)
             (root / "zensical.toml").write_text('[project]\nsite_name = "x"\n')
@@ -122,7 +122,7 @@ class GeneratorTests(unittest.TestCase):
 
     def test_stale_block_is_removed(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             docs = root / "docs"
             docs.mkdir()
             target = docs / "example.md"
