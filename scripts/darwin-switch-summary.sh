@@ -48,7 +48,6 @@ resolve_current_system() {
   local candidate
   for candidate in /run/current-system /nix/var/nix/profiles/system; do
     if [[ -e "$candidate" ]]; then
-      readlink "$candidate" >/dev/null 2>&1 || true
       realpath "$candidate"
       return 0
     fi
@@ -95,11 +94,10 @@ echo
 nix_path_info_json "$current_system_path" "$tmp_dir/current-closure.json"
 nix_path_info_json "$new_system_path" "$tmp_dir/new-closure.json"
 
-echo "### System change summary"
-jq -n \
-  --slurpfile current "$tmp_dir/current-closure.json" \
-  --slurpfile next "$tmp_dir/new-closure.json" \
-  '
+# jq helper shared by both reports: the closure entries as a list of path
+# infos, whichever `nix path-info --json` format produced them.
+# shellcheck disable=SC2016 # jq code; $ is jq syntax, not shell.
+jq_closure_entries='
   def closureEntries($doc):
     if ($doc | type) == "array" then
       $doc
@@ -127,7 +125,13 @@ jq -n \
     else
       []
     end;
+'
 
+echo "### System change summary"
+jq -n \
+  --slurpfile current "$tmp_dir/current-closure.json" \
+  --slurpfile next "$tmp_dir/new-closure.json" \
+  "$jq_closure_entries"'
   def toMap($arr):
     reduce ($arr[] | select((.path // null) != null)) as $item ({}; .[$item.path] = $item);
 
@@ -165,35 +169,7 @@ jq -r '
 jq -n \
   --slurpfile current "$tmp_dir/current-closure.json" \
   --slurpfile next "$tmp_dir/new-closure.json" \
-  '
-  def closureEntries($doc):
-    if ($doc | type) == "array" then
-      $doc
-    elif ($doc | type) == "object" and (($doc.info // null) | type) == "object" then
-      $doc.info
-      | to_entries
-      | map(
-          . as $entry
-          | $entry.value
-          | if (.path // null) == null then
-              . + { path: (($entry.value.storeDir // "/nix/store") + "/" + $entry.key) }
-            else
-              .
-            end
-        )
-    elif ($doc | type) == "object" then
-      if (($doc.path // null) | type) == "string" then
-        [$doc]
-      else
-        $doc
-        | to_entries
-        | map(select(.value | type == "object"))
-        | map(.value + { path: (.value.path // .key) })
-      end
-    else
-      []
-    end;
-
+  "$jq_closure_entries"'
   def normalize($path):
     ($path | split("/") | last | sub("^[a-z0-9]{32}-"; "")) as $drvName
     | (
@@ -206,11 +182,17 @@ jq -n \
         end
       );
 
+  # A name can occur in several versions, and each output of a package
+  # (curl-8.23.0, curl-8.23.0-bin, curl-8.23.0-man) parses as its own
+  # version. Strip common output suffixes and compare the version sets.
   def toVersionMap($arr):
     reduce $arr[] as $item ({};
       (normalize($item.path)) as $n
-      | if $n.version == null then . else .[$n.name] = $n.version end
-    );
+      | if $n.version == null then .
+        else .[$n.name] += [$n.version | sub("-(bin|dev|devdoc|doc|info|lib|man|out|static|tex|texdoc|tlpkg)$"; "")]
+        end
+    )
+    | map_values(unique | join(", "));
 
   (toVersionMap(closureEntries($current[0]))) as $cur
   | (toVersionMap(closureEntries($next[0]))) as $nxt
