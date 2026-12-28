@@ -20,7 +20,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
+
+      # Pulls from and pushes to the repo's cache. Without the secret (fork
+      # PRs) it only pulls.
+      - uses: cachix/cachix-action@v18
+        with:
+          name: mrolli-nix-config
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
       - name: Flake check
         run: nix flake check

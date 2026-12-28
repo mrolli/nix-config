@@ -21,7 +21,7 @@ jobs:
         with:
           fetch-depth: 0 # Full git history for git-revision-date plugin
 
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
 
       - run: nix profile add "github:NixOS/nixpkgs/35e212742ceab4ae1dcfbfd9039a39215c816e8e#devenv"
 
