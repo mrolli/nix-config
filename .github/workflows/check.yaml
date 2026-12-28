@@ -1,0 +1,36 @@
+---
+# Fail on anything the pre-commit hooks would reject, plus flake evaluation.
+# Hooks that rewrite files (nixfmt, aspect-docs) fail the run on any change;
+# nothing is ever committed.
+name: Check
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    # The hosts are aarch64-darwin; evaluate them natively.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: cachix/install-nix-action@v31
+
+      - name: Flake check
+        run: nix flake check
+
+      - run: nix profile add "github:NixOS/nixpkgs/35e212742ceab4ae1dcfbfd9039a39215c816e8e#devenv"
+
+      - name: Git hooks
+        shell: devenv shell -- bash -e {0}
+        run: prek run --all-files --show-diff-on-failure
+
+      - name: Generator tests
+        shell: devenv shell -- bash -e {0}
+        run: python scripts/test-generate-aspect-docs.py
