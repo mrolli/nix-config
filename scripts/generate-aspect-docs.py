@@ -140,12 +140,21 @@ def update_target(document: Document, root: Path, repo_url: str) -> bool:
     return False
 
 
-def cleanup_stale_blocks(root: Path, active_ids: set[str], check: bool) -> int:
+def cleanup_stale_blocks(root: Path, active: set[tuple[Path, str]], check: bool) -> int:
+    """Remove generated blocks whose (target, id) no longer has a source.
+
+    Keying on the pair, not the id alone, also catches a block left behind in
+    its old file after an `@doc`'s target changed.
+    """
     changed = 0
     for target in sorted((root / "docs").rglob("*.md")):
+        target = target.resolve()
         original = target.read_text()
-        stale = [match.group("id") for match in GENERATED_BLOCK.finditer(original)
-                 if match.group("id") not in active_ids]
+
+        def is_stale(match: re.Match[str]) -> bool:
+            return (target, match.group("id")) not in active
+
+        stale = [match.group("id") for match in GENERATED_BLOCK.finditer(original) if is_stale(match)]
         if not stale:
             continue
         if check:
@@ -154,7 +163,7 @@ def cleanup_stale_blocks(root: Path, active_ids: set[str], check: bool) -> int:
                 f"{target.relative_to(root)} contains stale generated block(s): {identifiers}"
             )
         updated = GENERATED_BLOCK.sub(
-            lambda match: "" if match.group("id") not in active_ids else match.group(0),
+            lambda match: "" if is_stale(match) else match.group(0),
             original,
         )
         target.write_text(updated)
@@ -172,9 +181,9 @@ def main() -> int:
     try:
         documents = parse_sources(root)
         repo_url = load_repo_url(root) if documents else ""
-        active_ids = {document.identifier for document in documents}
+        active = {(document.target, document.identifier) for document in documents}
         changed = 0
-        changed += cleanup_stale_blocks(root, active_ids, args.check)
+        changed += cleanup_stale_blocks(root, active, args.check)
         for document in documents:
             if args.check:
                 original = document.target.read_text()
