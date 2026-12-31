@@ -23,5 +23,9 @@
     "galadriel" = {
       users.mrolli = { };
     };
+
+    "gimli" = {
+      users.mrolli = { };
+    };
   };
 }
