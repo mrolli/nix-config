@@ -12,6 +12,10 @@ Builds the Darwin system output, prints a summary of what changes compared to th
 currently running system, shows an applications version-change table, and asks
 whether to switch. Without --host, selects the Den configuration named in
 /run/current-system/darwin-host (written by the configuration itself).
+
+A --host other than the local one is switched remotely: the SSH target is the
+host's roster name (an SSH alias), the new closure is copied there with
+`nix copy`, compared against the remote system, and activated over `ssh -t`.
 EOF
 }
 
@@ -37,12 +41,15 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-for cmd in nix jq darwin-rebuild sudo; do
-  if ! command -v "$cmd" >/dev/null 2>&1; then
-    echo "Missing required command: $cmd" >&2
-    exit 1
-  fi
-done
+require_commands() {
+  local cmd
+  for cmd in "$@"; do
+    if ! command -v "$cmd" >/dev/null 2>&1; then
+      echo "Missing required command: $cmd" >&2
+      exit 1
+    fi
+  done
+}
 
 resolve_current_system() {
   local candidate
@@ -55,44 +62,105 @@ resolve_current_system() {
   return 1
 }
 
+# nix_path_info_json <store-path> <output-file> [nix store options...]
 nix_path_info_json() {
-  local target_path="$1"
-  if nix path-info --recursive --json --json-format 2 "$target_path" >"$2" 2>/dev/null; then
+  local target_path="$1" out="$2"
+  shift 2
+  if nix path-info "$@" --recursive --json --json-format 2 "$target_path" >"$out" 2>/dev/null; then
     return 0
   fi
-  nix path-info --recursive --json "$target_path" >"$2"
+  nix path-info "$@" --recursive --json "$target_path" >"$out"
 }
 
 cd "$flake_dir"
+
+# Written by den-defaults.nix; avoids evaluating (and copying) the flake.
+local_host=""
+if [[ -r /run/current-system/darwin-host ]]; then
+  local_host="$(</run/current-system/darwin-host)"
+fi
 if [[ -z "$host" ]]; then
-  # Written by den-defaults.nix; avoids evaluating (and copying) the flake.
-  if [[ -r /run/current-system/darwin-host ]]; then
-    host="$(</run/current-system/darwin-host)"
-  fi
+  host="$local_host"
   if [[ -z "$host" ]]; then
     echo "Could not read /run/current-system/darwin-host; use --host <name>." >&2
     exit 1
   fi
 fi
+
+# Remote unless the host is the local one. Without a local darwin-host (first
+# switch on a fresh host) an explicit --host is local.
+remote=false
+if [[ -n "$local_host" && "$host" != "$local_host" ]]; then
+  remote=true
+fi
+
+require_commands nix jq
+if [[ "$remote" == true ]]; then
+  require_commands ssh
+else
+  require_commands darwin-rebuild sudo
+fi
+
 attr="darwinConfigurations.${host}.system"
 tmp_dir="$(mktemp -d)"
-cleanup() { rm -rf "$tmp_dir"; }
+ssh_opts=()
+cleanup() {
+  if [[ "$remote" == true ]]; then
+    ssh ${ssh_opts[@]+"${ssh_opts[@]}"} -O exit "$host" >/dev/null 2>&1 || true
+  fi
+  rm -rf "$tmp_dir"
+}
 trap cleanup EXIT
+
+store_opts=()
+if [[ "$remote" == true ]]; then
+  # One SSH connection (and one authentication) for every step, nix included.
+  ssh_opts=(-o ControlMaster=auto -o "ControlPath=${tmp_dir}/ssh-%C" -o ControlPersist=120)
+  export NIX_SSHOPTS="${ssh_opts[*]}"
+  store_opts=(--store "ssh-ng://${host}")
+  echo "Remote host: ${host} (via ssh ${host})"
+fi
 
 echo "Building ${attr} ..."
 new_system_path="$(nix build --no-link --print-out-paths ".#${attr}")"
 
-if ! current_system_path="$(resolve_current_system)"; then
+if [[ "$remote" == true ]]; then
+  # Prints "<darwin-host>|<current system>"; both empty on a host that was
+  # never activated.
+  # shellcheck disable=SC2016 # expanded on the remote host.
+  remote_state="$(ssh -n "${ssh_opts[@]}" "$host" '
+    name=""; sys=""
+    [ -r /run/current-system/darwin-host ] && name="$(cat /run/current-system/darwin-host)"
+    for p in /run/current-system /nix/var/nix/profiles/system; do
+      if [ -e "$p" ]; then sys="$(realpath "$p")"; break; fi
+    done
+    printf "%s|%s" "$name" "$sys"
+  ')"
+  remote_name="${remote_state%%|*}"
+  current_system_path="${remote_state#*|}"
+
+  if [[ -n "$current_system_path" && "$remote_name" != "$host" ]]; then
+    echo "ssh ${host} runs darwin-host '${remote_name:-<none>}', not '${host}'; check the SSH alias." >&2
+    exit 1
+  fi
+
+  echo "Copying closure to ${host} ..."
+  nix copy --no-check-sigs --to "ssh-ng://${host}" "$new_system_path" </dev/null
+elif ! current_system_path="$(resolve_current_system)"; then
   echo "Could not resolve current system profile path." >&2
   exit 1
 fi
 
-echo "Current system: ${current_system_path}"
+echo "Current system: ${current_system_path:-<none, first activation>}"
 echo "New system:     ${new_system_path}"
 echo
 
-nix_path_info_json "$current_system_path" "$tmp_dir/current-closure.json"
-nix_path_info_json "$new_system_path" "$tmp_dir/new-closure.json"
+if [[ -n "$current_system_path" ]]; then
+  nix_path_info_json "$current_system_path" "$tmp_dir/current-closure.json" ${store_opts[@]+"${store_opts[@]}"}
+else
+  echo "[]" >"$tmp_dir/current-closure.json"
+fi
+nix_path_info_json "$new_system_path" "$tmp_dir/new-closure.json" ${store_opts[@]+"${store_opts[@]}"}
 
 # jq helper shared by both reports: the closure entries as a list of path
 # infos, whichever `nix path-info --json` format produced them.
@@ -233,7 +301,14 @@ fi
 echo
 read -r -p "Switch to the new configuration now? [y/N] " answer
 if [[ "$answer" =~ ^[Yy]([Ee][Ss])?$ ]]; then
-  sudo darwin-rebuild switch --flake ".#${host}"
+  if [[ "$remote" == true ]]; then
+    # Same steps as darwin-rebuild switch: set the system profile, activate.
+    printf -v remote_cmd 'sudo %q -p /nix/var/nix/profiles/system --set %q && sudo %q' \
+      /nix/var/nix/profiles/default/bin/nix-env "$new_system_path" "${new_system_path}/activate"
+    ssh "${ssh_opts[@]}" -t "$host" "$remote_cmd"
+  else
+    sudo darwin-rebuild switch --flake ".#${host}"
+  fi
 else
   echo "Skipped switch."
 fi

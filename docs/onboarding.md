@@ -214,8 +214,14 @@ asks before switching:
 scripts/darwin-switch-summary.sh
 ```
 
-The helper resolves the local hostname against the evaluated Darwin host
-configurations. Use `--host <host>` to override selection explicitly.
+Without `--host`, the helper switches the host named in
+`/run/current-system/darwin-host`. A `--host <host>` other than the local one
+is switched remotely: the helper builds locally, copies the closure with
+`nix copy` to `ssh <host>`, compares it with the remote system and activates it
+over `ssh -t` (sudo prompts on the remote host). The roster name must be an SSH
+alias in `secrets/ssh_config`, and the remote user must be in `trusted-users`.
+Before the first switch of a fresh host, the helper treats an explicit
+`--host` as local.
 
 [Homebrew]: <https://brew.sh>
 [Determinate Nix]: <https://docs.determinate.systems>

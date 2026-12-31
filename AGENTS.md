@@ -63,4 +63,5 @@ promote one to its own file.
 - Untracked files are invisible to the flake: `git add` new files first.
 - Activate Darwin with `scripts/darwin-switch-summary.sh --host <name>`
   (builds, diffs, asks before switching; set `NIX_SYSTEM_FLAKE_DIR` for other
-  checkouts).
+  checkouts). A `--host` other than the local one switches remotely over
+  `ssh <name>`, so it needs an SSH alias equal to the roster name.
