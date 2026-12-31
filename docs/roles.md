@@ -99,3 +99,15 @@ yet.
 <!-- GENERATED SOURCE: roles-gaming -->
 [Source: `modules/aspects/roles/gaming.nix`](https://github.com/mrolli/nix-config/blob/HEAD/modules/aspects/roles/gaming.nix)
 <!-- END GENERATED SOURCE: roles-gaming -->
+
+<!-- BEGIN GENERATED: roles-mediaserver -->
+<!-- Generated from modules/aspects/roles/mediaserver.nix; edit the marked Nix block instead. -->
+Role: medial server
+
+Server-side applications for serving media like movies, series,
+videos, .. Include on hosts that act as media servers.
+<!-- END GENERATED: roles-mediaserver -->
+
+<!-- GENERATED SOURCE: roles-mediaserver -->
+[Source: `modules/aspects/roles/mediaserver.nix`](https://github.com/mrolli/nix-config/blob/HEAD/modules/aspects/roles/mediaserver.nix)
+<!-- END GENERATED SOURCE: roles-mediaserver -->
