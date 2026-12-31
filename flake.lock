@@ -485,16 +485,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1798449984,
-        "narHash": "sha256-yvl63WQlHSU1r50xvq6HvCK9jcj5fnIPQwHlCtbEwCY=",
+        "lastModified": 1798619435,
+        "narHash": "sha256-A4P9uIoK/4obL13V3wT5ktbKMHmDbk28KQQewXOQtA0=",
         "owner": "id-unibe-ch",
         "repo": "spc",
-        "rev": "0ed36f06a74c108c7aa8a63ef1808c11ae1f8d36",
+        "rev": "da17966ccbc371c05253115da6d69f8bd352ff47",
         "type": "github"
       },
       "original": {
         "owner": "id-unibe-ch",
-        "ref": "v0.5.0",
+        "ref": "v0.6.0",
         "repo": "spc",
         "type": "github"
       }
