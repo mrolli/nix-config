@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 
-gimli_host=gimli.local
+# SSH alias from ~/.ssh/config.d/hosts; it names gimli's LAN address, so the
+# target stays unambiguous while gimli-old is on the network.
+gimli_host=gimli
 remote_data_path=/Volumes/Data
 sounddisk_path=/Volumes/Sounddisk
 documents_path=$HOME/Documents

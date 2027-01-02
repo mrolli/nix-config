@@ -14,6 +14,17 @@
     "user"
   ];
 
+  # A host's fixed LAN address, for services that must name it (reverse proxy,
+  # DNS records, VPN routes, trusted proxies). The router hands it out through
+  # a DHCP reservation; nix-darwin cannot set a static IP, so this only records
+  # it. null for hosts without a fixed address.
+  den.schema.host.options.lanAddress = lib.mkOption {
+    type = lib.types.nullOr lib.types.str;
+    default = null;
+    example = "192.168.1.10";
+    description = "Fixed LAN address handed out by the router's DHCP reservation.";
+  };
+
   den.hosts.aarch64-darwin = {
     "rivendell" = {
       hostName = "id-mrolli";
@@ -25,6 +36,7 @@
     };
 
     "gimli" = {
+      lanAddress = "192.168.1.10";
       users.mrolli = { };
     };
   };

@@ -23,6 +23,7 @@ nav = [
   { "Design patterns" = "design-patterns.md" },
   { "Roles" = "roles.md" },
   { "Themes" = "themes.md" },
+  { "Media server" = "mediaserver.md" },
   { "Applications" = [
     { "1Password" = "apps/onepassword.md" },
     { "asciinema" = "apps/asciinema.md" },
