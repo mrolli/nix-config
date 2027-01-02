@@ -10,7 +10,7 @@
 { den, ... }:
 {
   den.aspects.roles.mediaserver.includes = with den.aspects; [
-    # mediaserver.plex
+    mediaserver.plex
     # mediaserver.sabnzbd
     # mediaserver.prowlarr
     # mediaserver.radarr

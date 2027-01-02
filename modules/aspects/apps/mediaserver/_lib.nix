@@ -201,7 +201,10 @@ in
   # - data and log dirs created at activation,
   # - optional managed config keys merged before the agent (re)starts; when
   #   they change, the running agent is stopped first, so it cannot overwrite
-  #   the merge on exit, and Home Manager starts it again.
+  #   the merge on exit, and Home Manager starts it again,
+  # - optional managed `defaults` keys ({ domain; settings; }, scalar values)
+  #   for apps that keep their settings in a plist (Plex); only differing
+  #   keys are written, with the same stop-first rule.
   mkApp =
     {
       name,
@@ -210,6 +213,7 @@ in
       command,
       environment ? { },
       configFile ? null,
+      defaults ? null,
     }:
     let
       agentName = "mediaserver-${name}";
@@ -217,6 +221,37 @@ in
       logDir = "${home}/Library/Logs/${displayName}";
       settingsJson = pkgs.writeText "${agentName}-settings.json" (builtins.toJSON configFile.settings);
       q = lib.escapeShellArg;
+
+      # `defaults write` type flag and the value `defaults read` prints back.
+      defaultsValue =
+        key: v:
+        if builtins.isBool v then
+          {
+            flag = "-bool ${lib.boolToString v}";
+            read = if v then "1" else "0";
+          }
+        else if builtins.isInt v then
+          {
+            flag = "-int ${toString v}";
+            read = toString v;
+          }
+        else if builtins.isString v then
+          {
+            flag = "-string ${q v}";
+            read = v;
+          }
+        else
+          throw "mediaserver.${name}: unsupported defaults type for ${key}";
+
+      # Stops the running agent before its settings change; see above.
+      stopAgent = ''
+        if [ -z "''${mediaserverStopped:-}" ] \
+          && /bin/launchctl print "gui/$UID/${agent.config.Label}" >/dev/null 2>&1; then
+          # --wait (macOS 26+) returns only once the app has exited.
+          run /bin/launchctl bootout --wait "gui/$UID/${agent.config.Label}" || true
+        fi
+        mediaserverStopped=1
+      '';
     in
     {
       assertions = [
@@ -246,6 +281,7 @@ in
       home.activation.${agentName} = lib.hm.dag.entryBetween [ "setupLaunchAgents" ] [ "writeBoundary" ] (
         ''
           run mkdir -p ${q cfg.dataDir} ${q logDir}
+          mediaserverStopped=
         ''
         + lib.optionalString (configFile != null) ''
           mediaserverFile=${q configFile.path}
@@ -253,14 +289,28 @@ in
           ${mergeConfig}/bin/mediaserver-merge-config ${configFile.format} "$mediaserverFile" ${settingsJson} > "$mediaserverNew"
           if ! cmp -s "$mediaserverNew" "$mediaserverFile"; then
             verboseEcho "Updating managed keys in $mediaserverFile"
-            if /bin/launchctl print "gui/$UID/${agent.config.Label}" >/dev/null 2>&1; then
-              # --wait (macOS 26+) returns only once the app has exited.
-              run /bin/launchctl bootout --wait "gui/$UID/${agent.config.Label}" || true
-            fi
+            ${stopAgent}
             run cp "$mediaserverNew" "$mediaserverFile"
           fi
           rm -f "$mediaserverNew"
         ''
+        + lib.optionalString (defaults != null) (
+          lib.concatStrings (
+            lib.mapAttrsToList (
+              key: v:
+              let
+                d = defaultsValue key v;
+              in
+              ''
+                if [ "$(/usr/bin/defaults read ${q defaults.domain} ${q key} 2>/dev/null)" != ${q d.read} ]; then
+                  verboseEcho ${q "Updating ${defaults.domain} ${key}"}
+                  ${stopAgent}
+                  run /usr/bin/defaults write ${q defaults.domain} ${q key} ${d.flag}
+                fi
+              ''
+            ) defaults.settings
+          )
+        )
       );
     };
 }

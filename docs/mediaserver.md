@@ -13,7 +13,7 @@ tracked in [#175].
 | Sonarr | Series: search, grab, import | nixpkgs | 8989 | Media2 |
 | SABnzbd | Usenet downloader (SSL) | Homebrew cask | 8080 | Media, Media2 |
 | Recyclarr | Syncs TRaSH quality profiles daily | nixpkgs | – | – |
-| Plex Media Server | Serves the libraries | app | 32400 | Media, Media2 |
+| Plex Media Server | Serves the libraries | Homebrew cask | 32400 | Media, Media2 |
 | Tautulli | Plex statistics (keep or drop: [#180]) | app | 8181 | – |
 
 - Apps bind to `127.0.0.1`; Caddy terminates TLS in front of them ([#182]).
@@ -64,7 +64,7 @@ Apps are nested aspects `den.aspects.mediaserver.<app>` in
 | Helper | Provides |
 | --- | --- |
 | `mkAppOptions` | `mediaserver.<app>.{enable,package,dataDir,port,volumes}` |
-| `mkApp` | launchd agent, data and log dirs, managed config keys |
+| `mkApp` | launchd agent, data and log dirs, managed config and `defaults` keys |
 | `mountGuard` | `mediaserver-mount-guard VOLUME... -- COMMAND` |
 | `mergeConfig` | `mediaserver-merge-config xml\|ini FILE SETTINGS.json` |
 
@@ -80,6 +80,11 @@ Apps are nested aspects `den.aspects.mediaserver.<app>` in
   nested sections with configobj (`sabnzbd.ini`). When a key changes, the
   running agent is stopped first, so it cannot overwrite the merge on exit,
   and Home Manager starts it again. All other settings stay in the apps.
+- Apps with a plist instead of a config file (Plex) pass `defaults`
+  (`domain`, scalar `settings`); only keys whose value differs are written,
+  with the same stop-first rule.
+- Including an app aspect enables it (`mediaserver.<app>.enable` defaults to
+  true there); a host may still set it to false.
 
 A minimal app aspect:
 
@@ -136,6 +141,27 @@ through `mediaserver-mount-guard`:
 Keep these off to protect the libraries: Radarr/Sonarr *Unmonitor deleted*
 and Plex *Empty trash automatically after every scan*.
 
+## Plex Media Server
+
+- The `plex-media-server` cask installs the app; the agent starts
+  `/Applications/Plex Media Server.app/Contents/MacOS/Plex Media Server`
+  behind the mount guard for `Media` and `Media2`. Do not add Plex as a
+  login item as well.
+- Plex keeps its settings in the `com.plexapp.plexmediaserver` plist
+  (`~/Library/Preferences`), not in its data dir. Managed keys:
+  `autoEmptyTrash = false`, `allowMediaDeletion = false`.
+- Updates: the cask updates itself (`auto_updates`), so Homebrew leaves it
+  alone.
+- Cutover ([#181]): with Plex stopped on both Macs, copy
+  `~/Library/Application Support/Plex Media Server` **and**
+  `~/Library/Preferences/com.plexapp.plexmediaserver.plist`; the plist holds
+  the server identity and sign-in, without it gimli shows up as a new server.
+  Then fix or drop the library whose path still points to `/Users/gimli/...`.
+- gimli-old has *Empty trash automatically after every scan* on
+  (`autoEmptyTrash = 1`). The copied plist brings it along, and only an
+  activation resets the managed keys: switch gimli right after copying the
+  plist, before Plex scans.
+
 ## Test setup
 
 Before the disks move from gimli-old, test on gimli with APFS sparse images
@@ -177,5 +203,6 @@ ls /Volumes
 [#175]: <https://github.com/mrolli/nix-config/issues/175>
 [#178]: <https://github.com/mrolli/nix-config/issues/178>
 [#180]: <https://github.com/mrolli/nix-config/issues/180>
+[#181]: <https://github.com/mrolli/nix-config/issues/181>
 [#182]: <https://github.com/mrolli/nix-config/issues/182>
 [#183]: <https://github.com/mrolli/nix-config/issues/183>
